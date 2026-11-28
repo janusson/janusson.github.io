@@ -1,99 +1,55 @@
 ---
 layout: ../../layouts/BaseLayout.astro
 title: Billet Privacy Policy
-description: Billet collects no personal information. Notes stay on your Mac, and the app has no network access.
+description: How Billet for macOS stores notes on your Mac and uses Apple's on-device model.
 ---
 
 # Billet Privacy Policy
 
-**Effective:** November 24, 2026
+**Effective November 24, 2026** · **Developer** Eric Janusson
 
-Billet is a menu-bar app for macOS made by Eric Janusson, an independent developer in Canada. This
-policy explains what happens to your information when you use it.
+## Notes and preferences
 
-## The short version
+The Mac App Store edition of Billet stores your notes, archive, recovered copies and prompt templates
+as plain-text files in its macOS app container. Billet has no account, analytics, advertising,
+tracking or third-party crash-reporting integration. Billet does not send your notes or model outputs
+to the developer. Your macOS backups may include Billet’s files.
 
-Billet does not collect, transmit, sell, or share your personal information. Your notes stay on
-your Mac. There are no accounts, no analytics, no advertising, and no tracking. The app has no
-permission to connect to the internet.
+If you use **Storage → Import Old Notes…**, Billet reads the folder you select and copies notes into
+its own storage. It leaves the source folder unchanged. The Mac App Store edition offers no sync. Some
+personal builds can read from and write to a sync folder you choose, and a separately provisioned
+developer build can use Apple’s iCloud Documents. Your storage provider may sync files under its own
+terms. Disconnect a chosen sync folder in the storage menu to stop future sync. Copies already in the
+folder remain there.
 
-## Your notes
+## Apple Intelligence, Shortcuts and the clipboard
 
-Billet saves your notes as plain Markdown text files inside the app's own storage on your Mac (its
-sandboxed Application Support folder). This includes the five slots, the archive, your prompt
-templates, and any preserved copies Billet makes when two versions of a file conflict. You can open
-this folder at any time from the **Storage** menu and read, copy, back up, or delete the files with
-any app you like.
+Compact and Agentify use Apple’s on-device model through the Foundation Models framework. Billet does
+not send the text to an AI server. If a result is unavailable, Compact shows the original text and
+leaves it in its slot. Agentify leaves the note and clipboard as they are when it cannot produce a
+prompt.
 
-The developer never receives your notes. Deleting Billet and its folder removes them from your Mac.
+The **Add Thought** action stores the text passed to it by Shortcuts. Apple services and any apps to
+which you paste or send text handle that text under their own policies. For Apple services, see
+[Apple’s Privacy Policy](https://www.apple.com/legal/privacy/).
 
-The Mac App Store edition of Billet does not sync. **Import Old Notes…** reads a folder you choose,
-copies notes in, and never changes that folder. Editions distributed outside the Mac App Store can
-copy notes into a sync folder you choose; any cloud service holding that folder moves the files under
-its own terms, and Billet uploads nothing itself.
+Billet writes to the clipboard when you use a copy action. It may check whether the clipboard has
+changed, without reading its contents. Billet registers a single global shortcut to open its panel.
 
-## AI features (Compact and Agentify)
+## Retention and deletion
 
-Compact and Agentify use Apple's on-device Foundation Models, part of Apple Intelligence. The text you
-transform is processed on your Mac. Billet does not send it to the developer, to Apple, or to any
-other AI service. These features only run when you ask them to.
+Notes are kept until you edit or delete them. To clear a slot, delete its text in Billet. To review or
+remove stored files, reveal the app’s files with **Storage → Open Notes Folder**. Quit Billet before
+removing files directly. Separately remove any copies you kept in backups, a sync folder or other apps
+to the extent those services allow.
 
-## Clipboard
+## Support and privacy questions
 
-Billet writes to your clipboard only when you choose an action that copies, such as **Copy Note** or
-Agentify. It does not read your clipboard.
+If you email [eric@ericjanusson.ca](mailto:eric@ericjanusson.ca), Eric receives your address and
+anything you choose to include. He uses the correspondence to answer and follow up, keeps it as needed
+for that purpose, and accepts requests to delete it at the same address. Please omit sensitive note
+text from support requests.
 
-## Siri and Shortcuts
+Updates to this policy will appear on this page with a revised effective date.
 
-Billet offers a Shortcuts action and Siri phrase for adding a thought. The text goes straight into a
-Billet slot on your Mac. If you use Siri, Apple processes your request under the
-[Apple Privacy Policy](https://www.apple.com/legal/privacy/).
-
-## Open at Login
-
-If you turn on **Open at Login**, macOS adds Billet to your login items. That setting stays on your
-Mac, and you can remove it in **System Settings → General → Login Items**.
-
-## What Billet does not do
-
-- No accounts, sign-ins, or email addresses.
-- No analytics, telemetry, or usage tracking.
-- No advertising or advertising identifiers.
-- No third-party code libraries or SDKs.
-- No network connections. Billet runs in Apple's App Sandbox without the outgoing-network
-  permission. Links such as this policy open in your web browser, not in Billet.
-
-## Purchases
-
-If you buy Billet through the Mac App Store, Apple processes the payment. The developer receives
-only the sales and download reports Apple gives all developers, which do not identify you. If you
-have chosen to share crash reports and diagnostics with app developers in macOS settings, Apple may
-pass anonymous crash reports for Billet to the developer, who uses them only to fix bugs.
-
-## If you contact support
-
-If you email support, the developer receives whatever you send, including your email address. It is
-used only to answer you and fix the problem, and is never sold or shared. Please don't include
-private note content unless you're comfortable sharing it. You can ask for your support
-correspondence to be deleted at any time.
-
-## Children
-
-Billet is not directed at children and collects no information from anyone, of any age.
-
-## Your rights
-
-Because the developer holds no personal information about Billet users (other than any support
-messages you choose to send), there is nothing to access, correct, or export beyond the note files
-already under your control. For questions about support correspondence, including requests under
-Canada's PIPEDA or other privacy laws, contact the address below.
-
-## Changes
-
-If Billet's behaviour changes in a way that affects this policy, for example a new feature that needs
-the network, this page will be updated before that version is released, and the effective date above
-will change.
-
-## Contact
-
-Eric Janusson · [eric@ericjanusson.ca](mailto:eric@ericjanusson.ca)
+[Billet Support](/billet/support/)

@@ -125,6 +125,19 @@ function verifyDist() {
         failures.push(`Sitemap route not found in dist/: ${route}`);
       }
     }
+
+    // Billet URLs are registered with the Mac App Store; they must stay stable,
+    // be listed in the sitemap, and canonicalise to themselves.
+    for (const route of ["/billet/", "/billet/support/", "/billet/privacy/"]) {
+      if (!locs.includes(`${SITE_ORIGIN}${route}`)) {
+        failures.push(`Billet route missing from sitemap: ${route}`);
+      }
+      const page = routes.get(route);
+      const canonical = page?.doc.querySelector('link[rel="canonical"]')?.getAttribute("href");
+      if (canonical !== `${SITE_ORIGIN}${route}`) {
+        failures.push(`Billet route ${route}: canonical is ${canonical ?? "missing"}`);
+      }
+    }
   }
 
   // 4. Per-page HTML hygiene, links, canonicals, security attributes
