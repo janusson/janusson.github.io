@@ -33,7 +33,13 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
       </p>
       {
         post.data.tags.length > 0 && (
-          <div class="post-tags" data-pagefind-meta="tags">
+          <div class="post-tags">
+            {/* Pagefind reads a meta element's raw text, so chips nested inside
+                it concatenate into one value ("LOD" + "LOQ" → "LODLOQ"). Keep
+                the indexed value flat and comma-separated; chips stay visual. */}
+            <span data-pagefind-meta="tags" hidden>
+              {post.data.tags.join(", ")}
+            </span>
             {post.data.tags.map((tag) => (
               <span class="post-tag">{tag}</span>
             ))}
