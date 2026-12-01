@@ -206,11 +206,10 @@ const personSchema = {
 
       body {
         font-family: var(--font-sans);
-        /* Frosted-glass layer: translucent so the SpectralNetwork canvas
-           reads through. NOTE: intentionally NO backdrop-filter on <body> —
-           a filter here would make <body> the containing block for fixed
-           descendants (SpectralNetwork, Sidebar) and break their viewport
-           anchoring. The blur lives on the content containers instead. */
+        /* Frosted-glass layer over the solid html canvas. NOTE: intentionally
+           NO backdrop-filter on <body> — a filter here would make <body> the
+           containing block for fixed descendants (Sidebar) and break its
+           viewport anchoring. The blur lives on the content containers instead. */
         background: rgba(24, 22, 22, 0.85);
         color: var(--color-text);
         line-height: 1.7;
@@ -385,8 +384,8 @@ const personSchema = {
       }
 
       /* Region right of the fixed sidebar; the inner column centers itself.
-         position: relative anchors page-level background layers (e.g. the
-         homepage SpectralNetwork) that pages inject via the background slot. */
+         position: relative anchors page-level background layers and any
+         absolutely positioned children the slot content adds. */
       .main-content {
         position: relative;
         flex: 1;
@@ -443,7 +442,7 @@ const personSchema = {
       /* Blog Post Cards */
       .post-card {
         position: relative;
-        z-index: 1; /* above the SpectralNetwork canvas (z-index: 0) */
+        z-index: 1; /* above page-level background layers */
         padding: 1.5em;
         background: rgba(40, 39, 39, 0.15);
         backdrop-filter: blur(4px);
@@ -549,18 +548,6 @@ const personSchema = {
         margin: 0 0 0.9em;
       }
 
-      /* Subtle radial vignette behind text blocks sitting over the
-         animated background — darkens the center so copy stays legible
-         while the network fades out at the edges. */
-      .vignette {
-        background: radial-gradient(
-          ellipse 110% 95% at 50% 35%,
-          rgba(13, 12, 12, 0.5) 0%,
-          rgba(13, 12, 12, 0.28) 55%,
-          transparent 82%
-        );
-      }
-
       /* Mermaid diagrams */
       .mermaid-container {
         margin: 2em 0;
@@ -593,7 +580,6 @@ const personSchema = {
     <div class="page-wrapper">
       <Sidebar showPosts={hasPosts} />
       <main class="main-content" id="main-content" tabindex="-1">
-        <slot name="background" />
         <div class="content-container">
           <slot />
         </div>
