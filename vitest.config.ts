@@ -10,7 +10,7 @@ import { getViteConfig } from "astro/config";
 // `AstroContainer` and parsed with the `jsdom` package inside the tests.
 export default getViteConfig({
   test: {
-    include: ["src/**/*.test.ts", "src/**/*.spec.ts"],
+    include: ["src/**/*.test.ts", "src/**/*.spec.ts", "scripts/**/*.test.mjs"],
     coverage: {
       provider: "v8",
       reporter: ["text", "text-summary", "lcov"],

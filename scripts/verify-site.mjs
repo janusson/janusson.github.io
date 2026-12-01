@@ -7,6 +7,8 @@ const DIST_DIR = "dist";
 const PUBLIC_IMAGES_DIR = "public/assets/images";
 const SITE_ORIGIN = "https://ericjanusson.ca";
 const EXPECTED_HOST = "ericjanusson.ca";
+/** DOM nodeType values that contribute text: text nodes and elements. */
+const TEXT_OR_ELEMENT = new Set([3, 1]);
 
 function walk(dir) {
   const files = [];
@@ -139,14 +141,15 @@ function verifyDist() {
       failures.push(`${route}: missing strict-origin-when-cross-origin referrer policy`);
     }
 
-    // Check internal href links and anchors (skipping inline <script> text literals)
-    for (const el of doc.querySelectorAll("[href]")) {
+    // Check internal href/src references and anchors (skipping inline <script> literals)
+    for (const el of doc.querySelectorAll("[href], [src]")) {
       const tagName = el.tagName.toLowerCase();
-      const href = el.getAttribute("href") ?? "";
+      const attr = el.hasAttribute("href") ? "href" : "src";
+      const href = el.getAttribute(attr) ?? "";
       if (!href) continue;
 
       if (/^(javascript|vbscript):/i.test(href.trim())) {
-        failures.push(`${route}: unsafe script URL in href="${href}"`);
+        failures.push(`${route}: unsafe script URL in ${attr}="${href}"`);
         continue;
       }
 
@@ -190,27 +193,33 @@ function verifyDist() {
       if (/\.(css|js|svg|png|jpg|jpeg|webp|woff2|xml|txt|ico)$/i.test(targetRoute)) {
         const assetPath = join(DIST_DIR, targetRoute.replace(/^\//, ""));
         if (!existsSync(assetPath)) {
-          failures.push(`${route}: broken static asset href="${href}"`);
+          failures.push(`${route}: broken static asset ${attr}="${href}"`);
         }
         continue;
       }
 
       const target = routes.get(targetRoute);
       if (!target) {
-        failures.push(`${route}: broken internal route href="${href}"`);
+        failures.push(`${route}: broken internal route ${attr}="${href}"`);
       } else if (hash && !target.ids.has(hash)) {
-        failures.push(`${route}: broken fragment anchor href="${href}"`);
+        failures.push(`${route}: broken fragment anchor ${attr}="${href}"`);
       }
     }
 
-    // Pagefind derives a `data-pagefind-meta` value from the element's text, so
-    // nested markup concatenates child text with no separator ("LOD" + "LOQ" →
-    // "LODLOQ") and the site's comma-splitting renderer shows one merged chip.
-    // A meta value must therefore be a single text node.
+    // Pagefind derives a `data-pagefind-meta` value by concatenating the
+    // element's text, so several text-bearing children merge into one value with
+    // no separator ("LOD" + "LOQ" → "LODLOQ") and the site's comma-splitting
+    // renderer shows a single merged chip. One child — including one wrapper
+    // element — is fine; more than one is a silently corrupted value.
     for (const el of doc.querySelectorAll("[data-pagefind-meta]")) {
-      if (el.querySelector("*")) {
+      const textChildren = [...el.childNodes].filter(
+        (node) => TEXT_OR_ELEMENT.has(node.nodeType) && node.textContent?.trim(),
+      );
+      if (textChildren.length > 1) {
         failures.push(
-          `${route}: data-pagefind-meta="${el.getAttribute("data-pagefind-meta")}" wraps nested markup; Pagefind concatenates its text without a separator`,
+          `${route}: data-pagefind-meta="${el.getAttribute(
+            "data-pagefind-meta",
+          )}" splits into ${textChildren.length} children; Pagefind joins them without a separator`,
         );
       }
     }
