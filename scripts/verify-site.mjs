@@ -203,6 +203,18 @@ function verifyDist() {
       }
     }
 
+    // Pagefind derives a `data-pagefind-meta` value from the element's text, so
+    // nested markup concatenates child text with no separator ("LOD" + "LOQ" →
+    // "LODLOQ") and the site's comma-splitting renderer shows one merged chip.
+    // A meta value must therefore be a single text node.
+    for (const el of doc.querySelectorAll("[data-pagefind-meta]")) {
+      if (el.querySelector("*")) {
+        failures.push(
+          `${route}: data-pagefind-meta="${el.getAttribute("data-pagefind-meta")}" wraps nested markup; Pagefind concatenates its text without a separator`,
+        );
+      }
+    }
+
     // Disallow external CDN script sources
     for (const script of doc.querySelectorAll("script[src]")) {
       const src = script.getAttribute("src") ?? "";
