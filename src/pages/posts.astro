@@ -60,9 +60,6 @@ const allTags = Array.from(new Set(sortedPosts.flatMap((post) => post.data.tags)
             &times;
           </button>
         </div>
-        <p id="search-fallback" style="display: none;">
-          Search is unavailable. You can still browse the posts.
-        </p>
         <div id="search-results" style="display: none;" />
       </div>
     )
@@ -195,13 +192,6 @@ const allTags = Array.from(new Set(sortedPosts.flatMap((post) => post.data.tags)
 
   #search-clear:hover {
     color: var(--color-text);
-  }
-
-  #search-fallback {
-    margin-top: 0.5em;
-    color: var(--color-sidebar-muted);
-    font-size: 0.85rem;
-    font-style: italic;
   }
 
   /* ── Search Results ── */
