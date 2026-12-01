@@ -94,10 +94,17 @@ export function escapeHtml(value: string): string {
   );
 }
 
-/** Allow only same-origin paths or http(s) URLs; reject javascript:/data: schemes. */
+/**
+ * Allow only same-origin paths or http(s) URLs; reject javascript:/data: schemes.
+ *
+ * A path containing a backslash is rejected as well: browsers normalise `\` to
+ * `/` when resolving a URL, so `/[backslash]evil.example/` would leave the site.
+ */
 export function sanitizeResultUrl(url: string): string {
   const trimmed = url.trim();
-  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return escapeHtml(trimmed);
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//") && !trimmed.includes("\\")) {
+    return escapeHtml(trimmed);
+  }
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol === "https:" || parsed.protocol === "http:") {

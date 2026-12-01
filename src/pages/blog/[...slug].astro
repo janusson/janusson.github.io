@@ -32,6 +32,21 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
         }
       </p>
       {
+        post.data.lastUpdated && (
+          <p class="post-updated">
+            Updated{" "}
+            <time datetime={post.data.lastUpdated.toISOString()}>
+              {post.data.lastUpdated.toLocaleDateString("en-CA", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                timeZone: "UTC",
+              })}
+            </time>
+          </p>
+        )
+      }
+      {
         post.data.tags.length > 0 && (
           <div class="post-tags">
             {/* Pagefind reads a meta element's raw text, so chips nested inside
@@ -70,6 +85,13 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
   .post-body {
     font-size: 1.05rem;
     line-height: 1.8;
+  }
+
+  .post-updated {
+    margin-top: -0.4em;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-sidebar-muted);
   }
 
   .post-nav {
