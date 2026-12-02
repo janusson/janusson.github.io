@@ -1,0 +1,27 @@
+/* Competency groups on the Experience page — kept in a stylesheet because MDX
+   treats `{ … }` in JSX children as expressions, so inline <style> blocks break the build. */
+.competency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+  margin: 1.25em 0 2em;
+}
+
+.competency-group {
+  padding-top: 0.75em;
+  border-top: 2px solid var(--color-border);
+}
+
+.competency-group h3 {
+  margin: 0 0 0.5em;
+  font-size: 1rem;
+}
+
+.competency-group ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.competency-group li {
+  margin-bottom: 0.35em;
+}

@@ -70,12 +70,12 @@ export const projects: Project[] = [
     visibility: "public",
     tagline: "Mass spectrometry data tools for MCP-compatible clients.",
     description:
-      'MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, as well as spectrum comparison and library search. It reads mzML, MGF, and imzML files. Convert vendor files first. Clients can refer to spectra by ID while Python runs the calculations on the underlying data. Library search reports similarity rankings with significance_status="uncalibrated".',
+      'MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, as well as spectrum comparison and library search. It reads mzML, MGF, and imzML files. Convert vendor files first. Clients can refer to spectra by ID while Python runs the calculations on the underlying data. Library search reports similarity rankings with significance_status="uncalibrated". Earlier significance and FDR estimates were withdrawn.',
     problem:
       "AI-assisted workflows often lack structured, auditable access to mass spectrometry data without flooding context windows.",
     approach:
       "Expose local computations through MCP tools over stdio using server-side data references and per-result provenance.",
-    metric: { value: "Withdrawn", label: "significance and FDR claims" },
+    metric: { value: "Local", label: "computation with per-result provenance" },
     tech: ["Python", "MCP", "AI Integration", "MS Data Access"],
     meta: [
       { label: "Stack", value: "Python · MCP" },
