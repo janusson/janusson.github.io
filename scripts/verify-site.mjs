@@ -200,7 +200,7 @@ function verifyDist() {
         targetRoute += "/";
       }
 
-      if (/\.(css|js|svg|png|jpg|jpeg|webp|woff2|xml|txt|ico)$/i.test(targetRoute)) {
+      if (/\.(css|js|svg|png|jpg|jpeg|webp|woff2|xml|txt|ico|pdf)$/i.test(targetRoute)) {
         const assetPath = join(DIST_DIR, targetRoute.replace(/^\//, ""));
         if (!existsSync(assetPath)) {
           failures.push(`${route}: broken static asset href="${href}"`);

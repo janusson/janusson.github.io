@@ -87,6 +87,45 @@ describe("site verifier regression fixtures", () => {
     expect(result.output).toContain("sitemap-0.xml: retired personal profile URL published");
   });
 
+  it("accepts a linked résumé PDF that exists in dist/", () => {
+    const cwd = buildSite({
+      pages: {
+        "/contact/": `<a href="/assets/files/eric-janusson-resume.pdf" download="eric-janusson-resume.pdf">Download résumé (PDF)</a>`,
+      },
+      files: { "assets/files/eric-janusson-resume.pdf": "%PDF-1.4\n" },
+    });
+    const result = verify(cwd);
+
+    expect(result.status, result.output).toBe(0);
+  });
+
+  it("fails when a linked résumé PDF is missing from dist/", () => {
+    const cwd = buildSite({
+      pages: {
+        "/contact/": `<a href="/assets/files/eric-janusson-resume.pdf">Download résumé (PDF)</a>`,
+      },
+    });
+    const result = verify(cwd);
+
+    expect(result.status).toBe(1);
+    expect(result.output).toContain(
+      'broken static asset href="/assets/files/eric-janusson-resume.pdf"',
+    );
+  });
+
+  it("stays valid when the résumé falls back to a contact link", () => {
+    const result = verify(
+      buildSite({
+        pages: {
+          "/": `<a href="/contact/">Request a résumé</a>`,
+          "/contact/": `<h1 id="top">Contact</h1>`,
+        },
+      }),
+    );
+
+    expect(result.status, result.output).toBe(0);
+  });
+
   it("still fails on a broken internal route", () => {
     const result = verify(buildSite({ pages: { "/contact/": `<a href="/missing/">x</a>` } }));
 

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { contactLinks, domains, featuredProjects } from "../data/projects";
+import ResumeLink from "../components/ResumeLink.astro";
 
 const outcomes = [
   {
@@ -67,7 +68,7 @@ const softwareScope: Record<string, string> = {
             >Email Eric <span aria-hidden="true">↗</span></a
           >
           <a href="/about/">Professional experience <span aria-hidden="true">→</span></a>
-          <a href="/contact/">Contact details <span aria-hidden="true">→</span></a>
+          <ResumeLink />
         </div>
       </div>
       <img
