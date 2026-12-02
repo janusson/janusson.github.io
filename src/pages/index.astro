@@ -9,7 +9,7 @@ const outcomes = [
     context: "TMC Manufacturing",
   },
   {
-    label: "Capital proposal and commissioning",
+    label: "Capital proposal and ICP-MS commissioning",
     detail:
       "I wrote a capital proposal of more than $500,000 for ion chromatography and ICP-MS. I worked with the vendor to commission the ICP-MS.",
     context: "TMC Manufacturing",
@@ -40,23 +40,34 @@ const softwareScope: Record<string, string> = {
 ---
 
 <BaseLayout
-  title="Eric Janusson, PhD | Analytical Chemistry & Mass Spectrometry"
-  description="Eric Janusson, PhD. Mass spectrometry, analytical method development and validation, and scientific Python."
+  title="Eric Janusson, PhD | Analytical Scientist & Scientific Software"
+  description="Eric Janusson, PhD, in British Columbia. Mass spectrometry, analytical method development and validation, laboratory operations, and scientific computing."
 >
   <div class="portfolio">
     <header class="hero">
       <div>
         <p class="label">British Columbia, Canada</p>
         <h1>Eric Janusson<span>, PhD</span></h1>
-        <p class="specialty">Analytical chemist and mass spectrometrist</p>
+        <p class="specialty">Analytical scientist and scientific software developer</p>
         <p class="intro">
-          I develop and validate analytical methods and write software for mass spectrometry data.
+          I develop analytical methods, solve complex measurement problems, and build scientific
+          software that makes analytical workflows more reproducible.
+        </p>
+        <ul class="specialties">
+          <li>Mass spectrometry</li>
+          <li>Analytical method development and validation</li>
+          <li>Laboratory operations</li>
+          <li>Scientific computing</li>
+        </ul>
+        <p class="availability">
+          Open to senior scientific and technical roles, consulting, and research collaborations.
         </p>
         <div class="actions">
           <a href={email.href} class="btn btn--primary"
             >Email Eric <span aria-hidden="true">↗</span></a
           >
-          <a href="#measurement">See my laboratory work <span aria-hidden="true">↓</span></a>
+          <a href="/about/">Professional experience <span aria-hidden="true">→</span></a>
+          <a href="/contact/">Contact details <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <img
@@ -71,17 +82,19 @@ const softwareScope: Record<string, string> = {
 
     <section class="band" id="measurement" aria-labelledby="outcomes-heading">
       <h2 id="outcomes-heading">Selected laboratory work</h2>
-      <div class="outcomes">
+      <ul class="outcomes">
         {
           outcomes.map((outcome) => (
-            <article>
-              <h3>{outcome.label}</h3>
-              <p>{outcome.detail}</p>
-              <p class="label">{outcome.context}</p>
-            </article>
+            <li>
+              <article>
+                <p class="label">{outcome.context}</p>
+                <h3>{outcome.label}</h3>
+                <p>{outcome.detail}</p>
+              </article>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </section>
 
     <section class="band" id="capabilities" aria-labelledby="leadership-heading">
@@ -190,8 +203,8 @@ const softwareScope: Record<string, string> = {
     <section class="band contact" id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact</h2>
       <p>
-        I'm open to roles in analytical chemistry, mass spectrometry, and laboratory leadership, as
-        well as research collaborations.
+        Email is the best way to reach me. A short note about the role or the analytical problem is
+        enough to get started.
       </p>
       <div class="actions">
         <a class="btn btn--primary" href={email.href}>{email.value}</a>
@@ -318,8 +331,42 @@ const softwareScope: Record<string, string> = {
     background: var(--color-card-bg);
   }
 
-  .outcomes .label {
+  .outcomes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .outcomes li {
+    display: flex;
+  }
+
+  .outcomes article {
+    flex: 1;
+  }
+
+  .specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .specialties li {
+    margin: 0;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    color: var(--color-heading);
+    font-size: 0.85rem;
+  }
+
+  .availability {
     margin: 1rem 0 0;
+    color: var(--color-heading);
+    font-weight: 550;
   }
 
   .leadership article {
