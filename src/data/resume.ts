@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
 /**
  * Optional public résumé.
@@ -12,9 +12,9 @@ import { fileURLToPath } from "node:url";
 export const RESUME_HREF = "/assets/files/eric-janusson-resume.pdf";
 export const RESUME_DOWNLOAD_NAME = "eric-janusson-resume.pdf";
 
-const RESUME_FILE = fileURLToPath(
-  new URL("../../public/assets/files/eric-janusson-resume.pdf", import.meta.url),
-);
+// Resolved from the project root, not import.meta.url: Astro bundles this module
+// into dist/, so a relative URL would point at the bundle location and never match.
+const RESUME_FILE = join(process.cwd(), "public", "assets", "files", "eric-janusson-resume.pdf");
 
 export const hasResume = existsSync(RESUME_FILE);
 
