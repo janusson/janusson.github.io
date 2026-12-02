@@ -7,6 +7,10 @@ const DIST_DIR = "dist";
 const PUBLIC_IMAGES_DIR = "public/assets/images";
 const SITE_ORIGIN = "https://ericjanusson.ca";
 const EXPECTED_HOST = "ericjanusson.ca";
+// Personal profile URLs the site no longer publishes. Scanned across generated
+// text assets so JSON-LD and sitemaps are covered, not only <a href> links.
+const RETIRED_PUBLIC_URLS = [/linkedin\.com\/in\/eric-?janusson/i];
+const TEXT_ASSET_PATTERN = /\.(html?|xml|txt|json|js)$/i;
 
 function walk(dir) {
   const files = [];
@@ -95,6 +99,15 @@ function verifyDist() {
   const allFiles = walk(DIST_DIR);
   const htmlFiles = allFiles.filter((file) => file.endsWith(".html"));
   if (htmlFiles.length === 0) failures.push("No HTML files built under dist/");
+
+  for (const file of allFiles.filter((f) => TEXT_ASSET_PATTERN.test(f))) {
+    const text = readFileSync(file, "utf8");
+    for (const pattern of RETIRED_PUBLIC_URLS) {
+      if (pattern.test(text)) {
+        failures.push(`${relative(DIST_DIR, file)}: retired personal profile URL published`);
+      }
+    }
+  }
 
   const routes = new Map();
   for (const file of htmlFiles) {
@@ -187,7 +200,7 @@ function verifyDist() {
         targetRoute += "/";
       }
 
-      if (/\.(css|js|svg|png|jpg|jpeg|webp|woff2|xml|txt|ico)$/i.test(targetRoute)) {
+      if (/\.(css|js|svg|png|jpg|jpeg|webp|woff2|xml|txt|ico|pdf)$/i.test(targetRoute)) {
         const assetPath = join(DIST_DIR, targetRoute.replace(/^\//, ""));
         if (!existsSync(assetPath)) {
           failures.push(`${route}: broken static asset href="${href}"`);

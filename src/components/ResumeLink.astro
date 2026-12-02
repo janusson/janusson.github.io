@@ -1,0 +1,19 @@
+---
+import { resumeLink } from "../data/resume";
+
+const link = resumeLink();
+---
+
+<a class="resume-link" href={link.href} download={link.download}>
+  {link.label}<span class="resume-arrow" aria-hidden="true">{link.download ? "↓" : "→"}</span>
+</a>
+
+<style>
+  .resume-link {
+    font-weight: 600;
+  }
+
+  .resume-arrow {
+    margin-left: 0.35em;
+  }
+</style>
