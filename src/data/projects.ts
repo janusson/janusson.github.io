@@ -46,7 +46,7 @@ export const projects: Project[] = [
     visibility: "public",
     tagline: "Local MS/MS library search and candidate annotation.",
     description:
-      "MassFlow searches MS/MS spectra in mzML, mzXML, or MGF files against local MSP or SQLite libraries. It ranks candidate annotations by spectral similarity and writes CSV results with a provenance file for each input. The supported export is CSV. The experimental mzTab-shaped output lacks mzTab-M conformance. Treat library matches as candidates that need further evidence.",
+      "MassFlow searches MS/MS spectra in mzML, mzXML, or MGF files against local MSP or SQLite libraries. It ranks candidate annotations by spectral similarity, exports CSV results, and writes a provenance file for each input.",
     problem:
       "Spectral annotation workflows can be difficult to reproduce across tools and datasets.",
     approach:
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     visibility: "public",
     tagline: "Mass spectrometry data tools for MCP-compatible clients.",
     description:
-      'MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, as well as spectrum comparison and library search. It reads mzML, MGF, and imzML files. Convert vendor files first. Clients can refer to spectra by ID while Python runs the calculations on the underlying data. Library search reports similarity rankings with significance_status="uncalibrated". Earlier significance and FDR estimates were withdrawn.',
+      "MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, as well as spectrum comparison and library search that returns ranked spectral similarity results. It reads mzML, MGF, and imzML files; vendor files are converted first. Clients refer to spectra by ID while Python runs the calculations on the underlying data, so large peak arrays stay out of model context.",
     problem:
       "AI-assisted workflows often lack structured, auditable access to mass spectrometry data without flooding context windows.",
     approach:
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     problem:
       "Annotation tables often summarize conclusions without surfacing the underlying chemical and spectral consistency checks needed for technical review.",
     approach:
-      "Independent analytical consistency review within a private workflow, without asserting statistical identification significance.",
+      "Structured review of the chemical and spectral evidence behind each proposed assignment, with documented follow-up items, within a private workflow.",
     metric: { value: "Private", label: "proprietary LC-HRMS review tool" },
     tech: ["Python", "LC-HRMS", "QA Review"],
     meta: [
@@ -144,7 +144,7 @@ export const domains: Domain[] = [
     icon: "flask",
     title: "Mass Spectrometry & Separations",
     blurb:
-      "My hands-on experience includes LC-MS/MS, GC-MS, ICP-MS, and travelling-wave ion mobility (TWIMS). I have worked with quadrupole, QqQ, QTOF, ion trap, magnetic sector, and Orbitrap instruments.",
+      "My hands-on experience includes LC-MS/MS, GC-MS, ICP-MS, and travelling-wave ion mobility (TWIMS). I have also worked with quadrupole, QqQ, QTOF, ion trap, and magnetic sector instruments, and an Orbitrap for protein-standard and peptide work.",
   },
   {
     icon: "diagram-project",
