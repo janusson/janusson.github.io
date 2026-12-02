@@ -41,6 +41,18 @@ describe("BaseLayout", () => {
     expect(html).not.toContain('securityLevel: "loose"');
   });
 
+  it("points the error page canonical at the built file and keeps it out of search", async () => {
+    const { doc } = await renderLayout("/404");
+
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      "https://ericjanusson.ca/404.html",
+    );
+    expect(doc.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
+
+    const { doc: normal } = await renderLayout("/projects");
+    expect(normal.querySelector('meta[name="robots"]')).toBeNull();
+  });
+
   it("does not publish the retired personal LinkedIn profile URL", async () => {
     const { html } = await renderLayout("/contact/");
 
