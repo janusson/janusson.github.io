@@ -41,6 +41,12 @@ describe("BaseLayout", () => {
     expect(html).not.toContain('securityLevel: "loose"');
   });
 
+  it("does not publish the retired personal LinkedIn profile URL", async () => {
+    const { html } = await renderLayout("/contact/");
+
+    expect(html).not.toMatch(/linkedin\.com\/in\/eric-?janusson/i);
+  });
+
   it("loads KaTeX stylesheet only when math is requested", async () => {
     const withoutMath = await renderLayout("/about/", { math: false });
     const withMath = await renderLayout("/blog/test/", { math: true });

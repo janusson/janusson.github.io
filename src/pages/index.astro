@@ -29,7 +29,7 @@ const outcomes = [
 ];
 
 const email = contactLinks.find((link) => link.label === "Email")!;
-const linkedIn = contactLinks.find((link) => link.label === "LinkedIn")!;
+const github = contactLinks.find((link) => link.label === "GitHub")!;
 const softwareScope: Record<string, string> = {
   massflow:
     "Searches local MS/MS libraries, ranks candidates by spectral similarity, and records how each file was processed.",
@@ -195,7 +195,7 @@ const softwareScope: Record<string, string> = {
       </p>
       <div class="actions">
         <a class="btn btn--primary" href={email.href}>{email.value}</a>
-        <a href={linkedIn.href}>LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href={github.href}>GitHub <span aria-hidden="true">↗</span></a>
         <a href="/contact/">Contact details <span aria-hidden="true">→</span></a>
       </div>
     </section>

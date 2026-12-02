@@ -20,7 +20,7 @@ const NAV_LINKS = [
 
 const SOCIAL_LINKS = [
   { name: "GitHub", href: "https://github.com/janusson" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/eric-janusson" },
+
   {
     name: "Google Scholar",
     href: "https://scholar.google.com/citations?user=PaUrfcQAAAAJ&hl=en",

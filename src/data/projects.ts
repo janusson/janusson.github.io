@@ -197,12 +197,7 @@ export const contactLinks: ContactLink[] = [
     href: "https://github.com/janusson",
     icon: "github",
   },
-  {
-    label: "LinkedIn",
-    value: "linkedin.com/in/eric-janusson",
-    href: "https://www.linkedin.com/in/eric-janusson",
-    icon: "linkedin",
-  },
+
   {
     label: "ORCID",
     value: "0000-0002-3207-7067",

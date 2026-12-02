@@ -41,7 +41,7 @@ const hasPosts = Object.keys(import.meta.glob("../content/blog/**/*.{md,mdx}")).
 
 /**
  * Structured identity data (schema.org Person). Mirrors exactly the record
- * linked from the site — ORCID, Scholar, GitHub, LinkedIn, and education
+ * linked from the site — ORCID, Scholar, GitHub, and education
  * — so search engines and sourcing tools read the same facts
  * a human visitor does.
  */
@@ -52,7 +52,7 @@ const personSchema = {
   honorificPrefix: "Dr.",
   jobTitle: "Analytical Chemist & Mass Spectrometrist",
   description:
-    "Analytical chemist and mass spectrometrist working in analytical method development and validation, laboratory operations, and scientific Python.",
+    "Analytical scientist and scientific software developer working in mass spectrometry, analytical method development and validation, laboratory operations, and scientific computing.",
   url: "https://ericjanusson.ca",
   email: "eric@ericjanusson.ca",
   homeLocation: {
@@ -63,7 +63,6 @@ const personSchema = {
     "https://orcid.org/0000-0002-3207-7067",
     "https://scholar.google.com/citations?user=PaUrfcQAAAAJ&hl=en",
     "https://github.com/janusson",
-    "https://www.linkedin.com/in/eric-janusson",
   ],
   alumniOf: [{ "@type": "CollegeOrUniversity", name: "University of Victoria" }],
   knowsAbout: [
