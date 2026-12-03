@@ -165,6 +165,29 @@ try {
   });
   check("LodSandbox sliders and n=4 averaging compute expected LOD", lodUpdated);
 
+  // Prose links must not rely on colour alone (WCAG 1.4.1): the link colour is
+  // 1.51:1 against body text and 1.10:1 against a caption. Every unstyled link
+  // inside a paragraph, list item, or caption is underlined; component links
+  // (cards, chips, the theme nav) and heading links keep their own treatment.
+  const proseLinkCases = [
+    ["/about/", "main p a", "underline"],
+    ["/", "figcaption a", "underline"],
+    ["/blog/2025-06-20-limits-of-detection-and-quantitation/", ".post-body li a", "underline"],
+    ["/publications/", "[data-theme-nav]", "none"],
+    ["/publications/", "h3 a", "none"],
+  ];
+  for (const [route, selector, expected] of proseLinkCases) {
+    await page.goto(`${site}${route}`, { waitUntil: "load" });
+    const decoration = await page
+      .$eval(selector, (el) => getComputedStyle(el).textDecorationLine)
+      .catch(() => "missing");
+    check(
+      `prose link decoration ${route} ${selector}`,
+      decoration === expected,
+      `${decoration} (expected ${expected})`,
+    );
+  }
+
   check(
     "zero browser runtime/console errors",
     runtimeErrors.length === 0,
