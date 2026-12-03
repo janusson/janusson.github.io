@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { contactLinks, domains, featuredProjects } from "../data/projects";
+import { contactLinks, featuredProjects } from "../data/projects";
 import ResumeLink from "../components/ResumeLink.astro";
 
 const outcomes = [
@@ -21,12 +21,6 @@ const outcomes = [
       "I developed trace-element methods to support production against a ≥99.999% product purity specification.",
     context: "TMC Manufacturing",
   },
-  {
-    label: "Processing more than 9,500 MS/MS spectra",
-    detail:
-      "I developed a Python workflow to process untargeted LC-MS/MS data from botanical, fungal, and pharmaceutical samples and generate candidate annotations.",
-    context: "Delic Labs",
-  },
 ];
 
 const email = contactLinks.find((link) => link.label === "Email")!;
@@ -42,7 +36,7 @@ const softwareScope: Record<string, string> = {
 
 <BaseLayout
   title="Eric Janusson, PhD | Analytical Scientist & Scientific Software"
-  description="Eric Janusson, PhD, in British Columbia. Mass spectrometry, analytical method development and validation, laboratory operations, and scientific computing."
+  description="Eric Janusson, PhD: analytical method development, mass spectrometry, laboratory operations, and scientific software. Based in British Columbia and available for senior roles."
 >
   <div class="portfolio">
     <header class="hero">
@@ -51,8 +45,9 @@ const softwareScope: Record<string, string> = {
         <h1>Eric Janusson<span>, PhD</span></h1>
         <p class="specialty">Analytical scientist and scientific software developer</p>
         <p class="intro">
-          I develop analytical methods, solve complex measurement problems, and build scientific
-          software that makes analytical workflows more reproducible.
+          I specialize in mass spectrometry, analytical method development, and technically
+          difficult measurement workflows. I also build scientific software for the data those
+          workflows produce.
         </p>
         <ul class="specialties">
           <li>Mass spectrometry</li>
@@ -61,14 +56,13 @@ const softwareScope: Record<string, string> = {
           <li>Scientific computing</li>
         </ul>
         <p class="availability">
-          Open to senior scientific and technical roles, consulting, and research collaborations.
+          Available for senior analytical science, analytical development, and scientific software
+          roles.
         </p>
         <div class="actions">
-          <a href={email.href} class="btn btn--primary"
-            >Email Eric <span aria-hidden="true">↗</span></a
-          >
+          <ResumeLink primary />
           <a href="/about/">Professional experience <span aria-hidden="true">→</span></a>
-          <ResumeLink />
+          <a href={email.href}>Email Eric <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <img
@@ -81,8 +75,8 @@ const softwareScope: Record<string, string> = {
       />
     </header>
 
-    <section class="band" id="measurement" aria-labelledby="outcomes-heading">
-      <h2 id="outcomes-heading">Selected laboratory work</h2>
+    <section class="band" id="analytical" aria-labelledby="analytical-heading">
+      <h2 id="analytical-heading">Analytical development and laboratory delivery</h2>
       <ul class="outcomes">
         {
           outcomes.map((outcome) => (
@@ -96,38 +90,18 @@ const softwareScope: Record<string, string> = {
           ))
         }
       </ul>
-    </section>
-
-    <section class="band" id="capabilities" aria-labelledby="leadership-heading">
-      <h2 id="leadership-heading">Laboratory experience</h2>
-      <div class="leadership">
-        <article>
-          <h3>Analytical methods</h3>
-          <p>I work on trace-element methods and untargeted LC-MS/MS profiling.</p>
-        </article>
-        <article>
-          <h3>Quality systems</h3>
-          <p>
-            My work includes ISO/IEC 17025-aligned documentation, GMP batch review, deviation
-            investigations, and stability testing.
-          </p>
-        </article>
-        <article>
-          <h3>Laboratory instrumentation</h3>
-          <p>I helped commission the analytical lab at Delic Labs.</p>
-        </article>
-      </div>
-      <details>
-        <summary>Mass spectrometry platforms and separations</summary>
-        <p>{domains[0].blurb}</p>
-      </details>
+      <p class="section-note">
+        At Delic Labs I helped commission the laboratory and wrote ISO/IEC 17025-aligned
+        documentation. My TMC work also included GMP batch review, deviation investigations, and
+        stability testing.
+      </p>
       <a class="section-link" href="/about/"
-        >More about my experience <span aria-hidden="true">→</span></a
+        >Full professional experience <span aria-hidden="true">→</span></a
       >
     </section>
 
     <section class="band" id="research" aria-labelledby="research-heading">
-      <h2 id="research-heading">Selected research</h2>
+      <h2 id="research-heading">Mass spectrometry research</h2>
       <div class="research">
         <div>
           <article>
@@ -178,6 +152,11 @@ const softwareScope: Record<string, string> = {
 
     <section class="band" id="work" aria-labelledby="software-heading">
       <h2 id="software-heading">Scientific software</h2>
+      <p class="section-note">
+        At Delic Labs, the Python workflow I built processed more than 9,500 untargeted LC-MS/MS
+        spectra from botanical, fungal, and pharmaceutical samples and generated candidate
+        annotations.
+      </p>
       <div class="software">
         {
           featuredProjects.map((project) => (
@@ -204,7 +183,8 @@ const softwareScope: Record<string, string> = {
     <section class="band contact" id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact</h2>
       <p>
-        Email is the best way to reach me. A short note about the role or the analytical problem is
+        Email is the best way to reach me about senior analytical science, analytical development,
+        or scientific software roles. A short note about the role or the analytical problem is
         enough to get started.
       </p>
       <div class="actions">
@@ -236,7 +216,7 @@ const softwareScope: Record<string, string> = {
   .portfolio h1 {
     margin: 0.25em 0;
     color: var(--color-text);
-    font-size: clamp(2.25rem, 5.7vw, 5.2rem);
+    font-size: clamp(2.2rem, 5.2vw, 4.8rem);
     line-height: 1.02;
     letter-spacing: -0.065em;
   }
@@ -317,7 +297,6 @@ const softwareScope: Record<string, string> = {
   }
 
   .outcomes,
-  .leadership,
   .software,
   .research {
     display: grid;
@@ -336,6 +315,7 @@ const softwareScope: Record<string, string> = {
     margin: 0;
     padding: 0;
     list-style: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   }
 
   .outcomes li {
@@ -370,20 +350,9 @@ const softwareScope: Record<string, string> = {
     font-weight: 550;
   }
 
-  .leadership article {
-    padding-top: 1rem;
-    border-top: 2px solid var(--rule);
-  }
-
-  details {
-    margin: 0.75rem 0;
-  }
-  summary {
-    cursor: pointer;
-    color: var(--color-accent);
-  }
-  details p {
-    margin-top: 0.7rem;
+  .section-note {
+    max-width: 68ch;
+    margin: 1.15rem 0 0;
   }
 
   .research article + article {
@@ -428,26 +397,18 @@ const softwareScope: Record<string, string> = {
   }
 
   @media (min-width: 640px) {
-    .outcomes,
     .software {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 980px) {
-    .leadership,
     .software {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .research {
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
       gap: 2rem;
-    }
-  }
-
-  @media (min-width: 1340px) {
-    .outcomes {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

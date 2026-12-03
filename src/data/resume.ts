@@ -11,6 +11,7 @@ import { join } from "node:path";
  */
 export const RESUME_HREF = "/assets/files/eric-janusson-resume.pdf";
 export const RESUME_DOWNLOAD_NAME = "eric-janusson-resume.pdf";
+export const RESUME_REQUEST_HREF = "mailto:eric@ericjanusson.ca?subject=R%C3%A9sum%C3%A9%20request";
 
 // Resolved from the project root, not import.meta.url: Astro bundles this module
 // into dist/, so a relative URL would point at the bundle location and never match.
@@ -25,9 +26,9 @@ export interface ResumeLink {
   download?: string;
 }
 
-/** The download link when an approved PDF exists; otherwise a link to the contact page. */
+/** The download link when an approved PDF exists; otherwise a pre-addressed email request. */
 export function resumeLink(available: boolean = hasResume): ResumeLink {
   return available
     ? { href: RESUME_HREF, label: "Download résumé (PDF)", download: RESUME_DOWNLOAD_NAME }
-    : { href: "/contact/", label: "Request a résumé" };
+    : { href: RESUME_REQUEST_HREF, label: "Request a résumé" };
 }
