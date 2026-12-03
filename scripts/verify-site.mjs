@@ -22,6 +22,24 @@ function walk(dir) {
   return files;
 }
 
+/**
+ * Nested anchors are invalid HTML. Browsers reparent the inner link, which can
+ * pull a card's label out of its own layout box, so reject the source markup
+ * before JSDOM's error recovery hides the problem.
+ */
+function hasNestedAnchor(html) {
+  let depth = 0;
+  for (const match of html.matchAll(/<a\b[^>]*>|<\/a\s*>/gi)) {
+    if (match[0][1] === "/") {
+      depth = Math.max(0, depth - 1);
+    } else {
+      if (depth > 0) return true;
+      depth += 1;
+    }
+  }
+  return false;
+}
+
 function normalizeRoute(relPath) {
   const withSlash = "/" + relPath.replace(/\\/g, "/");
   if (withSlash === "/index.html") return "/";
@@ -142,6 +160,10 @@ function verifyDist() {
 
   // 4. Per-page HTML hygiene, links, canonicals, security attributes
   for (const [route, { html, doc }] of routes) {
+    if (hasNestedAnchor(html)) {
+      failures.push(`${route}: nested <a> elements break card layout`);
+    }
+
     const canonicalHref = doc.querySelector('link[rel="canonical"]')?.getAttribute("href");
     if (!canonicalHref || !canonicalHref.startsWith(`${SITE_ORIGIN}/`)) {
       failures.push(`${route}: invalid or missing canonical URL (${canonicalHref ?? "none"})`);

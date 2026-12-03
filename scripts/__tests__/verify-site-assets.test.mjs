@@ -113,17 +113,29 @@ describe("site verifier regression fixtures", () => {
     );
   });
 
-  it("stays valid when the résumé falls back to a contact link", () => {
+  it("stays valid when the résumé falls back to a pre-addressed email request", () => {
     const result = verify(
       buildSite({
         pages: {
-          "/": `<a href="/contact/">Request a résumé</a>`,
-          "/contact/": `<h1 id="top">Contact</h1>`,
+          "/": `<a href="mailto:eric@ericjanusson.ca?subject=R%C3%A9sum%C3%A9%20request">Request a résumé</a>`,
         },
       }),
     );
 
     expect(result.status, result.output).toBe(0);
+  });
+
+  it("fails when a card nests an anchor inside another anchor", () => {
+    const result = verify(
+      buildSite({
+        pages: {
+          "/contact/": `<a class="card" href="/"><span><a href="mailto:eric@ericjanusson.ca">eric@ericjanusson.ca</a></span></a>`,
+        },
+      }),
+    );
+
+    expect(result.status).toBe(1);
+    expect(result.output).toContain("nested <a> elements break card layout");
   });
 
   it("still fails on a broken internal route", () => {
