@@ -408,10 +408,19 @@ const personSchema = {
         margin-inline: auto;
       }
 
-      /* Inline links inside prose are distinguished by colour alone
-         (#658594 measures 2.35:1 against body text). Underline them; cards,
-         chips and standalone links keep their own treatment. */
-      .content-container p a {
+      /* Inline links inside prose are distinguished by colour alone — the
+         link colour measures 1.51:1 against body text and 1.10:1 against a
+         figure caption, both under the 3:1 WCAG 1.4.1 asks before colour can
+         carry the distinction. Underline them in every prose container, not
+         just <p>: a list item that is a link (a blog "further reading"
+         entry) and a link inside a caption were missing the underline.
+
+         Component links (cards, chips, the theme nav) always carry a class,
+         so `> a:not([class])` keeps this rule to unstyled prose links while
+         leaving their own treatment — and heading links nested in a list —
+         intact. */
+      .content-container p a,
+      .content-container :is(li, figcaption, dd, td, blockquote) > a:not([class]) {
         text-decoration: underline;
         text-underline-offset: 0.18em;
       }
