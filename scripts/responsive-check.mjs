@@ -170,7 +170,8 @@ try {
   // inside a paragraph, list item, or caption is underlined; component links
   // (cards, chips, the theme nav) and heading links keep their own treatment.
   const proseLinkCases = [
-    ["/about/", "main p a", "underline"],
+    ["/about/", "main p a:not([class])", "underline"],
+    ["/about/", "main p a.btn", "none"],
     ["/", "figcaption a", "underline"],
     ["/blog/2025-06-20-limits-of-detection-and-quantitation/", ".post-body li a", "underline"],
     ["/publications/", "[data-theme-nav]", "none"],
