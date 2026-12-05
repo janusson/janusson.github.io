@@ -160,6 +160,21 @@ function verifyDist() {
     }
   }
 
+  // App Store review links to these URLs, so they must stay resolvable and
+  // canonicalise to themselves. They are static files, so the sitemap never
+  // lists them.
+  for (const route of ["/billet/privacy/", "/billet/support/"]) {
+    const page = routes.get(route);
+    if (!page) {
+      failures.push(`Registered Billet URL is missing from dist/: ${route}`);
+      continue;
+    }
+    const canonical = page.doc.querySelector('link[rel="canonical"]')?.getAttribute("href");
+    if (canonical !== `${SITE_ORIGIN}${route}`) {
+      failures.push(`Registered Billet URL ${route}: canonical is ${canonical ?? "missing"}`);
+    }
+  }
+
   // 4. Per-page HTML hygiene, links, canonicals, security attributes
   for (const [route, { html, doc }] of routes) {
     if (hasNestedAnchor(html)) {

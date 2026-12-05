@@ -38,6 +38,15 @@ function build(home = {}, about = {}, overrides = {}) {
       body: '<a href="/">Home</a>',
       ...about,
     }),
+    // Registered App Store URLs; the verifier requires both to exist.
+    "dist/billet/privacy/index.html": page({
+      canonical: `${ORIGIN}/billet/privacy/`,
+      body: "<h1>Privacy</h1>",
+    }),
+    "dist/billet/support/index.html": page({
+      canonical: `${ORIGIN}/billet/support/`,
+      body: "<h1>Support</h1>",
+    }),
     ...overrides,
   };
 }
@@ -81,7 +90,7 @@ describe("verify-site", () => {
 
     expect(result.stderr).toBe("");
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain("SITE VERIFICATION PASSED: 2 HTML routes");
+    expect(result.stdout).toContain("SITE VERIFICATION PASSED: 4 HTML routes");
   });
 
   it("rejects a link to a route that was not built", () => {
@@ -135,6 +144,17 @@ describe("verify-site", () => {
 
     expect(result.status).toBe(1);
     expect(failures(result)).toEqual(["/about/: invalid or missing canonical URL (none)"]);
+  });
+
+  it("rejects a registered Billet URL that is no longer built", () => {
+    const files = build();
+    delete files["dist/billet/support/index.html"];
+    const result = runScript("scripts/verify-site.mjs", files);
+
+    expect(result.status).toBe(1);
+    expect(failures(result)).toContain(
+      "Registered Billet URL is missing from dist/: /billet/support/",
+    );
   });
 
   it("rejects a broken fragment anchor", () => {

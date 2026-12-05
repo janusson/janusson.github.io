@@ -13,6 +13,9 @@ const fixtures = [];
 const BASE_PAGES = {
   "/": `<h1 id="top">Home</h1>`,
   "/about/": `<h1 id="top">Experience</h1>`,
+  // Registered App Store URLs; the verifier requires both to exist.
+  "/billet/privacy/": `<h1>Privacy</h1>`,
+  "/billet/support/": `<h1>Support</h1>`,
 };
 
 function page(route, body) {
