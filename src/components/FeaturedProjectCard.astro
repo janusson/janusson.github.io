@@ -28,6 +28,21 @@ const { project } = Astro.props;
 
   <p class="featured-desc">{project.description}</p>
 
+  <dl class="featured-facts">
+    <div>
+      <dt>Problem</dt>
+      <dd>{project.problem}</dd>
+    </div>
+    <div>
+      <dt>Status</dt>
+      <dd>{project.status}</dd>
+    </div>
+    <div>
+      <dt>Limits</dt>
+      <dd>{project.limits}</dd>
+    </div>
+  </dl>
+
   <!-- Compact inline metadata chips (Stack / Domain / License) -->
   <ul class="featured-chips">
     {
@@ -132,6 +147,35 @@ const { project } = Astro.props;
     margin: 0;
     font-size: 0.95rem;
     line-height: 1.65;
+  }
+
+  .featured-facts {
+    display: grid;
+    gap: 0.7em;
+    margin: 0;
+  }
+
+  .featured-facts div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.75em;
+  }
+
+  .featured-facts dt {
+    padding-top: 0.15em;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .featured-facts dd {
+    margin: 0;
+    color: var(--color-body);
+    font-size: 0.9rem;
+    line-height: 1.55;
   }
 
   .featured-chips {

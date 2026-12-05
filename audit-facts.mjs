@@ -169,10 +169,12 @@ for (const rec of employment.filter((r) => r.file.endsWith(CANONICAL_SOURCE))) {
   canonical.set(rec.employer, { window: { start: rec.start, end: rec.end }, role: rec.role });
 }
 
+// An empty canonical record must fail the build. Skipping the cross-checks
+// silently would leave employment dates and titles unverified.
 if (canonical.size === 0) {
-  flag("infos", "INFO", "no canonical employment source found", [
+  flag("discrepancies", "DISCREPANCY", "no canonical employment source found", [
     `  ${CANONICAL_SOURCE} contains no structured career entries — ` +
-      "employment window/title cross-checks skipped",
+      "employment window/title cross-checks cannot run",
   ]);
 }
 

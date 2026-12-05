@@ -1,37 +1,34 @@
 ---
 layout: ../layouts/BaseLayout.astro
 title: Contact
-description: Contact Eric Janusson, analytical chemist and mass spectrometrist in British Columbia, Canada.
+description: Contact Eric Janusson, PhD, about senior scientific and technical roles, consulting, and research collaborations. Based in British Columbia, Canada.
 ---
 
 import Icon from "../components/Icon.astro";
 import "../styles/contact.css";
+import ResumeLink from "../components/ResumeLink.astro";
 
 # Contact
 
-I'm based in British Columbia and open to roles in analytical chemistry, mass spectrometry, CMC
-analytical development, and laboratory leadership. I also take on selected consulting and research
-projects.
+I'm based in British Columbia, Canada. I'm primarily looking for a senior analytical science,
+analytical development (including CMC), or scientific software role. I also take on selected
+consulting and research collaborations.
 
-Email is the best way to reach me. A short note about the role or the analytical problem is enough
-to get started.
+Email is the best route for role enquiries. A short note about the role or the analytical problem is
+enough to get started.
+
+<p>
+  <ResumeLink primary />
+</p>
 
 <div class="contact-grid">
-  <a class="contact-card" href="mailto:eric@ericjanusson.ca">
+  <a class="contact-card contact-card--primary" href="mailto:eric@ericjanusson.ca">
     <Icon name="envelope" />
     <span class="contact-card-label">Email</span>
-    <span class="contact-card-value">eric@ericjanusson.ca</span>
+    {/* JSX string: MDX would autolink a bare email and nest <a> inside the card. */}
+    <span class="contact-card-value">{"eric@ericjanusson.ca"}</span>
   </a>
-  <a
-    class="contact-card"
-    href="https://www.linkedin.com/in/eric-janusson"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <Icon name="linkedin" />
-    <span class="contact-card-label">LinkedIn</span>
-    <span class="contact-card-value">linkedin.com/in/eric-janusson</span>
-  </a>
+
   <a
     class="contact-card"
     href="https://github.com/janusson"
@@ -51,5 +48,15 @@ to get started.
     <Icon name="orcid" />
     <span class="contact-card-label">ORCID</span>
     <span class="contact-card-value">0000-0002-3207-7067</span>
+  </a>
+  <a
+    class="contact-card"
+    href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ&hl=en"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <Icon name="graduation-cap" />
+    <span class="contact-card-label">Google Scholar</span>
+    <span class="contact-card-value">Publication profile</span>
   </a>
 </div>

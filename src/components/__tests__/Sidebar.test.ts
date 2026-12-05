@@ -14,13 +14,13 @@ const NAV_LINKS = [
   { label: "Posts", href: "/posts/" },
   { label: "Projects", href: "/projects/" },
   { label: "Publications", href: "/publications/" },
-  { label: "About", href: "/about/" },
+  { label: "Experience", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
 
 const SOCIAL_LINKS = [
   { name: "GitHub", href: "https://github.com/janusson" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/eric-janusson" },
+
   {
     name: "Google Scholar",
     href: "https://scholar.google.com/citations?user=PaUrfcQAAAAJ&hl=en",

@@ -1,10 +1,13 @@
 ---
 layout: ../layouts/BaseLayout.astro
-title: About
-description: Eric Janusson's work in mass spectrometry, analytical method development, and laboratory operations.
+title: Experience
+description: Professional experience of Eric Janusson, PhD, in analytical method development, mass spectrometry, laboratory operations, and scientific software.
 ---
 
-# About
+import "../styles/experience.css";
+import ResumeLink from "../components/ResumeLink.astro";
+
+# Experience
 
 <img
   src="/assets/images/eric-janusson.jpg"
@@ -16,49 +19,116 @@ description: Eric Janusson's work in mass spectrometry, analytical method develo
   class="about-portrait"
 />
 
-I'm an analytical chemist and mass spectrometrist based in British Columbia. I develop and validate
-analytical methods, commission laboratory instruments, and write Python software to analyse the data
-they produce.
+I'm an analytical scientist and scientific software developer based in British Columbia. I develop
+and validate analytical methods, commission laboratory instruments, and write Python software to
+analyse the data they produce.
 
-## Laboratory work
+<p>
+  <ResumeLink primary />
+</p>
+
+**Roles I'm targeting:** senior analytical scientist, analytical development and CMC, mass
+spectrometry, laboratory leadership, and scientific software. See [Contact](/contact/) for
+availability.
+
+## Demonstrated technical competencies
+
+<div class="competency-grid">
+
+<section class="competency-group">
+
+### Hands-on instrumentation and separations
+
+- LC-MS/MS and LC-MS
+- GC-MS
+- ICP-MS and ICP-OES
+- HPLC and UPLC
+- Orbitrap (protein-standard and peptide work at Glasgow)
+- QTOF, Synapt, and TWIMS (travelling-wave ion mobility)
+- Triple quadrupole (QqQ, PhD real-time MS/MS), ion trap, and magnetic sector mass spectrometers
+- FTIR, UV–Vis, and NMR spectroscopy
+
+</section>
+
+<section class="competency-group">
+
+### Analytical development and quality
+
+- Analytical method development and validation
+- Trace-element analysis
+- Untargeted LC-MS/MS profiling
+- Laboratory commissioning
+- ISO/IEC 17025-aligned documentation
+- GMP batch review, deviation investigations, and stability testing
+
+</section>
+
+<section class="competency-group">
+
+### Scientific computing
+
+- Python
+- Spectral similarity and candidate annotation
+- Scientific data pipelines and reproducible workflows
+- Local MSP and SQLite spectral libraries
+- Model Context Protocol (MCP) integration
+- Git version control and continuous integration (GitHub Actions) in public repositories
+
+</section>
+
+</div>
+
+## Industry and laboratory experience
 
 - **Analytical development and laboratory operations | TMC Manufacturing (2024 – 2026)**
 
-  I developed and validated trace-element methods for stable-isotope production. I helped bring
-  testing in-house, wrote the capital proposal for ion chromatography and ICP-MS, and worked with
-  the vendor on ICP-MS commissioning. My work also included GMP batch review, deviation
-  investigations, and stability testing.
+  - Developed and validated trace-element methods to support stable-isotope production against a
+    ≥99.999% product purity specification.
+  - Validated methods so the laboratory could run trace-element tests it had been sending out.
+  - Wrote a capital proposal of more than $500,000 for ion chromatography and ICP-MS.
+  - Worked with the vendor to commission the ICP-MS.
+
+  _Responsibilities:_ GMP batch review, deviation investigations, and stability testing.
 
 - **Lead Chemist | Delic Labs (2021 – 2022)**
 
-  I helped commission the lab, validated methods, and wrote quality documentation aligned with
-  ISO/IEC 17025. I used untargeted LC-MS/MS to profile complex samples and developed a Python
-  workflow for processing and annotating the spectra.
+  - Helped commission the laboratory and validated analytical methods.
+  - Wrote quality documentation aligned with ISO/IEC 17025.
+  - Used untargeted LC-MS/MS to profile complex samples.
+  - Developed a Python workflow to process untargeted LC-MS/MS data from botanical, fungal, and
+    pharmaceutical samples and generate candidate annotations. The workflow processed more than 9,500
+    MS/MS spectra.
 
-## Research
+## Research experience
 
 - **Postdoctoral Research Associate | University of Glasgow (2017 – 2020)**
 
-  I used travelling-wave ion mobility and high-resolution mass spectrometry to study how
-  polyoxometalate clusters assemble. In one study, we compared fructose and glucose as reducing
-  agents. Fructose favoured one Wells–Dawson isomer under the conditions we tested. I wrote Python
-  scripts to process the mass spectrometry data.
-  [Read the cluster chemistry paper](https://eprints.gla.ac.uk/186345/).
+  - Used travelling-wave ion mobility and high-resolution mass spectrometry to study how
+    polyoxometalate clusters assemble.
+  - Compared fructose and glucose as reducing agents. Fructose favoured one Wells–Dawson isomer under
+    the conditions tested.
+  - Wrote Python scripts to process the mass spectrometry data.
+  - [Read the cluster chemistry paper](https://eprints.gla.ac.uk/186345/).
 
 - **PhD Researcher | University of Victoria (2012 – 2017)**
 
-  I studied how solvent composition and the position of the electrospray emitter affect ion
-  signals. For my dissertation, I developed methods to monitor reactions by mass spectrometry in
-  real time. In one study, I used pressurized sample infusion to follow charged species as
-  phosphine ligands activated a palladium precatalyst. We used UV–Vis to track the neutral
-  precatalyst.
-  [Read the palladium paper](https://pubs.rsc.org/en/content/articlelanding/2017/cc/c6cc08824d).
+  - Studied how solvent composition and the position of the electrospray emitter affect ion signals.
+  - Developed methods to monitor reactions by mass spectrometry in real time for my dissertation.
+  - In one study, used pressurized sample infusion to follow charged species as phosphine ligands
+    activated a palladium precatalyst. UV–Vis tracked the neutral precatalyst.
+  - [Read the palladium paper](https://pubs.rsc.org/en/content/articlelanding/2017/cc/c6cc08824d).
 
 [See my publications](/publications/).
 
-## Software
+## Independent scientific software
 
-I maintain [MassFlow](https://github.com/janusson/MassFlow) for local MS/MS library searches and
-[MSMCP](https://msmcp.dev/) for running mass spectrometry calculations from MCP clients. I'm also
-developing MassPilot, a private tool for reviewing the evidence behind LC-HRMS annotations.
+- **MassFlow** (open source, MIT). I maintain this tool for local MS/MS library searches. It ranks
+  candidate annotations by spectral similarity and writes a provenance file for each run.
+  [GitHub](https://github.com/janusson/MassFlow)
+- **MSMCP** (open source, MIT). I maintain this server for mass spectrometry checks, spectrum
+  comparison, and library search from MCP clients. Computations run locally on your data.
+  [Documentation](https://msmcp.dev/) · [GitHub](https://github.com/janusson/MSMCP)
+- **MassPilot** (private, in development). A tool for reviewing the evidence behind LC-HRMS
+  annotations.
+
 [See the projects](/projects/).

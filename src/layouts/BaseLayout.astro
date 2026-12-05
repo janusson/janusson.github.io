@@ -22,10 +22,17 @@ const DEFAULT_IMAGE = "/assets/images/Spectral-Similarity-Networking-3-Large.png
 
 const { frontmatter, math = false } = Astro.props;
 const { title, description, image } = frontmatter || Astro.props;
-const pageDescription = description || "Eric Janusson, analytical chemist and mass spectrometrist.";
+const pageDescription =
+  description ||
+  "Eric Janusson, PhD: analytical method development, mass spectrometry, laboratory operations, and scientific software.";
 /** Pages that already carry the name keep their title; the rest get the byline. */
 const pageTitle = title.includes("Eric Janusson") ? title : `${title} · Dr. Eric Janusson`;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || "https://ericjanusson.ca");
+// Astro renders the error route at /404 but emits the file as /404.html.
+const isErrorPage = /^\/404\/?$/.test(Astro.url.pathname);
+const canonicalUrl = new URL(
+  isErrorPage ? "/404.html" : Astro.url.pathname,
+  Astro.site || "https://ericjanusson.ca",
+);
 if (
   !canonicalUrl.pathname.endsWith("/") &&
   !canonicalUrl.pathname.split("/").pop()?.includes(".")
@@ -41,7 +48,7 @@ const hasPosts = Object.keys(import.meta.glob("../content/blog/**/*.{md,mdx}")).
 
 /**
  * Structured identity data (schema.org Person). Mirrors exactly the record
- * linked from the site — ORCID, Scholar, GitHub, LinkedIn, and education
+ * linked from the site — ORCID, Scholar, GitHub, and education
  * — so search engines and sourcing tools read the same facts
  * a human visitor does.
  */
@@ -50,9 +57,9 @@ const personSchema = {
   "@type": "Person",
   name: "Eric Janusson",
   honorificPrefix: "Dr.",
-  jobTitle: "Analytical Chemist & Mass Spectrometrist",
+  jobTitle: "Analytical Scientist and Scientific Software Developer",
   description:
-    "Analytical chemist and mass spectrometrist working in analytical method development and validation, laboratory operations, and scientific Python.",
+    "Analytical scientist and scientific software developer working in mass spectrometry, analytical method development and validation, laboratory operations, and scientific computing.",
   url: "https://ericjanusson.ca",
   email: "eric@ericjanusson.ca",
   homeLocation: {
@@ -63,13 +70,12 @@ const personSchema = {
     "https://orcid.org/0000-0002-3207-7067",
     "https://scholar.google.com/citations?user=PaUrfcQAAAAJ&hl=en",
     "https://github.com/janusson",
-    "https://www.linkedin.com/in/eric-janusson",
   ],
   alumniOf: [{ "@type": "CollegeOrUniversity", name: "University of Victoria" }],
   knowsAbout: [
     "Mass spectrometry",
     "Analytical chemistry",
-    "CMC analytical development",
+    "Trace-element analysis",
     "Electrospray ionization",
     "Ion mobility spectrometry",
     "High-resolution mass spectrometry",
@@ -78,6 +84,7 @@ const personSchema = {
     "Method development and validation",
     "Quality assurance and quality control",
     "Scientific Python",
+    "Scientific computing",
     "Open-source software",
   ],
 };
@@ -90,6 +97,7 @@ const personSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="description" content={pageDescription} />
+    {isErrorPage && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- OpenGraph -->
@@ -402,10 +410,19 @@ const personSchema = {
         margin-inline: auto;
       }
 
-      /* Inline links inside prose are distinguished by colour alone
-         (#658594 measures 2.35:1 against body text). Underline them; cards,
-         chips and standalone links keep their own treatment. */
-      .content-container p a {
+      /* Inline links inside prose are distinguished by colour alone — the
+         link colour measures 1.51:1 against body text and 1.10:1 against a
+         figure caption, both under the 3:1 WCAG 1.4.1 asks before colour can
+         carry the distinction. Underline them in every prose container, not
+         just <p>: a list item that is a link (a blog "further reading"
+         entry) and a link inside a caption were missing the underline.
+
+         Component links (cards, chips, the theme nav) always carry a class,
+         so `> a:not([class])` keeps this rule to unstyled prose links while
+         leaving their own treatment — and heading links nested in a list —
+         intact. */
+      .content-container p a:not([class]),
+      .content-container :is(li, figcaption, dd, td, blockquote) > a:not([class]) {
         text-decoration: underline;
         text-underline-offset: 0.18em;
       }

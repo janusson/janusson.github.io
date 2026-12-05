@@ -136,6 +136,13 @@ describe("Pagefind result rendering & sanitization", () => {
     expect(html).toContain("&lt;b onclick=&quot;x&quot;&gt;tag&lt;/b&gt;");
   });
 
+  it("rejects backslash paths that browsers normalise into protocol-relative URLs", () => {
+    // Browsers treat `\` as `/` when resolving a URL, so `/[\]evil.example/`
+    // would resolve off-site even though it starts with a single slash.
+    expect(sanitizeResultUrl("/\\evil.example/steal")).toBe("#");
+    expect(sanitizeResultUrl("/\\/evil.example")).toBe("#");
+  });
+
   it("handles missing optional metadata, vbscript/data URLs, and default importer failure cleanly", async () => {
     expect(sanitizeResultUrl("vbscript:msgbox(1)")).toBe("#");
     expect(sanitizeResultUrl("data:text/html,<h1>x</h1>")).toBe("#");
