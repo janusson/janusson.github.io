@@ -134,10 +134,15 @@ try {
   console.log("\n═══ interactive & runtime checks (1280px) ═══");
   await page.setViewportSize({ width: 1280, height: 844 });
 
-  // Verify live Pagefind search returns MSMCP article on /posts/
+  // Verify live Pagefind search returns MSMCP article on /posts/. The first
+  // query also loads the index, so wait for results instead of a fixed delay.
   await page.goto(`${site}/posts/`, { waitUntil: "networkidle" });
   await page.fill("#search-input", "MSMCP");
-  await page.waitForTimeout(400);
+  await page
+    .waitForFunction(() => document.querySelectorAll("#search-results a").length > 0, null, {
+      timeout: 10000,
+    })
+    .catch(() => {});
   const searchMatched = await page.evaluate(() =>
     [...document.querySelectorAll("#search-results a")].some((a) =>
       a.getAttribute("href")?.includes("2026-11-16-msmcp-architecture-and-provenance"),
