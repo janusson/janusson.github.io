@@ -194,6 +194,101 @@ try {
     );
   }
 
+  // The mobile header must reserve its own space: no floating button over the
+  // page, and the drawer opens below the header so the toggle stays clickable.
+  console.log("\n═══ mobile header & drawer (390px) ═══");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${site}/`, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+
+  const headerLayout = await page.evaluate(() => {
+    const header = document.querySelector("header.mobile-header");
+    const toggle = document.querySelector(".sidebar-menu-toggle");
+    const main = document.querySelector("main");
+    if (!(header instanceof HTMLElement) || !(toggle instanceof HTMLElement) || !main) return null;
+    const h = header.getBoundingClientRect();
+    return {
+      headerHeight: h.height,
+      toggleInside: header.contains(toggle),
+      mainTop: main.getBoundingClientRect().top,
+    };
+  });
+  check(
+    "mobile header sits in flow above the content",
+    headerLayout !== null &&
+      headerLayout.headerHeight > 0 &&
+      headerLayout.mainTop >= headerLayout.headerHeight - 1,
+    headerLayout
+      ? `header ${Math.round(headerLayout.headerHeight)}px, main starts at ${Math.round(headerLayout.mainTop)}px`
+      : "header or main missing",
+  );
+  check(
+    "menu toggle lives inside the header",
+    headerLayout?.toggleInside === true,
+    headerLayout?.toggleInside ? "" : "toggle is not a header child",
+  );
+
+  const headerSticky = await page.evaluate(async () => {
+    const header = document.querySelector("header.mobile-header");
+    if (!(header instanceof HTMLElement)) return false;
+    window.scrollTo(0, 800);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const top = header.getBoundingClientRect().top;
+    window.scrollTo(0, 0);
+    return Math.abs(top) <= 1;
+  });
+  check("mobile header stays pinned while scrolling", headerSticky === true);
+
+  await page.click(".sidebar-menu-toggle");
+  await page.waitForTimeout(400);
+  const openState = await page.evaluate(() => {
+    const drawer = document.getElementById("sidebar");
+    const toggle = document.querySelector(".sidebar-menu-toggle");
+    const main = document.querySelector(".main-content");
+    const header = document.querySelector("header.mobile-header");
+    return {
+      expanded: toggle?.getAttribute("aria-expanded"),
+      drawerTop: drawer?.getBoundingClientRect().top ?? -1,
+      headerHeight: header?.getBoundingClientRect().height ?? 0,
+      visibility: drawer ? getComputedStyle(drawer).visibility : "missing",
+      focusInDrawer: drawer?.contains(document.activeElement) ?? false,
+      mainInert: main?.hasAttribute("inert") ?? false,
+    };
+  });
+  check("drawer opens", openState.expanded === "true" && openState.visibility === "visible");
+  check(
+    "drawer opens below the header",
+    openState.drawerTop >= openState.headerHeight - 1,
+    `drawer top ${Math.round(openState.drawerTop)}px / header ${Math.round(openState.headerHeight)}px`,
+  );
+  check("focus moves into the drawer", openState.focusInDrawer === true);
+  check("background content is inert while open", openState.mainInert === true);
+
+  // Tab is trapped between the toggle and the drawer links.
+  await page.keyboard.press("Tab");
+  const trapped = await page.evaluate(() => document.activeElement?.className ?? "");
+  check("Tab stays inside the drawer controls", trapped.includes("sidebar-menu-toggle"));
+
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(400);
+  const closedState = await page.evaluate(() => {
+    const drawer = document.getElementById("sidebar");
+    const toggle = document.querySelector(".sidebar-menu-toggle");
+    const main = document.querySelector(".main-content");
+    return {
+      expanded: toggle?.getAttribute("aria-expanded"),
+      visibility: drawer ? getComputedStyle(drawer).visibility : "missing",
+      focusRestored: document.activeElement === toggle,
+      mainInert: main?.hasAttribute("inert") ?? false,
+    };
+  });
+  check(
+    "Escape closes the drawer",
+    closedState.expanded === "false" && closedState.visibility === "hidden",
+  );
+  check("focus returns to the menu toggle", closedState.focusRestored === true);
+  check("background content is interactive again", closedState.mainInert === false);
+
   check(
     "zero browser runtime/console errors",
     runtimeErrors.length === 0,

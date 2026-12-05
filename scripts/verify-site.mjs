@@ -163,7 +163,7 @@ function verifyDist() {
   // App Store review links to these URLs, so they must stay resolvable and
   // canonicalise to themselves. They are static files, so the sitemap never
   // lists them.
-  for (const route of ["/billet/privacy/", "/billet/support/"]) {
+  for (const route of ["/billet/", "/billet/privacy/", "/billet/support/"]) {
     const page = routes.get(route);
     if (!page) {
       failures.push(`Registered Billet URL is missing from dist/: ${route}`);

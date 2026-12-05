@@ -5,8 +5,15 @@ import ResumeLink from "../components/ResumeLink.astro";
 
 const outcomes = [
   {
+    label: "Analytical programme leadership",
+    detail:
+      "As acting technical lead I managed the analytical programme and owned its QA/QC procedures, including GMP batch record review, deviation investigations, and the stability programme.",
+    context: "TMC Manufacturing",
+  },
+  {
     label: "In-house trace-element testing",
-    detail: "I validated methods so the lab could run trace-element tests it had been sending out.",
+    detail:
+      "I validated methods so the lab could run trace-element tests it had been sending out, saving more than $100,000 a year on external testing.",
     context: "TMC Manufacturing",
   },
   {
@@ -35,24 +42,25 @@ const softwareScope: Record<string, string> = {
 ---
 
 <BaseLayout
-  title="Eric Janusson, PhD | Analytical Scientist & Scientific Software"
-  description="Eric Janusson, PhD: analytical method development, mass spectrometry, laboratory operations, and scientific software. Based in British Columbia and available for senior roles."
+  title="Eric Janusson, PhD | Analytical Chemistry, Mass Spectrometry & Scientific Software"
+  description="Eric Janusson, PhD: analytical chemistry and mass spectrometry leadership, analytical method development, laboratory operations, and scientific software. Based in British Columbia and available for senior roles."
 >
   <div class="portfolio">
     <header class="hero">
       <div>
         <p class="label">British Columbia, Canada</p>
         <h1>Eric Janusson<span>, PhD</span></h1>
-        <p class="specialty">Analytical scientist and scientific software developer</p>
+        <p class="specialty">Analytical chemist and scientific software developer</p>
         <p class="intro">
           I specialize in mass spectrometry, analytical method development, and technically
           difficult measurement workflows. I also build scientific software for the data those
-          workflows produce.
+          workflows produce. I have led analytical development programmes end to end: commissioning
+          instruments, owning QA/QC procedures, and delivering validated methods into routine use.
         </p>
         <ul class="specialties">
           <li>Mass spectrometry</li>
           <li>Analytical method development and validation</li>
-          <li>Laboratory operations</li>
+          <li>Laboratory leadership and QA/QC ownership</li>
           <li>Scientific computing</li>
         </ul>
         <p class="availability">
@@ -91,9 +99,9 @@ const softwareScope: Record<string, string> = {
         }
       </ul>
       <p class="section-note">
-        At Delic Labs I helped commission the laboratory and wrote ISO/IEC 17025-aligned
-        documentation. My TMC work also included GMP batch review, deviation investigations, and
-        stability testing.
+        At Delic Labs I commissioned a federally authorized analytical laboratory, wrote its ISO/IEC
+        17025-aligned documentation, and launched external-client analytical services. At TMC I also
+        mentored across chemistry and engineering teams.
       </p>
       <a class="section-link" href="/about/"
         >Full professional experience <span aria-hidden="true">→</span></a

@@ -43,3 +43,14 @@ dist/
 # 7. Heavy Mock Data in Testing
 tests/data/
 tests/fixtures/*.json
+
+# 8. Local agent artefacts — Delta clones/worktrees, caches, editor tasks.
+#    These exist only on a maintainer's machine and never belong in an export.
+**/.delta/
+.delta/
+**/.worktrees/
+.worktrees/
+**/.agents/
+.agents/
+.impeccable/
+.zed/

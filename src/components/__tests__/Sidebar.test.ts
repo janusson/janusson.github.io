@@ -11,10 +11,10 @@ import Sidebar from "../Sidebar.astro";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Posts", href: "/posts/" },
+  { label: "Experience", href: "/about/" },
   { label: "Projects", href: "/projects/" },
   { label: "Publications", href: "/publications/" },
-  { label: "Experience", href: "/about/" },
+  { label: "Posts", href: "/posts/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
 
@@ -132,6 +132,23 @@ describe("Sidebar component", () => {
 
     // Hamburger glyph structure
     expect(toggle.querySelector(".hamburger-box .hamburger-inner")).not.toBeNull();
+  });
+
+  it("renders the menu toggle inside a compact mobile header", async () => {
+    const dom = await renderSidebar();
+    const header = getBySelector(dom, "header.mobile-header");
+    const toggle = getByRole(dom, "button", { name: "Toggle navigation menu" });
+
+    // The toggle lives inside the header, which sits in normal flow so it
+    // reserves space instead of floating over the page content.
+    expect(header.contains(toggle)).toBe(true);
+
+    const brand = within(header).getByRole("link", { name: "Eric Janusson" });
+    expect(brand.getAttribute("href")).toBe("/");
+
+    // The drawer follows the header in DOM order; the mobile stylesheet opens
+    // it below the sticky header so the toggle stays clickable.
+    expect(header.nextElementSibling?.id).toBe("sidebar");
   });
 
   it("omits the bio tagline, identity block, and copyright footer", async () => {

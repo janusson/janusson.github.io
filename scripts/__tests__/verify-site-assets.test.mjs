@@ -13,7 +13,8 @@ const fixtures = [];
 const BASE_PAGES = {
   "/": `<h1 id="top">Home</h1>`,
   "/about/": `<h1 id="top">Experience</h1>`,
-  // Registered App Store URLs; the verifier requires both to exist.
+  // Registered App Store URLs; the verifier requires all three to exist.
+  "/billet/": `<h1>Billet</h1>`,
   "/billet/privacy/": `<h1>Privacy</h1>`,
   "/billet/support/": `<h1>Support</h1>`,
 };

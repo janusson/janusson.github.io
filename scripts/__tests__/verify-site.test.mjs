@@ -38,7 +38,11 @@ function build(home = {}, about = {}, overrides = {}) {
       body: '<a href="/">Home</a>',
       ...about,
     }),
-    // Registered App Store URLs; the verifier requires both to exist.
+    // Registered App Store URLs; the verifier requires all three to exist.
+    "dist/billet/index.html": page({
+      canonical: `${ORIGIN}/billet/`,
+      body: "<h1>Billet</h1>",
+    }),
     "dist/billet/privacy/index.html": page({
       canonical: `${ORIGIN}/billet/privacy/`,
       body: "<h1>Privacy</h1>",
@@ -90,7 +94,7 @@ describe("verify-site", () => {
 
     expect(result.stderr).toBe("");
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain("SITE VERIFICATION PASSED: 4 HTML routes");
+    expect(result.stdout).toContain("SITE VERIFICATION PASSED: 5 HTML routes");
   });
 
   it("rejects a link to a route that was not built", () => {

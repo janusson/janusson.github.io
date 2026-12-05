@@ -11,10 +11,10 @@ const { showPosts = true } = Astro.props;
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Posts", href: "/posts/" },
+  { label: "Experience", href: "/about/" },
   { label: "Projects", href: "/projects/" },
   { label: "Publications", href: "/publications/" },
-  { label: "Experience", href: "/about/" },
+  { label: "Posts", href: "/posts/" },
   { label: "Contact", href: "/contact/" },
 ].filter((item) => showPosts || item.href !== "/posts/");
 
@@ -41,20 +41,24 @@ const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
 const currentPath = normalizePath(Astro.url.pathname);
 ---
 
-<!-- ═══ Mobile hamburger (hidden on desktop) ═══
-     Rendered as a sibling of <aside> so it stays pinned to the viewport
-     while the drawer itself is translated off-canvas. -->
-<button
-  class="sidebar-menu-toggle"
-  aria-expanded="false"
-  aria-controls="sidebar"
-  aria-label="Toggle navigation menu"
-  type="button"
->
-  <span class="hamburger-box">
-    <span class="hamburger-inner"></span>
-  </span>
-</button>
+<!-- ═══ Compact mobile header (≤768px) ═══
+     Lives in normal flow so it reserves its own space instead of floating
+     over the page; `position: sticky` keeps it reachable while scrolling.
+     The drawer below opens underneath it, so the toggle stays clickable. -->
+<header class="mobile-header">
+  <a class="mobile-header-brand" href="/">Eric Janusson</a>
+  <button
+    class="sidebar-menu-toggle"
+    aria-expanded="false"
+    aria-controls="sidebar"
+    aria-label="Toggle navigation menu"
+    type="button"
+  >
+    <span class="hamburger-box">
+      <span class="hamburger-inner"></span>
+    </span>
+  </button>
+</header>
 
 <!-- ═══ Sidebar: fixed left rail on desktop, off-canvas drawer on mobile ═══ -->
 <aside class="sidebar" id="sidebar" tabindex="-1">
@@ -215,6 +219,10 @@ const currentPath = normalizePath(Astro.url.pathname);
   }
 
   /* ── Mobile-only chrome: hidden on desktop ── */
+  .mobile-header {
+    display: none;
+  }
+
   .sidebar-menu-toggle {
     display: none;
   }
@@ -283,25 +291,50 @@ const currentPath = normalizePath(Astro.url.pathname);
        ═══════════════════════════════════════════════ */
 
   @media (max-width: 768px) {
-    /* ── Floating hamburger toggle (top left of the viewport) ── */
-    .sidebar-menu-toggle.enhanced {
-      position: fixed;
-      top: 0.75rem;
-      left: 0.75rem;
+    /* ── Compact header: in flow, sticky, own space ── */
+    .mobile-header {
+      position: sticky;
+      top: 0;
       z-index: 130;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: var(--mobile-header-height);
+      padding: 0 0.9rem;
+      background: var(--color-sidebar);
+      border-bottom: 1px solid rgba(34, 50, 73, 0.5);
+    }
+
+    .mobile-header-brand {
+      color: var(--color-heading);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .mobile-header-brand:hover {
+      color: var(--color-heading);
+      text-decoration: none;
+      text-shadow: none;
+    }
+
+    /* ── Menu toggle inside the header ── */
+    .sidebar-menu-toggle.enhanced {
+      display: flex;
+      align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       padding: 0;
       margin: 0;
-      background: var(--color-sidebar);
+      background: transparent;
       border: 1px solid rgba(34, 50, 73, 0.5);
       border-radius: 8px;
       cursor: pointer;
       color: var(--color-accent);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
       -webkit-tap-highlight-color: transparent;
       transition:
@@ -318,7 +351,7 @@ const currentPath = normalizePath(Astro.url.pathname);
       outline-offset: 2px;
     }
 
-    /* ── Drawer: slides in from the left, overlaying the content ── */
+    /* ── Drawer: opens below the header, overlaying the content ── */
     .sidebar {
       position: relative;
       width: 100%;
@@ -327,9 +360,10 @@ const currentPath = normalizePath(Astro.url.pathname);
 
     .sidebar.enhanced {
       position: fixed;
+      top: var(--mobile-header-height);
       width: min(85vw, 300px);
-      height: 100vh;
-      height: 100dvh;
+      height: calc(100vh - var(--mobile-header-height));
+      height: calc(100dvh - var(--mobile-header-height));
       z-index: 120;
       transform: translateX(-100%);
       visibility: hidden; /* removes it from the tab order when closed */
@@ -349,7 +383,7 @@ const currentPath = normalizePath(Astro.url.pathname);
     .sidebar-backdrop {
       display: block;
       position: fixed;
-      inset: 0;
+      inset: var(--mobile-header-height) 0 0 0;
       z-index: 110;
       background: rgba(0, 0, 0, 0.5);
       opacity: 0;
@@ -366,10 +400,6 @@ const currentPath = normalizePath(Astro.url.pathname);
     .sidebar-inner {
       padding: 1rem;
       height: auto;
-    }
-
-    .sidebar.enhanced .sidebar-inner {
-      padding: 4.75rem 1rem 1.5rem; /* top clears the floating hamburger */
       min-height: 100%;
     }
 

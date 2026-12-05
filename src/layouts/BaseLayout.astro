@@ -24,7 +24,7 @@ const { frontmatter, math = false } = Astro.props;
 const { title, description, image } = frontmatter || Astro.props;
 const pageDescription =
   description ||
-  "Eric Janusson, PhD: analytical method development, mass spectrometry, laboratory operations, and scientific software.";
+  "Eric Janusson, PhD: analytical chemistry, mass spectrometry, laboratory leadership, and scientific software.";
 /** Pages that already carry the name keep their title; the rest get the byline. */
 const pageTitle = title.includes("Eric Janusson") ? title : `${title} · Dr. Eric Janusson`;
 // Astro renders the error route at /404 but emits the file as /404.html.
@@ -57,9 +57,9 @@ const personSchema = {
   "@type": "Person",
   name: "Eric Janusson",
   honorificPrefix: "Dr.",
-  jobTitle: "Analytical Scientist and Scientific Software Developer",
+  jobTitle: "Analytical Chemist and Scientific Software Developer",
   description:
-    "Analytical scientist and scientific software developer working in mass spectrometry, analytical method development and validation, laboratory operations, and scientific computing.",
+    "Analytical chemist and scientific software developer working in mass spectrometry, analytical method development and validation, laboratory leadership, and scientific computing.",
   url: "https://ericjanusson.ca",
   email: "eric@ericjanusson.ca",
   homeLocation: {
@@ -135,6 +135,7 @@ const personSchema = {
                ═══════════════════════════════════════════════════ */
       :root {
         --sidebar-width: 280px;
+        --mobile-header-height: 3.25rem; /* compact in-flow header on ≤768px */
         --content-max-width: 48rem; /* ≈ Tailwind max-w-3xl — centered prose column */
         --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         --font-mono: "JetBrains Mono", "Fira Code", monospace;
@@ -198,7 +199,7 @@ const personSchema = {
       .skip-link {
         position: fixed;
         top: 0.75rem;
-        left: 4.25rem;
+        left: 0.75rem;
         z-index: 200;
         padding: 0.5rem 1rem;
         background: var(--color-sidebar);
@@ -599,8 +600,14 @@ const personSchema = {
 
         .main-content {
           margin-left: 0;
-          /* Top padding clears the floating hamburger button */
-          padding: 4.5rem 1.25rem 3rem;
+          /* The mobile header sits in normal flow, so no clearance padding
+             is needed here — content starts below it. */
+          padding: 1.75rem 1.25rem 3rem;
+        }
+
+        /* Keep in-page anchors clear of the sticky mobile header. */
+        [id] {
+          scroll-margin-top: calc(var(--mobile-header-height) + 0.75rem);
         }
       }
     </style>
