@@ -60,7 +60,7 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
     <hr />
 
     <nav class="post-nav" aria-label="Post navigation">
-      <a href="/posts/" class="btn btn--primary">&larr; All posts</a>
+      <a href="/posts/" class="btn btn--primary">&larr; All writing</a>
     </nav>
   </article>
 </BaseLayout>
@@ -79,3 +79,45 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
     margin-top: 2rem;
   }
 </style>
+
+<!-- Technical diagrams are rendered locally on article pages. -->
+<script>
+  const DIAGRAM_SELECTOR =
+    'pre[data-language="mermaid"], pre:has(code.language-mermaid), pre.mermaid, div.mermaid';
+
+  async function renderMermaidDiagrams() {
+    if (!document.querySelector(DIAGRAM_SELECTOR)) return;
+
+    const { default: mermaid } = await import("mermaid");
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "dark",
+      // Enforce strict sanitization even on repository-authored diagrams.
+      securityLevel: "strict",
+    });
+
+    const blocks = document.querySelectorAll(DIAGRAM_SELECTOR);
+    for (const el of blocks) {
+      if (el.hasAttribute("data-mermaid-rendered")) continue;
+      el.setAttribute("data-mermaid-rendered", "true");
+
+      // Extract raw diagram text from <code> child if present,
+      // otherwise fall back to the element's own textContent.
+      const codeEl = el.querySelector("code.language-mermaid");
+      const source = codeEl ? codeEl.textContent || "" : el.textContent || "";
+
+      const id = "mermaid-" + Math.random().toString(36).substring(2, 9);
+      try {
+        const { svg } = await mermaid.render(id, source);
+        const container = document.createElement("div");
+        container.className = "mermaid-container";
+        container.innerHTML = svg;
+        el.replaceWith(container);
+      } catch (err) {
+        console.error("Mermaid render failed:", err);
+      }
+    }
+  }
+
+  renderMermaidDiagrams();
+</script>

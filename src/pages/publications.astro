@@ -13,253 +13,149 @@ const grouped = PUBLICATION_THEMES.map((theme) => ({
 ---
 
 <BaseLayout
-  title="Publications"
-  description="Journal articles, preprints, and doctoral research by Eric Janusson."
+  title="Research"
+  description="Research and publications by Eric Janusson on mass spectrometry fundamentals, real-time reaction monitoring, polyoxometalate chemistry, and applied analytical chemistry."
 >
-  <div class="publications-page">
-    <header class="publication-intro">
-      <h1>Publications</h1>
-      <p>Journal articles, preprints, and my doctoral dissertation, grouped by research topic.</p>
-      <p class="scholarly-profiles">
-        <a href="https://orcid.org/0000-0002-3207-7067">ORCID</a>
-        <a href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ">Google Scholar</a>
-      </p>
-    </header>
+  <h1>Research</h1>
+  <p>
+    My research examines how experimental conditions shape mass spectrometry evidence. My doctoral
+    work studied electrospray response and developed methods for following reactions in real time.
+    At Glasgow I used ion mobility and high-resolution mass spectrometry to study metal-oxide
+    cluster assembly. Applied work includes analytical methods for complex sample matrices.
+  </p>
+  <p>
+    Research profiles on <a href="https://orcid.org/0000-0002-3207-7067">ORCID</a> and <a
+      href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ">Google Scholar</a
+    >.
+  </p>
 
-    <div class="bibliography">
-      <aside aria-label="Research themes">
-        <nav aria-label="Jump to a research theme">
-          <ul>
-            {
-              grouped.map((theme) => (
-                <li>
-                  <a href={`#${theme.key}`} class="theme-link" data-theme-nav={theme.key}>
-                    {theme.title}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-      </aside>
-
-      <div class="publication-groups">
+  <div class="bibliography">
+    <nav class="themes" aria-label="Jump to a research theme">
+      <p class="theme-heading">Research themes</p>
+      <p class="scroll-cue">Scroll to see more themes <span aria-hidden="true">→</span></p>
+      <ul>
         {
           grouped.map((theme) => (
-            <section id={theme.key} aria-labelledby={`${theme.key}-heading`}>
-              <header>
-                <h2 id={`${theme.key}-heading`}>{theme.title}</h2>
-                <p>{theme.blurb}</p>
-              </header>
-              <ol class="publication-list">
-                {theme.entries.map(({ id, data }) => (
-                  <li id={id}>
-                    <p class="publication-year">{data.year}</p>
-                    <h3>
-                      {data.url ? (
-                        <a href={data.url}>
-                          <span set:html={data.title} />
-                        </a>
-                      ) : (
-                        <span set:html={data.title} />
-                      )}
-                    </h3>
-                    <p class="citation">
-                      {data.authors.join(", ")}
-                      <br />
-                      <cite>{data.citation}</cite>
-                    </p>
-                    <p class="publication-description">{data.description}</p>
-                    {(data.doi || data.correctionDoi) && (
-                      <div class="publication-links">
-                        {data.doi && (
-                          <a href={`https://doi.org/${data.doi}`} aria-label={`DOI ${data.doi}`}>
-                            DOI <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
-                        {data.correctionDoi && (
-                          <a href={`https://doi.org/${data.correctionDoi}`}>
-                            Correction <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <li>
+              <a href={`#${theme.key}`}>{theme.title}</a>
+            </li>
           ))
         }
-      </div>
+      </ul>
+    </nav>
+    <div class="paper-list">
+      <h2>Publications</h2>
+      {
+        grouped.map((theme) => (
+          <section id={theme.key} aria-labelledby={`${theme.key}-heading`}>
+            <h3 id={`${theme.key}-heading`}>{theme.title}</h3>
+            <p>{theme.blurb}</p>
+            <ol>
+              {theme.entries.map((pub) => (
+                <li>
+                  <p class="metadata">
+                    {pub.data.year} · {pub.data.journal}
+                  </p>
+                  <h4>
+                    {pub.data.url ? (
+                      <a href={pub.data.url}>
+                        <span set:html={pub.data.title} />
+                      </a>
+                    ) : (
+                      <span set:html={pub.data.title} />
+                    )}
+                  </h4>
+                  <p>{pub.data.description}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))
+      }
     </div>
   </div>
 </BaseLayout>
 
 <style>
-  :global(.content-container:has(.publications-page)) {
-    max-width: var(--site-width);
-  }
-
-  .publication-intro {
-    padding-bottom: 1rem;
-  }
-
-  .publication-intro p {
-    margin-bottom: 0.6rem;
-  }
-
-  .scholarly-profiles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem 1.15rem;
-  }
-
   .bibliography {
-    border-top: 1px solid var(--color-border);
-    padding-top: clamp(1.3rem, 4vw, 2rem);
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: var(--space-5);
+    margin-top: var(--space-4);
   }
-
-  aside ul {
-    display: flex;
-    flex-direction: row;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0 0 0.5rem;
-    overflow-x: auto;
+  .themes {
+    position: sticky;
+    top: var(--space-3);
+    align-self: start;
+  }
+  .theme-heading {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .scroll-cue {
+    display: none;
+  }
+  ul,
+  ol {
+    padding: 0;
     list-style: none;
   }
-
-  aside li {
-    margin: 0;
-    flex-shrink: 0;
-  }
-
-  .theme-link {
+  .themes a {
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding-inline: 0.7rem;
-    font-size: 0.83rem;
-    line-height: 1.4;
-    border: 1px solid var(--color-border);
+    padding: var(--space-1);
+    font-size: 0.9375rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
   }
-
-  .theme-link:hover,
-  .theme-link:focus-visible {
-    border-color: var(--color-accent);
+  .paper-list h2 {
+    margin-top: 0;
   }
-
-  .publication-groups {
-    min-width: 0;
+  section {
+    padding-top: var(--space-2);
   }
-
-  .publication-groups section + section {
-    margin-top: 2rem;
-  }
-
-  .publication-groups section > header {
-    padding-bottom: 1rem;
-  }
-
-  h2 {
-    margin: 0 0 0.45rem;
-    padding: 0;
-    border: 0;
-    font: 400 clamp(1.6rem, 3.2vw, 2.25rem)/1.18 var(--font-editorial);
-    letter-spacing: -0.03em;
-  }
-
-  header p {
-    margin: 0;
-    color: var(--color-sidebar-muted);
-  }
-
-  .publication-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .publication-list li {
-    margin: 0;
-    padding-block: 1rem;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .publication-year {
-    margin: 0 0 0.3rem;
-    color: var(--color-accent);
-    font: 0.76rem/1.4 var(--font-mono);
-  }
-
-  h3 {
-    margin: 0 0 0.35rem;
-    line-height: 1.45;
-    font-size: 1.08rem;
-    overflow-wrap: anywhere;
-  }
-
-  h3 a {
-    color: var(--color-heading);
-  }
-
-  h3 a:hover {
-    color: var(--color-accent);
-  }
-
-  .citation {
-    margin-bottom: 0.45rem;
-    font-size: 0.85rem;
-    color: var(--color-sidebar-muted);
-  }
-
-  .publication-description {
-    margin-bottom: 0.25rem;
-    font-size: 0.92rem;
-  }
-
-  .publication-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    font-size: 0.83rem;
-  }
-
-  .publication-links a {
-    padding-block: 0.2rem;
+  section:target > h3 {
     text-decoration: underline;
-    text-underline-offset: 0.22em;
+    text-underline-offset: 0.25em;
   }
-
-  @media (max-width: 767px) {
-    aside {
-      margin-bottom: 1.35rem;
-    }
+  section li {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: var(--space-2);
   }
-
-  @media (min-width: 768px) {
+  section li .metadata {
+    margin-bottom: var(--space-half);
+  }
+  h4 {
+    margin: 0 0 var(--space-1);
+    font-size: 1.0625rem;
+  }
+  @media (max-width: 56rem) {
     .bibliography {
-      display: grid;
-      grid-template-columns: 12rem minmax(0, 1fr);
-      gap: clamp(1.5rem, 4vw, 3rem);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
     }
-
-    aside {
-      position: sticky;
-      top: 1.25rem;
-      align-self: start;
+    .themes {
+      position: static;
     }
-
-    aside ul {
-      flex-direction: column;
-      overflow: visible;
-      gap: 0.25rem;
-      padding: 0;
+    .theme-heading {
+      margin-bottom: var(--space-half);
     }
-
-    .theme-link {
-      border-color: transparent;
-      border-left-color: var(--color-border);
+    .scroll-cue {
+      display: block;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-half);
+    }
+    .themes ul {
+      display: flex;
+      gap: var(--space-1);
+      overflow-x: auto;
+      padding: var(--space-1);
+      margin: 0 calc(-1 * var(--space-1));
+    }
+    .themes li {
+      flex: none;
+      margin: 0;
     }
   }
 </style>

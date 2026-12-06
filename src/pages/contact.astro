@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { contactLinks } from "../data/projects";
+
+const email = contactLinks.find((link) => link.label === "Email")!;
+const linkedin = contactLinks.find((link) => link.label === "LinkedIn")!;
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Eric Janusson about analytical science, mass spectrometry, CMC, scientific software, and technical collaborations."
+>
+  <h1>Contact</h1>
+  <p>
+    I’m based in British Columbia, Canada, and open to suitable opportunities beyond my immediate
+    region. I welcome conversations about senior roles in analytical science, mass spectrometry, CMC
+    analytical development, laboratory leadership, and scientific computing.
+  </p>
+  <p>
+    For selective consulting and research collaborations, my areas include method development and
+    validation, instrument commissioning, regulated quality systems, and scientific Python
+    workflows.
+  </p>
+  <p><a class="btn btn--primary" href={email.href}>Email {email.value}</a></p>
+  <p><a class="btn" href={linkedin.href}>Connect on LinkedIn</a></p>
+</BaseLayout>

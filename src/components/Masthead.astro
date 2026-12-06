@@ -1,0 +1,209 @@
+---
+const links = [
+  { href: "/about/", label: "Experience" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/publications/", label: "Research" },
+  { href: "/contact/", label: "Contact" },
+];
+
+const currentPage = (href: string) =>
+  Astro.url.pathname.replace(/\/$/, "") === href.replace(/\/$/, "") ? "page" : undefined;
+---
+
+<header class="masthead">
+  <div class="page-width masthead-inner">
+    <div class="identity">
+      <a href="/" aria-current={currentPage("/")}>Eric Janusson, PhD</a>
+      <p>Analytical chemistry · mass spectrometry · scientific software</p>
+    </div>
+    <button
+      type="button"
+      id="menu-open"
+      aria-haspopup="dialog"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      hidden
+    >
+      Menu
+    </button>
+    <nav class="desktop-nav" aria-label="Primary">
+      {
+        links.map(({ href, label }) => (
+          <a
+            href={href}
+            aria-current={currentPage(href)}
+            class:list={{ "contact-action": label === "Contact" }}
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+  <dialog id="mobile-menu" aria-labelledby="menu-title">
+    <div class="dialog-header">
+      <h2 id="menu-title">Menu</h2>
+      <form method="dialog"><button autofocus>Close</button></form>
+    </div>
+    <nav aria-label="Primary">
+      {
+        links.map(({ href, label }) => (
+          <a href={href} aria-current={currentPage(href)}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </dialog>
+</header>
+
+<script>
+  const openMenu = document.querySelector<HTMLButtonElement>("#menu-open");
+  const dialog = document.querySelector<HTMLDialogElement>("#mobile-menu");
+
+  if (openMenu && dialog && typeof dialog.showModal === "function") {
+    const desktop = matchMedia("(min-width: 58rem)");
+    openMenu.hidden = false;
+    openMenu.closest(".masthead")?.classList.add("has-dialog");
+
+    openMenu.addEventListener("click", () => {
+      dialog.showModal();
+      openMenu.setAttribute("aria-expanded", "true");
+    });
+
+    dialog.addEventListener("close", () => {
+      openMenu.setAttribute("aria-expanded", "false");
+      if (!desktop.matches) openMenu.focus({ preventScroll: true });
+      else document.querySelector<HTMLElement>(".desktop-nav a")?.focus();
+    });
+
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      const controls = dialog.querySelectorAll<HTMLElement>("button, a[href]");
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    desktop.addEventListener("change", ({ matches }) => {
+      if (matches && dialog.open) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .masthead {
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--background-secondary);
+  }
+  .masthead-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+  }
+  .identity a {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.125rem;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .identity p {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+  nav a[aria-current] {
+    font-weight: 700;
+  }
+  .contact-action,
+  button {
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0 var(--space-2);
+  }
+  button {
+    color: var(--text-primary);
+    background: var(--background-primary);
+    min-height: 44px;
+    min-width: 44px;
+    font: inherit;
+    cursor: pointer;
+  }
+  #menu-open {
+    display: none;
+  }
+  dialog {
+    position: fixed;
+    inset: 0 0 auto auto;
+    width: min(100%, 25rem);
+    max-height: 100dvh;
+    max-width: 100%;
+    padding: var(--space-3);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    background: var(--background-secondary);
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.65);
+  }
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+    gap: var(--space-2);
+  }
+  .dialog-header h2 {
+    margin: 0;
+  }
+  dialog nav {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  dialog nav a {
+    border-top: 1px solid var(--border-subtle);
+    padding: var(--space-1);
+  }
+  @media (max-width: 57.999rem) {
+    .has-dialog .masthead-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .has-dialog #menu-open:not([hidden]) {
+      display: block;
+    }
+    .has-dialog .desktop-nav {
+      display: none;
+    }
+  }
+</style>

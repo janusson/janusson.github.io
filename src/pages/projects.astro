@@ -1,169 +1,155 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CaffeineSearch from "../components/CaffeineSearch.astro";
+import MsmcpSearchFigure from "../components/MsmcpSearchFigure.astro";
 import ProjectLinks from "../components/ProjectLinks.astro";
-import { projects } from "../data/projects";
+import { featuredProjects, projects } from "../data/projects";
 
-const msmcp = projects.find((project) => project.slug === "msmcp")!;
-const massSpec = projects.filter(
-  (project) => project.visibility === "public" && project.category !== "other" && project !== msmcp,
-);
-const other = projects.filter((project) => project.category === "other");
-const privateWork = projects.filter((project) => project.visibility === "proprietary");
-const groups = [
-  { title: "More mass spectrometry software", projects: massSpec },
-  { title: "Other open-source software", projects: other },
-  { title: "In development", projects: privateWork },
-].filter((group) => group.projects.length > 0);
+const exploratory = projects.find((project) => project.slug === "pysharpe")!;
 ---
 
 <BaseLayout
   title="Projects"
-  description="Scientific and quantitative software by Eric Janusson, including MSMCP, MassFlow, PySharpe, and MassPilot."
+  description="MassFlow, MSMCP, and MassPilot by Eric Janusson, with their analytical workflows, public resources, and scope."
 >
-  <div class="projects-page">
-    <header class="page-intro">
-      <h1>Projects</h1>
-      <p>
-        I build software for working with scientific data. Most of it starts with a practical
-        question, like how to compare two spectra and keep a record of how the comparison was made.
-      </p>
-      <nav aria-label="Project index">
-        <ul>
-          {
-            [msmcp, ...groups.flatMap((group) => group.projects)].map((project) => (
-              <li>
-                <a href={`#${project.slug}`}>{project.name}</a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </header>
-
-    <article class="feature" id={msmcp.slug} aria-labelledby="msmcp-title">
-      <div>
-        <p class="meta">Open source · MIT</p>
-        <h2 id="msmcp-title">{msmcp.name}</h2>
-        <p>{msmcp.description}</p>
-        <p>{msmcp.limits}</p>
-        <ProjectLinks links={msmcp.links} project={msmcp.name} />
-      </div>
-      <CaffeineSearch />
+  <h1>Projects</h1>
+  <p>
+    My scientific software covers three parts of mass spectrometry work: local library search,
+    access to analytical computations, and review of compound annotation evidence.
+  </p>
+  <h2>Mass spectrometry software</h2>
+  {
+    featuredProjects.map((project) => (
+      <article class="case-row" id={project.slug}>
+        <header>
+          <p class:list={["metadata", project.visibility]}>{project.status}</p>
+          <h3>{project.name}</h3>
+          <p>{project.tagline}</p>
+          <ProjectLinks project={project} />
+          {project.slug === "msmcp" && (
+            <a class="evidence-link" href="https://msmcp.dev/workflows/#worked-example">
+              Worked caffeine search example
+            </a>
+          )}
+          {project.slug === "massflow" && (
+            <a class="evidence-link" href={project.links[1].href + "#readme"}>
+              MassFlow usage and output examples
+            </a>
+          )}
+        </header>
+        <div>
+          <p>{project.problem}</p>
+          <p>{project.description}</p>
+          <dl>
+            <dt>Intended user</dt>
+            <dd>{project.workflow.audience}</dd>
+            <dt>Input</dt>
+            <dd>{project.workflow.input}</dd>
+            <dt>Operation</dt>
+            <dd>{project.approach}</dd>
+            <dt>Output</dt>
+            <dd>{project.workflow.output}</dd>
+            <dt>Stack</dt>
+            <dd>
+              {project.meta.find((item) => item.label === "Stack")?.value ?? "macOS · Python"}
+            </dd>
+            <dt>Scientific connection</dt>
+            <dd>{project.workflow.connection}</dd>
+          </dl>
+          {project.slug === "msmcp" && <MsmcpSearchFigure />}
+        </div>
+      </article>
+    ))
+  }
+  <section class="exploratory" aria-labelledby="exploratory-title">
+    <h2 id="exploratory-title">Exploratory software</h2>
+    <article id={exploratory.slug}>
+      <h3>{exploratory.name}</h3>
+      <p class="metadata">{exploratory.status}</p>
+      <p>{exploratory.description}</p>
+      <dl>
+        <>
+          <dt>Problem</dt>
+          <dd>{exploratory.problem}</dd>
+        </>
+        <>
+          <dt>Intended user</dt>
+          <dd>{exploratory.workflow.audience}</dd>
+        </>
+        <>
+          <dt>Input</dt>
+          <dd>{exploratory.workflow.input}</dd>
+        </>
+        <>
+          <dt>Operation</dt>
+          <dd>{exploratory.approach}</dd>
+        </>
+        <>
+          <dt>Output</dt>
+          <dd>{exploratory.workflow.output}</dd>
+        </>
+        <>
+          <dt>Stack</dt>
+          <dd>Python · Streamlit</dd>
+        </>
+        <>
+          <dt>Connection</dt>
+          <dd>{exploratory.workflow.connection}</dd>
+        </>
+      </dl>
+      <ProjectLinks project={exploratory} />
     </article>
-
-    {
-      groups.map((group) => (
-        <section class="project-group">
-          <h2>{group.title}</h2>
-          {group.projects.map((project) => (
-            <article class="project-entry" id={project.slug}>
-              <div>
-                <h3>{project.name}</h3>
-                <p class="meta">
-                  {project.visibility === "public" ? "Open source · MIT" : "Private · Proprietary"}
-                </p>
-              </div>
-              <div>
-                <p>{project.description}</p>
-                {project.visibility === "public" && <p>{project.limits}</p>}
-                <ProjectLinks links={project.links} project={project.name} />
-              </div>
-            </article>
-          ))}
-        </section>
-      ))
-    }
-  </div>
+  </section>
 </BaseLayout>
 
 <style>
-  :global(.content-container:has(.projects-page)) {
-    max-width: var(--site-width);
-  }
-
-  .page-intro p {
-    max-width: 63ch;
-  }
-
-  .page-intro ul {
-    display: flex;
-    flex-wrap: wrap;
-    list-style: none;
-    padding: 0;
-    gap: 0.4rem 1.4rem;
-    margin: 0;
-  }
-
-  .page-intro li {
-    margin: 0;
-  }
-
-  .page-intro a {
-    display: inline-block;
-    padding-block: 0.25rem;
-    text-underline-offset: 0.22em;
-  }
-
-  .feature,
-  .project-group {
-    border-top: 1px solid var(--color-border);
-    padding-top: clamp(1.5rem, 4vw, 2.5rem);
-    margin-top: clamp(1.5rem, 4vw, 2.5rem);
-  }
-
-  .feature {
+  .case-row {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    align-items: start;
-    gap: 1.2rem clamp(2rem, 5vw, 4rem);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--border-subtle);
   }
-
-  h2 {
-    font: 400 clamp(1.65rem, 3.2vw, 2.5rem)/1.18 var(--font-editorial);
-    letter-spacing: -0.035em;
-    margin: 0 0 0.75rem;
-    padding: 0;
-    border: 0;
-  }
-
-  .feature h2 {
-    font-size: clamp(2rem, 4.5vw, 3.25rem);
-  }
-
-  .meta {
-    color: var(--color-accent);
-    font: 0.74rem/1.55 var(--font-mono);
-    margin: 0 0 0.4rem;
-  }
-
-  .project-entry {
-    display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr);
-    gap: 0.5rem 1.75rem;
-    padding-block: 0.55rem;
-  }
-
-  .project-entry + .project-entry {
-    margin-top: 1.1rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .project-entry p {
-    max-width: 67ch;
-    margin-bottom: 0.5rem;
-  }
-
   h3 {
-    margin: 0 0 0.3rem;
-    font-size: 1.18rem;
+    margin-top: 0;
+    font-size: 1.5rem;
   }
-
-  @media (max-width: 700px) {
-    .feature,
-    .project-entry {
-      grid-template-columns: minmax(0, 1fr);
+  .public {
+    color: var(--status-public);
+  }
+  .proprietary {
+    color: var(--status-private);
+  }
+  .evidence-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    gap: var(--space-1) var(--space-2);
+    margin: 0;
+  }
+  dt {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .exploratory {
+    border-top: 1px solid var(--border-subtle);
+    margin-top: var(--space-3);
+    max-width: var(--reading-width);
+  }
+  @media (max-width: 43rem) {
+    .case-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+    dl {
+      grid-template-columns: 1fr;
+      gap: var(--space-half);
+    }
+    dd + dt {
+      margin-top: var(--space-1);
     }
   }
 </style>

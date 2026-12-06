@@ -26,6 +26,13 @@ export interface Project {
   visibility: ProjectVisibility;
   /** Honest lifecycle state, e.g. maintained open source or private and in development. */
   status: string;
+  /** Who the tool serves and what goes in and out. Omitted for private tools. */
+  workflow?: {
+    audience: string;
+    input: string;
+    output: string;
+    connection: string;
+  };
   /** Mini case study — "Systems Deployed" */
   problem: string;
   approach: string;
@@ -50,7 +57,14 @@ export const projects: Project[] = [
     slug: "massflow",
     name: "MassFlow",
     visibility: "public",
-    status: "Maintained on GitHub; MIT licensed.",
+    status: "Open source · MIT",
+    workflow: {
+      audience: "Analytical scientists running local MS/MS library searches.",
+      input: "MS/MS in mzML, mzXML, or MGF and reference spectra in MSP or SQLite.",
+      output: "Ranked candidate annotations in CSV, with a provenance file for each input.",
+      connection:
+        "Extends the reproducible spectral-processing approach used in untargeted MS/MS profiling.",
+    },
     tagline: "Local MS/MS library search and candidate annotation.",
     description:
       "MassFlow searches MS/MS spectra in mzML, mzXML, or MGF files against local MSP or SQLite libraries. It ranks candidate annotations by spectral similarity, exports CSV results, and writes a provenance file for each input.",
@@ -77,7 +91,16 @@ export const projects: Project[] = [
     slug: "msmcp",
     name: "MSMCP",
     visibility: "public",
-    status: "Maintained on GitHub with public documentation; MIT licensed.",
+    status: "Open source · MIT",
+    workflow: {
+      audience: "Scientists and developers working with MCP-compatible clients.",
+      input:
+        "Supported mass spectrometry files and tool inputs such as spectra, exact masses, and formulas.",
+      output:
+        "Calculation results, spectral comparisons, and ranked library matches with provenance.",
+      connection:
+        "Makes mass spectrometry calculations and their provenance available to compatible clients.",
+    },
     tagline: "Mass spectrometry data tools for MCP-compatible clients.",
     description:
       "MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, spectrum comparison, and similarity-ranked library search. It runs locally and uses spectrum IDs to keep peak arrays out of model context.",
@@ -104,7 +127,7 @@ export const projects: Project[] = [
     slug: "masspilot",
     name: "MassPilot",
     visibility: "proprietary",
-    status: "Private and in development; not available for external use.",
+    status: "Private · In development",
     tagline: "A local-first mass spectrometry workstation for macOS.",
     description:
       "I’m developing a local-first analytical chemistry workstation for macOS to make mass spectrometry data easier to access, interpret, and use.",
@@ -127,7 +150,15 @@ export const projects: Project[] = [
     category: "other",
     name: "PySharpe",
     visibility: "public",
-    status: "Available on GitHub; MIT licensed.",
+    status: "Open source · MIT",
+    workflow: {
+      audience:
+        "Individual investors comparing portfolio strategies under Canadian account assumptions.",
+      input: "Historical market data and portfolio, contribution, and account assumptions.",
+      output: "Backtests, dashboards, and CSV exports.",
+      connection:
+        "An exploratory project applying reproducible Python workflows to quantitative finance.",
+    },
     tagline: "Compare portfolio strategies under Canadian account and tax assumptions.",
     description:
       "PySharpe is a Python command-line tool and Streamlit app for portfolio optimization, backtesting, and dollar-cost averaging. You can model Canadian account types, withholding taxes, and currency conversion costs, then inspect the results or export them to CSV.",
@@ -145,7 +176,7 @@ export const projects: Project[] = [
       { label: "License", value: "MIT" },
     ],
     links: [{ label: "GitHub", href: "https://github.com/janusson/PySharpe", external: true }],
-    featured: true,
+    featured: false,
   },
 ];
 

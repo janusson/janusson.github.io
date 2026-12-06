@@ -49,6 +49,26 @@ function normalizeRoute(relPath) {
   return withSlash;
 }
 
+function encodePathname(pathname) {
+  // Index literal filenames in URL form rather than decoding URL separators
+  // into filesystem separators (e.g. %2F must not turn into a directory).
+  return pathname.split("/").map(encodeURIComponent).join("/");
+}
+
+function normalizeURLPathname(pathname) {
+  return pathname
+    .split("/")
+    .map((segment) => {
+      try {
+        segment = decodeURIComponent(segment);
+      } catch {
+        // Treat malformed escapes as literal filename characters.
+      }
+      return encodeURIComponent(segment);
+    })
+    .join("/");
+}
+
 function checkImageMetadata(filePath, failures) {
   const buf = readFileSync(filePath);
   const lower = filePath.toLowerCase();
@@ -117,6 +137,9 @@ function verifyDist() {
 
   // 2. Build route index from generated HTML
   const allFiles = walk(DIST_DIR);
+  const assetPaths = new Set(
+    allFiles.map((file) => encodePathname("/" + relative(DIST_DIR, file).replace(/\\/g, "/"))),
+  );
   const htmlFiles = allFiles.filter((file) => file.endsWith(".html"));
   if (htmlFiles.length === 0) failures.push("No HTML files built under dist/");
 
@@ -131,7 +154,7 @@ function verifyDist() {
 
   const routes = new Map();
   for (const file of htmlFiles) {
-    const route = normalizeRoute(relative(DIST_DIR, file));
+    const route = encodePathname(normalizeRoute(relative(DIST_DIR, file)));
     const html = readFileSync(file, "utf8");
     const doc = new JSDOM(html).window.document;
     const ids = new Set(
@@ -153,7 +176,7 @@ function verifyDist() {
         failures.push(`Sitemap entry uses non-apex origin: ${loc}`);
         continue;
       }
-      const route = loc.slice(SITE_ORIGIN.length) || "/";
+      const route = normalizeURLPathname(new URL(loc).pathname);
       if (!routes.has(route)) {
         failures.push(`Sitemap route not found in dist/: ${route}`);
       }
@@ -181,6 +204,7 @@ function verifyDist() {
       failures.push(`${route}: nested <a> elements break card layout`);
     }
 
+    const pageURL = new URL(route, SITE_ORIGIN);
     const canonicalHref = doc.querySelector('link[rel="canonical"]')?.getAttribute("href");
     if (!canonicalHref || !canonicalHref.startsWith(`${SITE_ORIGIN}/`)) {
       failures.push(`${route}: invalid or missing canonical URL (${canonicalHref ?? "none"})`);
@@ -212,25 +236,37 @@ function verifyDist() {
         }
       }
 
-      if (
-        href.startsWith("http://") ||
-        href.startsWith("https://") ||
-        href.startsWith("mailto:") ||
-        href.startsWith("data:")
-      ) {
+      let url;
+      try {
+        url = new URL(href, pageURL);
+      } catch {
+        failures.push(`${route}: invalid URL ${attr}="${href}"`);
+        continue;
+      }
+
+      const isWebURL = url.protocol === "http:" || url.protocol === "https:";
+      const sameOrigin = url.origin === pageURL.origin;
+      if ((isWebURL && !sameOrigin) || url.protocol === "mailto:" || url.protocol === "data:") {
         const relTokens = new Set((el.getAttribute("rel") ?? "").toLowerCase().split(/\s+/));
         if (
           tagName === "link" &&
           (relTokens.has("stylesheet") || relTokens.has("preload")) &&
-          !href.startsWith(SITE_ORIGIN)
+          !sameOrigin
         ) {
           failures.push(`${route}: external stylesheet/preload URL disallowed (${href})`);
         }
         continue;
       }
 
-      const [rawPath, hash] = href.split("#");
-      let targetRoute = rawPath || route;
+      // Preserve the existing rejection of unsupported non-web schemes.
+      if (!isWebURL) {
+        failures.push(`${route}: broken internal route ${attr}="${href}"`);
+        continue;
+      }
+
+      // Queries do not affect the built file or route. Resolve relative paths
+      // before applying the site's directory-style route normalization.
+      let targetRoute = normalizeURLPathname(url.pathname);
       if (
         targetRoute !== "/" &&
         !targetRoute.endsWith(".html") &&
@@ -241,8 +277,7 @@ function verifyDist() {
       }
 
       if (/\.(css|js|svg|png|jpg|jpeg|webp|woff2|xml|txt|ico|pdf)$/i.test(targetRoute)) {
-        const assetPath = join(DIST_DIR, targetRoute.replace(/^\//, ""));
-        if (!existsSync(assetPath)) {
+        if (!assetPaths.has(targetRoute)) {
           failures.push(`${route}: broken static asset ${attr}="${href}"`);
         }
         continue;
@@ -251,8 +286,17 @@ function verifyDist() {
       const target = routes.get(targetRoute);
       if (!target) {
         failures.push(`${route}: broken internal route ${attr}="${href}"`);
-      } else if (hash && !target.ids.has(hash)) {
-        failures.push(`${route}: broken fragment anchor ${attr}="${href}"`);
+      } else if (url.hash) {
+        let hash;
+        try {
+          hash = decodeURIComponent(url.hash.slice(1));
+        } catch {
+          failures.push(`${route}: invalid fragment encoding ${attr}="${href}"`);
+          continue;
+        }
+        if (!target.ids.has(hash)) {
+          failures.push(`${route}: broken fragment anchor ${attr}="${href}"`);
+        }
       }
     }
 
@@ -277,8 +321,14 @@ function verifyDist() {
     // Disallow external CDN script sources
     for (const script of doc.querySelectorAll("script[src]")) {
       const src = script.getAttribute("src") ?? "";
-      if (/^https?:\/\//i.test(src) && !src.startsWith(SITE_ORIGIN)) {
-        failures.push(`${route}: external script src disallowed (${src})`);
+      if (/^(https?:)?\/\//i.test(src)) {
+        try {
+          if (new URL(src, pageURL).origin !== pageURL.origin) {
+            failures.push(`${route}: external script src disallowed (${src})`);
+          }
+        } catch {
+          failures.push(`${route}: invalid script src (${src})`);
+        }
       }
     }
 
