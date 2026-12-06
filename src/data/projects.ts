@@ -24,6 +24,13 @@ export interface Project {
   description: string;
   /** Distinguish open-source repositories from private/proprietary systems. */
   visibility: ProjectVisibility;
+  status: string;
+  workflow: {
+    audience: string;
+    input: string;
+    output: string;
+    connection: string;
+  };
   /** Mini case study — "Systems Deployed" */
   problem: string;
   approach: string;
@@ -44,6 +51,14 @@ export const projects: Project[] = [
     slug: "massflow",
     name: "MassFlow",
     visibility: "public",
+    status: "Open source · MIT",
+    workflow: {
+      audience: "Analytical scientists running local MS/MS library searches.",
+      input: "MS/MS in mzML, mzXML, or MGF and reference spectra in MSP or SQLite.",
+      output: "Ranked candidate annotations in CSV and mzTab-M, with per-file provenance sidecars.",
+      connection:
+        "Extends the reproducible spectral-processing approach used in untargeted MS/MS profiling.",
+    },
     tagline: "Local MS/MS library search and candidate annotation.",
     description:
       "A config-driven Python toolkit for searching MS/MS spectra (mzML, mzXML, MGF) against local MSP and SQLite libraries. It ranks candidate annotations using classical spectral similarity and exports CSV and mzTab-M results with per-file provenance sidecars. Candidates are not confirmed identifications; molecular networking and GraphML export are planned, not implemented, and an experimental terminal viewer can plot spectra.",
@@ -59,7 +74,7 @@ export const projects: Project[] = [
       { label: "License", value: "MIT" },
     ],
     links: [
-      { label: "Documentation", href: "https://ericjanusson.ca/MassFlow/", external: true },
+      { label: "Documentation", href: "https://janusson.github.io/MassFlow/", external: true },
       { label: "GitHub", href: "https://github.com/janusson/MassFlow", external: true },
     ],
     featured: true,
@@ -68,9 +83,19 @@ export const projects: Project[] = [
     slug: "msmcp",
     name: "MSMCP",
     visibility: "public",
+    status: "Public MCP server · MIT",
+    workflow: {
+      audience: "Scientists and developers working with MCP-compatible clients.",
+      input:
+        "Supported mass spectrometry files and tool inputs such as spectra, exact masses, and formulas.",
+      output:
+        "Calculation results, spectral comparisons, and ranked library matches with provenance.",
+      connection:
+        "Makes mass spectrometry calculations and their provenance available to compatible clients.",
+    },
     tagline: "Mass spectrometry data tools for MCP-compatible clients.",
     description:
-      'A Model Context Protocol server (v1.0.0) exposing exact-mass validation, adduct and isotope chemistry, QC, spectral similarity, and library search over stdio (mzML/MGF/imzML; vendor files need conversion; no instrument control). Server-side data references keep large peak arrays out of model context windows. Search significance was withdrawn rather than reported: no p-values, no q-values, no false-discovery-rate claim at any library size, and provenance records significance_status="uncalibrated".',
+      'A Model Context Protocol server exposing exact-mass validation, adduct and isotope chemistry, QC, spectral similarity, and library search over stdio (mzML/MGF/imzML; vendor files need conversion; no instrument control). Server-side data references keep large peak arrays out of model context windows. Search significance was withdrawn rather than reported: no p-values, no q-values, no false-discovery-rate claim at any library size, and provenance records significance_status="uncalibrated".',
     problem:
       "AI-assisted workflows often lack structured, auditable access to mass spectrometry data without flooding context windows.",
     approach:
@@ -92,6 +117,13 @@ export const projects: Project[] = [
     slug: "masspilot",
     name: "MassPilot",
     visibility: "proprietary",
+    status: "Private · Proprietary · In development",
+    workflow: {
+      audience: "Analytical scientists reviewing LC-HRMS annotation evidence.",
+      input: "LC-HRMS compound annotations and associated analytical evidence.",
+      output: "Structured evidence for human review.",
+      connection: "Applies analytical consistency checks to the review of compound annotations.",
+    },
     tagline: "Proprietary LC-HRMS annotation review tooling.",
     description:
       "A private, proprietary software tool for structured review of LC-HRMS compound annotations and analytical evidence. Source code, architecture, and internal workflows are not publicly distributed; outputs support human technical review rather than automated compound identification.",
@@ -112,6 +144,15 @@ export const projects: Project[] = [
     slug: "pysharpe",
     name: "PySharpe",
     visibility: "public",
+    status: "Open source · MIT",
+    workflow: {
+      audience:
+        "Individual investors comparing portfolio strategies under Canadian account assumptions.",
+      input: "Historical market data and portfolio, contribution, and account assumptions.",
+      output: "Backtests, dashboards, and CSV exports.",
+      connection:
+        "An exploratory project applying reproducible Python workflows to quantitative finance.",
+    },
     tagline: "Portfolio optimization, backtesting, and Canadian tax-aware DCA analysis.",
     description:
       "A Python CLI and Streamlit application for portfolio optimization, historical backtesting, and dollar-cost-averaging simulation calibrated to Canadian registered accounts, withholding taxes, and currency friction, with interactive dashboards and CSV exports. Backtests do not predict or establish future investment performance.",
@@ -144,7 +185,7 @@ export const domains: Domain[] = [
     icon: "flask",
     title: "Mass Spectrometry & Separations",
     blurb:
-      "Five mass-analyser classes in practice — quadrupole, QqQ, QTOF, ion trap, magnetic sector and Orbitrap — with the sources, separations and method validation around them. LC-MS/MS, GC-MS, TWIMS and ICP-MS from development through to interpretation.",
+      "Hands-on work with quadrupole, QqQ, QTOF, ion trap, magnetic sector and Orbitrap instruments, alongside source, separation and method validation work. LC-MS/MS, GC-MS, TWIMS and ICP-MS from development through to interpretation.",
   },
   {
     icon: "diagram-project",

@@ -1,281 +1,392 @@
 ---
-/**
- * Homepage — the professional front door for Dr. Eric Janusson.
- *
- * Thesis-first: the page opens with what the work produces (defensible
- * decisions from laboratory measurements) rather than with a name or a
- * technology list. Then measurement outcomes, then the software that
- * carries a measurement to a decision, then the AI layer as an amplifier.
- *
- * Layout: thesis hero over a full-viewport animated spectral-network
- * background (rendered through BaseLayout's `background` slot).
- *
- * Styling is standard Tailwind utilities (Kanagawa palette tokens). Like
- * the other Tailwind pages, utilities that conflict with BaseLayout's
- * unlayered base styles use the `!` important modifier.
- */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Icon from "../components/Icon.astro";
-import SpectralNetwork from "../components/Visualizations/SpectralNetwork.astro";
-import SelectedWork from "../components/SelectedWork.astro";
-import type { CaseStudy } from "../components/SelectedWork.astro";
-import { contactLinks, domains, featuredProjects } from "../data/projects";
-import { getCollection } from "astro:content";
+import MsmcpSearchFigure from "../components/MsmcpSearchFigure.astro";
+import ProjectLinks from "../components/ProjectLinks.astro";
+import { contactLinks, featuredProjects } from "../data/projects";
 
-const publicationCount = (await getCollection("publications")).length;
-
-/**
- * Measurement outcomes. Every figure here is in the career record and is
- * the only quantified claim this page makes:
- *   >$100k/yr saved · >$500k procurement · ≥99.999% purity · >9,500 spectra
- */
-const outcomes = [
-  {
-    value: ">$100k/yr",
-    label: "External testing eliminated",
-    detail:
-      "Validated trace-analysis methods brought in house, and out-of-spec product reduced by a validated assay.",
-    context: "TMC Manufacturing · Principal Scientist",
-  },
-  {
-    value: ">$500k",
-    label: "Capital instrumentation procured",
-    detail:
-      "Capital procurement for automated analytical instrumentation, with the ICP-MS platform specified and commissioned alongside the vendor.",
-    context: "TMC Manufacturing · Principal Scientist",
-  },
-  {
-    value: "≥99.999%",
-    label: "Purity verified at spec",
-    detail:
-      "Regulated trace-element methods for ultra-high-purity stable-isotope production, under GMP batch review, deviation investigation, and stability testing.",
-    context: "TMC Manufacturing · Principal Scientist",
-  },
-  {
-    value: ">9,500",
-    label: "Spectra made machine-readable",
-    detail:
-      "Untargeted DIA LC-MS/MS workflow over botanical, fungal, and pharmaceutical samples, annotated through a reproducible Python pipeline.",
-    context: "Delic Labs · Lead Chemist",
-  },
-];
-
-const selectedWork: CaseStudy[] = [
-  ...featuredProjects.map((project) => {
-    const githubHref = project.links.find((link) => link.label === "GitHub")?.href;
-    const isProprietary = project.visibility === "proprietary";
-    return {
-      slug: project.slug,
-      organization: project.name,
-      role: isProprietary ? "Author" : "Author & Maintainer",
-      timeline: isProprietary ? "Proprietary" : "Open Source",
-      badge: isProprietary ? "Private · Proprietary" : "Open Source · MIT",
-      title: project.tagline,
-      summary: project.description,
-      metric: project.metric,
-      evidence: [project.approach],
-      tags: project.tech,
-      href: isProprietary ? `/projects/#${project.slug}` : githubHref,
-      external: !isProprietary,
-      linkLabel: isProprietary ? "Scope & details" : "View on GitHub",
-    };
-  }),
-  {
-    slug: "reaction-monitoring",
-    organization: "Research",
-    role: "First author",
-    timeline: "Chemical Communications",
-    badge: "Peer-Reviewed",
-    title: "Monitoring palladium precatalyst activation in real time",
-    summary:
-      "Mass spectrometric reaction monitoring applied to the activation of a palladium precatalyst by phosphine ligands.",
-    metric: { value: "ESI-MS", label: "real-time reaction monitoring" },
-    evidence: ["Pressurized sample infusion", "Published research with an accessible citation"],
-    tags: ["Reaction Monitoring", "Mass Spectrometry"],
-    href: "https://doi.org/10.1039/C6CC08824D",
-    external: true,
-    linkLabel: "Read the paper",
-  },
+const authorReusePolicy =
+  "https://www.rsc.org/publishing/journals/processes-and-policies/licences-copyright-and-permissions#reusing-royal-society-of-chemistry-material";
+const email = contactLinks.find((link) => link.label === "Email")!;
+const linkedin = contactLinks.find((link) => link.label === "LinkedIn")!;
+const evidence = [
+  "Analytical method development and validation",
+  "LC-MS/MS and high-resolution MS",
+  "ICP-MS and trace-element analysis",
+  "Instrument commissioning",
+  "Regulated quality work",
+  "Scientific Python",
 ];
 ---
 
 <BaseLayout
-  title="Dr. Eric Janusson — PhD Analytical Chemist · Mass Spectrometry · Scientific Software"
-  description="Dr. Eric Janusson — PhD analytical chemist and mass spectrometrist in British Columbia, Canada. Validated methods, CMC instrumentation, laboratory technical leadership, and scientific Python software."
+  title="Eric Janusson, PhD · Analytical Chemistry and Mass Spectrometry"
+  description="Analytical scientist and mass spectrometrist in British Columbia. Analytical method development, laboratory operations, published research, and scientific software."
 >
-  <!-- Animated background: anchored to the top of the page so it scrolls
-       away with the content; the IntersectionObserver inside the component
-       pauses the simulation once it's out of view. -->
-  <div
-    class="pointer-events-none absolute inset-x-0 top-0 z-0 h-screen"
-    slot="background"
-    aria-hidden="true"
-  >
-    <SpectralNetwork />
-  </div>
+  <section class="hero" aria-labelledby="intro">
+    <div>
+      <p class="metadata">British Columbia, Canada</p>
+      <h1 id="intro">Eric Janusson, PhD</h1>
+      <p class="hero-role">Analytical scientist and mass spectrometrist</p>
+      <p>
+        I develop and validate analytical methods, commission laboratory instruments, and write
+        scientific software to make mass spectrometry data easier to interpret and review.
+      </p>
+      <div class="actions">
+        <a href="#contact" class="btn btn--primary">Discuss an opportunity</a>
+        <a href="#measurement" class="btn">Review selected work</a>
+      </div>
+    </div>
+    <img
+      class="portrait"
+      src="/assets/images/eric-janusson.jpg"
+      alt="Portrait of Eric Janusson"
+      width="512"
+      height="512"
+      decoding="async"
+    />
+  </section>
 
-  <!-- ═══ Hero — identity, value proposition, and evidence immediately ═══ -->
-  <section
-    class="relative z-10 bg-[linear-gradient(to_right,rgba(24,22,22,0.65),transparent)] px-5! pt-12! pb-10! backdrop-blur-[3px] md:pt-14!"
-  >
-    <p class="eyebrow">Dr. Eric Janusson · PhD Analytical Chemistry · British Columbia, Canada</p>
-    <h1 class="mt-4! max-w-3xl text-[clamp(1.9rem,4.5vw,3rem)]! leading-[1.15]!">
-      Turning laboratory measurements into defensible decisions.
-    </h1>
-    <p class="mt-5! max-w-2xl text-[1.05rem] leading-relaxed">
-      Analytical chemist, mass spectrometrist, and scientific Python developer with a decade across
-      academic research (University of Victoria PhD; University of Glasgow postdoc), regulated
-      laboratory leadership (Principal Scientist; Lead Chemist), and open-source mass spectrometry
-      software.
-    </p>
-    <p class="mt-4! max-w-2xl text-[0.98rem] leading-relaxed text-kanagawa-text!">
-      Focused on senior analytical science, mass spectrometry, CMC, and scientific computing roles —
-      based in British Columbia and open to opportunities beyond my immediate region as well as
-      selective technical collaborations.
-    </p>
-    <div class="mt-8! flex flex-wrap items-center gap-x-5 gap-y-3">
-      <a href="/contact/" class="btn btn--primary btn--large"
-        >Get in touch <span aria-hidden="true">&rarr;</span></a
-      >
-      <a href="#measurement" class="text-sm font-semibold"
-        >Outcomes &amp; evidence <span aria-hidden="true">&darr;</span></a
-      >
-      <a href="/about/" class="text-sm font-semibold"
-        >Experience &amp; profile <span aria-hidden="true">&rarr;</span></a
-      >
-      <a href="/publications/" class="text-sm font-semibold"
-        >Publications ({publicationCount}) <span aria-hidden="true">&rarr;</span></a
-      >
+  <section class="evidence" id="capabilities" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Areas of practice</h2>
+    <ul>{evidence.map((item) => <li>{item}</li>)}</ul>
+  </section>
+
+  <section class="band" id="measurement" aria-labelledby="outcomes-heading">
+    <h2 id="outcomes-heading">Selected professional outcomes</h2>
+    <div class="outcomes">
+      <article class="lead-outcome">
+        <p class="metadata">TMC Manufacturing</p>
+        <h3>Moved trace-element testing in-house</h3>
+        <p>
+          Developed and validated methods that allowed the laboratory to run tests it had been
+          outsourcing, saving <strong>more than $100,000 a year</strong> on external testing.
+        </p>
+        <a href="/about/#laboratory-work">Laboratory and quality experience</a>
+      </article>
+      <div>
+        <article class="minor-outcome">
+          <p class="metadata">TMC Manufacturing</p>
+          <h3>Wrote the capital proposal and helped commission the ICP-MS</h3>
+          <p>
+            Wrote a <strong>more than $500,000</strong> proposal for ion chromatography and ICP-MS. Worked
+            with the vendor to commission the ICP-MS.
+          </p>
+        </article>
+        <article class="minor-outcome">
+          <p class="metadata">Delic Labs</p>
+          <h3>Built a reproducible MS/MS processing workflow</h3>
+          <p>
+            Wrote a Python workflow that processed <strong>more than 9,500 MS/MS spectra</strong> from
+            botanical, fungal, and pharmaceutical samples and generated candidate annotations.
+          </p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- ═══ Measurement & Validation — outcomes, not capability lists ═══ -->
-  <section class="vignette relative z-10 py-11!" id="measurement">
-    <header class="mb-6!">
-      <p class="eyebrow">Measurement &amp; Validation</p>
-      <h2 class="mt-0!">What the system has to do before a result can be believed</h2>
-    </header>
-    <p class="mb-7 max-w-[46em] leading-relaxed">
-      Method development, instrument commissioning, and quality systems are the same job at three
-      points in one chain. These are the documented outcomes from academic and regulated laboratory
-      leadership.
+  <section class="band practice" aria-labelledby="practice-title">
+    <h2 id="practice-title">An integrated analytical practice</h2>
+    <p>
+      Laboratory work establishes how measurements are made, research tests how to interpret them,
+      and software carries those checks into repeatable workflows.
     </p>
-    <div class="grid gap-4 sm:grid-cols-2">
-      {
-        outcomes.map((outcome) => (
-          <article class="rounded-lg border border-kanagawa-wave bg-[var(--color-card-bg)] p-5! backdrop-blur-[4px] transition hover:-translate-y-0.5 hover:border-kanagawa-accent">
-            <p class="m-0! font-[family-name:var(--font-mono)] text-2xl font-semibold text-kanagawa-gold">
-              {outcome.value}
-            </p>
-            <h3 class="mt-2! mb-1.5! text-base!">{outcome.label}</h3>
-            <p class="m-0! text-sm leading-relaxed">{outcome.detail}</p>
-            <p class="mt-3! mb-0! text-[0.72rem] tracking-[0.06em] uppercase text-kanagawa-muted!">
-              {outcome.context}
-            </p>
-          </article>
-        ))
-      }
+    <div class="practice-grid">
+      <div>
+        <h3>Laboratory and analytical development</h3>
+        <p>
+          Method validation, instrument commissioning, and quality procedures for regulated
+          laboratories.
+        </p>
+      </div>
+      <div>
+        <h3>Research and scientific evidence</h3>
+        <p>
+          Real-time reaction monitoring and ion mobility to distinguish species that overlap in a
+          mass spectrum.
+        </p>
+      </div>
+      <div>
+        <h3>Scientific software</h3>
+        <p>
+          Local tools for spectral search, reproducible computation, and review of analytical
+          evidence.
+        </p>
+        <a href="#work">See the scientific software</a>
+      </div>
     </div>
   </section>
 
-  <!-- ═══ Capabilities & Instrumentation — verified technical breadth ═══ -->
-  <section class="vignette relative z-10 py-11!" id="capabilities">
-    <header class="mb-6!">
-      <p class="eyebrow">Capabilities &amp; Instrumentation</p>
-      <h2 class="mt-0!">Core analytical, regulatory, and computational scope</h2>
-    </header>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <section class="band" id="work" aria-labelledby="software-title">
+    <div class="section-heading">
+      <h2 id="software-title">Scientific software</h2>
+      <a href="/projects/">All projects <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="project-list">
       {
-        domains.map((domain) => (
-          <article class="rounded-lg border border-kanagawa-wave bg-[var(--color-card-bg)] p-4! backdrop-blur-[4px]">
-            <div class="flex items-center gap-2.5">
-              <Icon name={domain.icon} class="h-[1.1em] w-[1.1em] shrink-0 text-kanagawa-gold" />
-              <h3 class="m-0! text-sm! font-semibold text-kanagawa-gold!">{domain.title}</h3>
+        featuredProjects.map((project) => (
+          <article class="project-row" id={project.slug === "msmcp" ? "ai" : undefined}>
+            <div>
+              <p class:list={["metadata", "status", project.visibility]}>{project.status}</p>
+              <h3>
+                <a href={`/projects/#${project.slug}`}>{project.name}</a>
+              </h3>
+              <p>{project.tagline}</p>
             </div>
-            <p class="mt-2.5! mb-0! text-sm leading-relaxed">{domain.blurb}</p>
+            <div>
+              <p>
+                {project.problem} {project.approach}
+              </p>
+              <ProjectLinks project={project} />
+              {project.slug === "msmcp" && <MsmcpSearchFigure />}
+            </div>
           </article>
         ))
       }
     </div>
   </section>
 
-  <!-- ═══ Scientific Software & Research — public vs proprietary clarity ═══ -->
-  <section class="vignette relative z-10 py-11!" id="work">
-    <header class="mb-6!">
-      <p class="eyebrow">Selected Software &amp; Research</p>
-      <h2 class="mt-0!">Software that carries a measurement to a decision</h2>
-    </header>
-    <p class="mb-7 max-w-[46em] leading-relaxed">
-      None of this software identifies compounds on its own authority. Each system records what it
-      did, what it could not verify, and where the evidence stops — with public MIT repositories
-      clearly distinguished from private proprietary work.
-    </p>
-    <SelectedWork caseStudies={selectedWork} />
-    <div class="mt-6! flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold">
-      <a href="/projects/">All software projects (including PySharpe) &rarr;</a>
-      <a href="/publications/">Full publication record ({publicationCount} works) &rarr;</a>
+  <section class="band" id="research" aria-labelledby="research-title">
+    <div class="section-heading">
+      <h2 id="research-title">Selected research</h2>
+      <a href="/publications/">All research and publications <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="research-grid">
+      <article>
+        <p class="metadata">Reaction monitoring · University of Victoria</p>
+        <h3>What happens as a palladium precatalyst activates?</h3>
+        <p>
+          We used pressurized sample infusion and electrospray mass spectrometry to follow charged
+          species in real time, with UV–Vis tracking the neutral precatalyst. Dibenzylideneacetone
+          stayed bound to palladium under most of the conditions tested.
+        </p>
+        <figure class="research-figure">
+          <a href="/assets/images/reaction-monitoring-figure-3.webp">
+            <img
+              src="/assets/images/reaction-monitoring-figure-3.webp"
+              width="936"
+              height="988"
+              loading="lazy"
+              decoding="async"
+              alt="Enlarge UV–Vis and electrospray mass spectrometry time traces of palladium precatalyst activation."
+            />
+          </a>
+          <figcaption>
+            The neutral precatalyst signal falls as signals for charged palladium species rise.
+            Figure 3 reproduced from
+            <a href="https://doi.org/10.1039/C6CC08824D"
+              >Janusson et al., <cite>Chem. Commun.</cite>, 2017, 53, 854–856</a
+            >
+            with permission from the Royal Society of Chemistry under its
+            <a href={authorReusePolicy}>author reuse policy</a>.
+          </figcaption>
+        </figure>
+        <a href="https://doi.org/10.1039/C6CC08824D">Read the palladium precatalyst paper</a>
+      </article>
+      <article>
+        <p class="metadata">Ion mobility · University of Glasgow</p>
+        <h3>Can a sugar steer metal-oxide cluster assembly?</h3>
+        <p>
+          We compared fructose and glucose as reducing agents using travelling-wave ion mobility and
+          high-resolution mass spectrometry. Fructose favoured the reduced Wells–Dawson gamma isomer
+          under the conditions tested.
+        </p>
+        <figure class="research-figure">
+          <a href="/assets/images/ion-mobility-figure-3.webp">
+            <img
+              src="/assets/images/ion-mobility-figure-3.webp"
+              width="952"
+              height="746"
+              loading="lazy"
+              decoding="async"
+              alt="Enlarge the mass spectrum and drift time versus mass-to-charge map of the gamma Wells–Dawson cluster. The bare cluster and multiply charged aggregates appear in distinct regions."
+            />
+          </a>
+          <figcaption>
+            In the drift-time map, the bare gamma Wells–Dawson cluster separates from multiply
+            charged cluster aggregates. Figure 3 reproduced from
+            <a href="https://pubs.rsc.org/en/content/articlelanding/2019/cc/c9cc02361e"
+              >Janusson et al., <cite>Chem. Commun.</cite>, 2019, 55, 5797–5800</a
+            >
+            with permission from the Royal Society of Chemistry under its
+            <a href={authorReusePolicy}>author reuse policy</a>.
+            <a href="https://eprints.gla.ac.uk/186345/7/186345.pdf#page=3"
+              >View the figure in context</a
+            >.
+          </figcaption>
+        </figure>
+        <a href="https://pubs.rsc.org/en/content/articlelanding/2019/cc/c9cc02361e"
+          >Read the cluster chemistry paper</a
+        >
+      </article>
     </div>
   </section>
 
-  <!-- ═══ Applied AI — amplifier, not identity ═══ -->
-  <section class="vignette relative z-10 py-11!" id="ai">
-    <header class="mb-6!">
-      <p class="eyebrow">Applied AI</p>
-      <h2 class="mt-0!">An amplifier on the measurement chain, not a substitute for judgment</h2>
-    </header>
-    <p class="max-w-[46em] leading-relaxed">
-      <a href="https://msmcp.dev/" target="_blank" rel="noopener noreferrer">MSMCP</a> exposes mass spectrometry
-      data and computations to MCP-compatible clients so an agent can query a dataset directly instead
-      of being handed an export. It is deliberately narrow: it reports what it computed and what it could
-      not, and it carries no significance claim. The same boundary that made me withdraw the library-search
-      p-values applies to anything an agent asks it — access to the measurement is not authority over
-      the interpretation.{" "}
-      <a href="/blog/2026-11-16-msmcp-architecture-and-provenance/"
-        >Architecture &amp; provenance notes &rarr;</a
-      >
+  <section class="band contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Discuss a role or collaboration</h2>
+    <p>
+      I’m based in British Columbia and open to senior roles in analytical science, mass
+      spectrometry, CMC analytical development, laboratory leadership, and scientific computing. I
+      also consider opportunities beyond my immediate region, selective consulting, and research
+      collaborations.
     </p>
-  </section>
-
-  <!-- ═══ Contact ═══ -->
-  <section class="vignette relative z-10 py-11!" id="contact">
-    <header class="mb-6!">
-      <p class="eyebrow">Contact</p>
-      <h2 class="mt-0!">Discuss a role or collaboration</h2>
-    </header>
-    <p class="max-w-[42em] leading-relaxed">
-      Available for senior roles in analytical science, mass spectrometry, CMC, and scientific
-      computing — based in British Columbia, Canada, and open to opportunities beyond my immediate
-      region as well as selective consulting. The fastest ways to reach me:
-    </p>
-    <ul class="m-0! flex list-none flex-col gap-2 p-0!">
-      {
-        contactLinks.map((link) => (
-          <li class="m-0!">
-            <a
-              class="flex flex-wrap items-center gap-3 rounded-lg border border-kanagawa-wave bg-[var(--color-card-bg)] p-3.5! transition hover:-translate-y-0.5 hover:border-kanagawa-accent"
-              href={link.href}
-              target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-              rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-            >
-              <Icon name={link.icon} class="h-[1.2em] w-[1.2em] shrink-0 text-kanagawa-gold" />
-              <span class="min-w-[5.5em] text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-kanagawa-accent">
-                {link.label}
-              </span>
-              <span class="ml-auto! font-[family-name:var(--font-mono)] text-[0.88rem]">
-                {link.value}
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="actions">
+      <a class="btn btn--primary" href={email.href}>Email {email.value}</a>
+      <a class="btn" href={linkedin.href}>Connect on LinkedIn</a>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  /* Wider column on the homepage for the card grids (prose pages keep
-     the 48rem default). */
-  :global(.content-container) {
-    max-width: 62rem;
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .hero h1 {
+    margin-block: var(--space-1) var(--space-2);
+  }
+  .hero-role {
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .portrait {
+    width: min(100%, 17rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    justify-self: end;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-top: var(--space-3);
+  }
+  .evidence {
+    margin-top: var(--space-5);
+    background: var(--background-secondary);
+    padding: var(--space-3);
+    border-block: 1px solid var(--border-subtle);
+  }
+  .evidence h2 {
+    margin: 0 0 var(--space-2);
+    font-size: 1rem;
+  }
+  .evidence ul,
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-3);
+  }
+  .evidence ul {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .evidence li {
+    margin: 0;
+  }
+  .band {
+    margin-top: clamp(var(--space-5), 7vw, var(--space-8));
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .band h2,
+  .outcomes h3,
+  .project-row h3,
+  .research-grid h3 {
+    margin-top: 0;
+  }
+  .outcomes,
+  .research-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: var(--space-4);
+  }
+  .lead-outcome {
+    padding: var(--space-3);
+    border-inline-start: 3px solid var(--accent-secondary);
+    background: var(--background-secondary);
+  }
+  .lead-outcome h3 {
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+  }
+  .minor-outcome + .minor-outcome {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .practice {
+    margin-top: var(--space-5);
+  }
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .section-heading a,
+  .research-grid a,
+  .lead-outcome a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    gap: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    padding-block: var(--space-3);
+  }
+  .project-row:last-child {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .status.public {
+    color: var(--status-public);
+  }
+  .status.proprietary {
+    color: var(--status-private);
+  }
+  .research-figure {
+    margin-block: var(--space-2);
+  }
+  .research-figure > a {
+    display: block;
+    max-width: 28rem;
+  }
+  .research-figure img {
+    width: 100%;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    background: white;
+  }
+  .research-figure figcaption a {
+    display: inline;
+  }
+  @media (max-width: 43rem) {
+    .hero,
+    .outcomes,
+    .research-grid,
+    .project-row,
+    .practice-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+    .portrait {
+      justify-self: start;
+      width: 9rem;
+    }
+    .evidence ul {
+      grid-template-columns: 1fr;
+    }
+    .project-row {
+      gap: 0;
+    }
   }
 </style>

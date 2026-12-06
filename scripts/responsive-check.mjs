@@ -5,8 +5,7 @@ import { chromium } from "playwright-core";
 
 const site = `http://127.0.0.1:${process.env.PORT || 4321}`;
 const cdp = `http://127.0.0.1:${process.env.CDP_PORT || 9226}`;
-// Exercise both sides of the site's 640px and 768px breakpoints.
-const widths = [320, 390, 640, 641, 767, 768, 769, 1280];
+const widths = [320, 375, 768, 1024, 1440];
 const pages = ["/", "/about/", "/contact/", "/posts/", "/projects/", "/publications/"];
 
 // Include every generated blog route, including nested slugs, when posts exist.
@@ -66,15 +65,14 @@ try {
             ({ el, rect }) =>
               `${el.tagName}.${String(el.className).split(" ").slice(0, 3).join(".")} →${Math.round(rect.right)}`,
           );
-        const grid = document.querySelector(".grid.gap-5.md\\:grid-cols-2");
-        const tabs = document.querySelector('[aria-label="Research themes"] ul');
-        const pubsGrid = document.querySelector('[aria-label="Research themes"]')?.parentElement;
+        const grid = document.querySelector(".outcomes");
+        const tabs = document.querySelector(".themes ul");
+        const pubsGrid = document.querySelector(".bibliography");
         return {
           innerWidth,
           scrollWidth: doc.scrollWidth,
           overflowers,
           gridCols: grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : null,
-          tabsDirection: tabs ? getComputedStyle(tabs).flexDirection : null,
           tabsOverflow: tabs ? getComputedStyle(tabs).overflowX : null,
           pubsGridCols:
             pubsGrid && getComputedStyle(pubsGrid).display === "grid"
@@ -91,26 +89,20 @@ try {
         metrics.overflowers.forEach((item) => console.log(`    overflows: ${item}`));
       if (path === "/") {
         check(
-          "SelectedWork grid columns",
-          metrics.gridCols === (width < 768 ? 1 : 2),
+          "outcomes grid columns",
+          metrics.gridCols === (width <= 688 ? 1 : 2),
           `${metrics.gridCols} col(s)`,
         );
       }
       if (path === "/publications/") {
         check(
-          "theme tabs direction",
-          metrics.tabsDirection === (width < 768 ? "row" : "column"),
-          String(metrics.tabsDirection),
+          "theme navigation scrolls horizontally only on narrow screens",
+          metrics.tabsOverflow === (width <= 896 ? "auto" : "visible"),
+          String(metrics.tabsOverflow),
         );
-        if (width < 768)
-          check(
-            "theme tabs scroll horizontally",
-            metrics.tabsOverflow === "auto" || metrics.tabsOverflow === "scroll",
-            String(metrics.tabsOverflow),
-          );
         check(
           "publications grid columns",
-          metrics.pubsGridCols === (width < 768 ? 1 : 2),
+          metrics.pubsGridCols === (width <= 896 ? 1 : 2),
           `${metrics.pubsGridCols} col(s)`,
         );
       }
@@ -134,16 +126,83 @@ try {
   console.log("\n═══ interactive & runtime checks (1280px) ═══");
   await page.setViewportSize({ width: 1280, height: 844 });
 
-  // Verify live Pagefind search returns MSMCP article on /posts/
-  await page.goto(`${site}/posts/`, { waitUntil: "networkidle" });
-  await page.fill("#search-input", "MSMCP");
-  await page.waitForTimeout(400);
-  const searchMatched = await page.evaluate(() =>
-    [...document.querySelectorAll("#search-results a")].some((a) =>
-      a.getAttribute("href")?.includes("2026-11-16-msmcp-architecture-and-provenance"),
+  const noScript = await browser.newContext({ javaScriptEnabled: false });
+  const writing = await noScript.newPage();
+  await writing.goto(`${site}/posts/`);
+  check(
+    "writing remains browsable without JavaScript",
+    (await writing.locator(".post-card h2 a").count()) > 0,
+  );
+  await noScript.close();
+
+  await page.setViewportSize({ width: 375, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(site);
+  await page.keyboard.press("Tab");
+  check(
+    "skip link is first in the focus order",
+    await page.locator(".skip-link").evaluate((el) => el === document.activeElement),
+  );
+  await page.keyboard.press("Enter");
+  check(
+    "skip link focuses the main landmark",
+    await page.locator("main").evaluate((el) => el === document.activeElement),
+  );
+
+  const menu = page.getByRole("button", { name: "Menu" });
+  await menu.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  check(
+    "menu opens modally and locks scroll",
+    await dialog.evaluate(
+      (el) => el.matches(":modal") && getComputedStyle(document.body).overflow === "hidden",
     ),
   );
-  check("Pagefind live search resolves MSMCP post", searchMatched);
+  check(
+    "menu starts on Close",
+    await dialog
+      .getByRole("button", { name: "Close" })
+      .evaluate((el) => el === document.activeElement),
+  );
+  await page.keyboard.press("Shift+Tab");
+  check(
+    "reverse tab wraps to the last menu link",
+    await dialog
+      .getByRole("link", { name: "Contact" })
+      .evaluate((el) => el === document.activeElement),
+  );
+  await page.keyboard.press("Tab");
+  check(
+    "forward tab wraps to Close",
+    await dialog
+      .getByRole("button", { name: "Close" })
+      .evaluate((el) => el === document.activeElement),
+  );
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(
+    () => document.querySelector("#menu-open")?.getAttribute("aria-expanded") === "false",
+  );
+  check(
+    "Escape closes the menu and restores focus",
+    !(await dialog.isVisible()) && (await menu.evaluate((el) => el === document.activeElement)),
+  );
+  await page.keyboard.press("Enter");
+  await dialog.getByRole("link", { name: "Research" }).click();
+  await page.waitForURL("**/publications/");
+  check(
+    "navigation identifies the current page",
+    (await page.locator('#mobile-menu a[aria-current="page"]').textContent()) === "Research",
+  );
+
+  await page.setViewportSize({ width: 1280, height: 844 });
+  // Device viewport at 640 CSS px reproduces 200% browser zoom reflow from 1280 px.
+  await page.setViewportSize({ width: 640, height: 422 });
+  check(
+    "research reflows at the 200% zoom equivalent",
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  );
+  await page.setViewportSize({ width: 1280, height: 844 });
 
   // Verify LodSandbox sliders & n=4 signal averaging reactivity
   await page.goto(`${site}/blog/2025-06-20-limits-of-detection-and-quantitation/`, {

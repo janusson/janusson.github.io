@@ -21,6 +21,13 @@ async function renderLayout(
 }
 
 describe("BaseLayout", () => {
+  it.each(["/404", "/404/"])("points the %s canonical at the built error page", async (path) => {
+    const { doc } = await renderLayout(path);
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      "https://ericjanusson.ca/404.html",
+    );
+  });
+
   it("emits apex canonical URL, strict referrer policy, skip target, and Person JSON-LD", async () => {
     const { html, doc } = await renderLayout("/projects");
 
