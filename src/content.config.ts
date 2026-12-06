@@ -36,6 +36,10 @@ const publications = defineCollection({
     /** Grouping key — shared with the Publications page display groups. */
     theme: z.enum(PUBLICATION_THEME_KEYS),
     journal: z.string(),
+    authors: z.array(z.string()).min(1),
+    citation: z.string(),
+    doi: z.string().startsWith("10.").optional(),
+    correctionDoi: z.string().startsWith("10.").optional(),
     /** Publication year — kept exactly as in the original bibliography. */
     year: z.number().int().min(1990).max(2030),
     /** Original link, preserved verbatim. */

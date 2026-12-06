@@ -1,116 +1,169 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import FeaturedProjectCard from "../components/FeaturedProjectCard.astro";
+import CaffeineSearch from "../components/CaffeineSearch.astro";
+import ProjectLinks from "../components/ProjectLinks.astro";
 import { projects } from "../data/projects";
 
-const publicMassSpec = projects.filter(
-  (project) => project.visibility === "public" && project.slug !== "pysharpe",
+const msmcp = projects.find((project) => project.slug === "msmcp")!;
+const massSpec = projects.filter(
+  (project) => project.visibility === "public" && project.category !== "other" && project !== msmcp,
 );
-const proprietaryWork = projects.filter((project) => project.visibility === "proprietary");
-const otherOpenSource = projects.filter(
-  (project) => project.visibility === "public" && project.slug === "pysharpe",
-);
+const other = projects.filter((project) => project.category === "other");
+const privateWork = projects.filter((project) => project.visibility === "proprietary");
+const groups = [
+  { title: "More mass spectrometry software", projects: massSpec },
+  { title: "Other open-source software", projects: other },
+  { title: "In development", projects: privateWork },
+].filter((group) => group.projects.length > 0);
 ---
 
 <BaseLayout
   title="Projects"
-  description="Scientific and quantitative software by Eric Janusson, including MassFlow, MSMCP, MassPilot, and PySharpe."
+  description="Scientific and quantitative software by Eric Janusson, including MSMCP, MassFlow, PySharpe, and MassPilot."
 >
-  <h1>Projects</h1>
-  <p class="projects-intro">
-    I build scientific software for analytical workflows and for quantitative computing: local
-    spectral search, data checks, annotation review, and numerical modelling and backtesting of
-    quantitative strategies. Each entry states what the tool does, its status, and its limits.
-  </p>
+  <div class="projects-page">
+    <header class="page-intro">
+      <h1>Projects</h1>
+      <p>
+        I build software for working with scientific data. Most of it starts with a practical
+        question, like how to compare two spectra and keep a record of how the comparison was made.
+      </p>
+      <nav aria-label="Project index">
+        <ul>
+          {
+            [msmcp, ...groups.flatMap((group) => group.projects)].map((project) => (
+              <li>
+                <a href={`#${project.slug}`}>{project.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
 
-  <nav class="stack-strip" aria-label="Mass spectrometry software index">
-    <a href="#massflow" class="stack-step">
-      <span class="stack-kicker">Open Source · MIT</span>
-      <strong class="stack-name">MassFlow</strong>
-      <span class="stack-role">Local MS/MS library search</span>
-    </a>
-    <a href="#msmcp" class="stack-step">
-      <span class="stack-kicker">Open Source · MIT</span>
-      <strong class="stack-name">MSMCP</strong>
-      <span class="stack-role">Mass spectrometry tools for MCP clients</span>
-    </a>
-    <a href="#masspilot" class="stack-step">
-      <span class="stack-kicker">Private · Proprietary</span>
-      <strong class="stack-name">MassPilot</strong>
-      <span class="stack-role">LC-HRMS evidence review</span>
-    </a>
-  </nav>
+    <article class="feature" id={msmcp.slug} aria-labelledby="msmcp-title">
+      <div>
+        <p class="meta">Open source · MIT</p>
+        <h2 id="msmcp-title">{msmcp.name}</h2>
+        <p>{msmcp.description}</p>
+        <p>{msmcp.limits}</p>
+        <ProjectLinks links={msmcp.links} project={msmcp.name} />
+      </div>
+      <CaffeineSearch />
+    </article>
 
-  <h2>Open-source mass spectrometry software</h2>
-  <div class="case-list">
-    {publicMassSpec.map((project) => <FeaturedProjectCard project={project} />)}
-  </div>
-
-  <h2>Private project</h2>
-  <div class="case-list">
-    {proprietaryWork.map((project) => <FeaturedProjectCard project={project} />)}
-  </div>
-
-  <h2>Other open-source software</h2>
-  <div class="case-list">
-    {otherOpenSource.map((project) => <FeaturedProjectCard project={project} />)}
+    {
+      groups.map((group) => (
+        <section class="project-group">
+          <h2>{group.title}</h2>
+          {group.projects.map((project) => (
+            <article class="project-entry" id={project.slug}>
+              <div>
+                <h3>{project.name}</h3>
+                <p class="meta">
+                  {project.visibility === "public" ? "Open source · MIT" : "Private · Proprietary"}
+                </p>
+              </div>
+              <div>
+                <p>{project.description}</p>
+                {project.visibility === "public" && <p>{project.limits}</p>}
+                <ProjectLinks links={project.links} project={project.name} />
+              </div>
+            </article>
+          ))}
+        </section>
+      ))
+    }
   </div>
 </BaseLayout>
 
 <style>
-  .projects-intro {
-    color: var(--color-sidebar-muted);
-    margin-bottom: 1.75em;
+  :global(.content-container:has(.projects-page)) {
+    max-width: var(--site-width);
   }
 
-  .stack-strip {
+  .page-intro p {
+    max-width: 63ch;
+  }
+
+  .page-intro ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    gap: 0.4rem 1.4rem;
+    margin: 0;
+  }
+
+  .page-intro li {
+    margin: 0;
+  }
+
+  .page-intro a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    text-underline-offset: 0.22em;
+  }
+
+  .feature,
+  .project-group {
+    border-top: 1px solid var(--color-border);
+    padding-top: clamp(1.5rem, 4vw, 2.5rem);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .feature {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 2.25rem;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 1.2rem clamp(2rem, 5vw, 4rem);
   }
 
-  .stack-step {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: var(--color-card-bg);
-    transition:
-      border-color 0.2s ease,
-      transform 0.2s ease;
+  h2 {
+    font: 400 clamp(1.65rem, 3.2vw, 2.5rem)/1.18 var(--font-editorial);
+    letter-spacing: -0.035em;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border: 0;
   }
 
-  .stack-step:hover {
-    border-color: var(--color-accent);
-    transform: translateY(-2px);
-    text-shadow: none;
+  .feature h2 {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
   }
 
-  .stack-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .meta {
     color: var(--color-accent);
+    font: 0.74rem/1.55 var(--font-mono);
+    margin: 0 0 0.4rem;
   }
 
-  .stack-name {
-    color: var(--color-heading);
-    font-size: 1rem;
+  .project-entry {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 0.5rem 1.75rem;
+    padding-block: 0.55rem;
   }
 
-  .stack-role {
-    font-size: 0.84rem;
-    color: var(--color-sidebar-muted);
-    line-height: 1.4;
+  .project-entry + .project-entry {
+    margin-top: 1.1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
   }
 
-  .case-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  .project-entry p {
+    max-width: 67ch;
+    margin-bottom: 0.5rem;
+  }
+
+  h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.18rem;
+  }
+
+  @media (max-width: 700px) {
+    .feature,
+    .project-entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

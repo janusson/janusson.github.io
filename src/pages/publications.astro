@@ -1,17 +1,4 @@
 ---
-/**
- * Publications — bibliography organized by research theme.
- *
- * Entries live in the `publications` content collection
- * (src/content/publications/) and are grouped by their `theme` field.
- * DOI links and publication years are preserved verbatim from the
- * original bibliography — the refactor only re-organizes presentation.
- *
- * Layout: sticky theme sidebar on desktop (scrollspy-highlighted),
- * horizontal tab strip on mobile, themed sections to the right.
- * Same Tailwind conventions as the homepage: `!` where BaseLayout's
- * unlayered base styles would otherwise outrank a utility.
- */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { PUBLICATION_THEMES } from "../data/publications";
@@ -19,162 +6,260 @@ import { PUBLICATION_THEMES } from "../data/publications";
 const publications = (await getCollection("publications")).sort(
   (a, b) => b.data.year - a.data.year,
 );
-
 const grouped = PUBLICATION_THEMES.map((theme) => ({
   ...theme,
   entries: publications.filter((pub) => pub.data.theme === theme.key),
 }));
-
-const total = publications.length;
 ---
 
 <BaseLayout
   title="Publications"
   description="Journal articles, preprints, and doctoral research by Eric Janusson."
 >
-  <h1>Publications</h1>
-  <p style="color: var(--color-sidebar-muted); margin-bottom: 2em;">
-    {total} works, including journal articles, preprints, and my PhD dissertation. See also{" "}
-    <a
-      href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ"
-      target="_blank"
-      rel="noopener noreferrer">Google Scholar</a
-    >{" "}
-    and{" "}
-    <a href="https://orcid.org/0000-0002-3207-7067" target="_blank" rel="noopener noreferrer"
-      >ORCID</a
-    >{" "}
-    profiles.
-  </p>
+  <div class="publications-page">
+    <header class="publication-intro">
+      <h1>Publications</h1>
+      <p>Journal articles, preprints, and my doctoral dissertation, grouped by research topic.</p>
+      <p class="scholarly-profiles">
+        <a href="https://orcid.org/0000-0002-3207-7067">ORCID</a>
+        <a href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ">Google Scholar</a>
+      </p>
+    </header>
 
-  <div class="md:grid md:grid-cols-[13rem_1fr] md:gap-10">
-    <!-- ═══ Sticky theme navigation (tab strip on mobile) ═══ -->
-    <aside aria-label="Research themes" class="md:sticky md:top-8 md:self-start">
-      <nav>
-        <ul
-          class="m-0! flex list-none gap-2 overflow-x-auto p-0! pb-1! md:flex-col md:gap-1 md:pb-0!"
-        >
-          {
-            grouped.map((theme) => (
-              <li class="m-0! shrink-0">
-                <a
-                  href={`#${theme.key}`}
-                  data-theme-nav={theme.key}
-                  class="flex items-center gap-2 whitespace-nowrap rounded-md border border-kanagawa-wave px-3! py-2! text-sm text-(--color-text)! transition hover:border-kanagawa-accent hover:text-(--color-accent)! md:whitespace-normal"
-                >
-                  <span class="font-mono text-[0.7rem] uppercase tracking-widest">
+    <div class="bibliography">
+      <aside aria-label="Research themes">
+        <nav aria-label="Jump to a research theme">
+          <ul>
+            {
+              grouped.map((theme) => (
+                <li>
+                  <a href={`#${theme.key}`} class="theme-link" data-theme-nav={theme.key}>
                     {theme.title}
-                  </span>
-                  <span
-                    class="ml-auto! shrink-0 rounded-full border border-kanagawa-wave px-2! font-mono text-[0.7rem] text-kanagawa-gold"
-                    aria-label={`${theme.entries.length} publications`}
-                  >
-                    {theme.entries.length}
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </aside>
-
-    <!-- ═══ Themed sections ═══ -->
-    <div class="min-w-0">
-      {
-        grouped.map((theme) => (
-          <section
-            id={theme.key}
-            data-theme-section
-            class="scroll-mt-8! py-2!"
-            aria-labelledby={`${theme.key}-heading`}
-          >
-            <header class="mb-4!">
-              <h2 id={`${theme.key}-heading`} class="mt-0!">
-                {theme.title}
-              </h2>
-              <p class="m-0! text-sm text-kanagawa-muted!">{theme.blurb}</p>
-            </header>
-
-            <ol class="m-0! list-none p-0!">
-              {theme.entries.map((pub) => (
-                <li class="m-0! border-b border-kanagawa-wave py-4!">
-                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span class="font-mono text-xs tabular-nums text-kanagawa-gold">
-                      {pub.data.year}
-                    </span>
-                    {pub.data.featured && <span class="chip chip--tech">Selected</span>}
-                    {pub.data.url?.includes("doi.org") && (
-                      <a href={pub.data.url} target="_blank" rel="noopener noreferrer" class="chip">
-                        DOI &nearr;
-                      </a>
-                    )}
-                  </div>
-
-                  <h3 class="mt-1! mb-0! text-[1.05rem]! leading-snug">
-                    {pub.data.url ? (
-                      <a href={pub.data.url} target="_blank" rel="noopener noreferrer">
-                        <span set:html={pub.data.title} />
-                      </a>
-                    ) : (
-                      <span set:html={pub.data.title} />
-                    )}
-                  </h3>
-
-                  <div class="mt-1! text-sm italic text-kanagawa-muted">{pub.data.journal}</div>
-
-                  <p class="mt-2! mb-0! text-sm leading-relaxed opacity-85">
-                    {pub.data.description}
-                  </p>
+                  </a>
                 </li>
-              ))}
-            </ol>
-          </section>
-        ))
-      }
+              ))
+            }
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="publication-groups">
+        {
+          grouped.map((theme) => (
+            <section id={theme.key} aria-labelledby={`${theme.key}-heading`}>
+              <header>
+                <h2 id={`${theme.key}-heading`}>{theme.title}</h2>
+                <p>{theme.blurb}</p>
+              </header>
+              <ol class="publication-list">
+                {theme.entries.map(({ id, data }) => (
+                  <li id={id}>
+                    <p class="publication-year">{data.year}</p>
+                    <h3>
+                      {data.url ? (
+                        <a href={data.url}>
+                          <span set:html={data.title} />
+                        </a>
+                      ) : (
+                        <span set:html={data.title} />
+                      )}
+                    </h3>
+                    <p class="citation">
+                      {data.authors.join(", ")}
+                      <br />
+                      <cite>{data.citation}</cite>
+                    </p>
+                    <p class="publication-description">{data.description}</p>
+                    {(data.doi || data.correctionDoi) && (
+                      <div class="publication-links">
+                        {data.doi && (
+                          <a href={`https://doi.org/${data.doi}`} aria-label={`DOI ${data.doi}`}>
+                            DOI <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                        {data.correctionDoi && (
+                          <a href={`https://doi.org/${data.correctionDoi}`}>
+                            Correction <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
     </div>
   </div>
 </BaseLayout>
 
 <style>
-  /* Wider column: the sticky theme sidebar needs room beside the list. */
-  :global(.content-container) {
-    max-width: 62rem;
+  :global(.content-container:has(.publications-page)) {
+    max-width: var(--site-width);
   }
 
-  /* Long chemical names must fit beside both navigation columns. */
+  .publication-intro {
+    padding-bottom: 1rem;
+  }
+
+  .publication-intro p {
+    margin-bottom: 0.6rem;
+  }
+
+  .scholarly-profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.15rem;
+  }
+
+  .bibliography {
+    border-top: 1px solid var(--color-border);
+    padding-top: clamp(1.3rem, 4vw, 2rem);
+  }
+
+  aside ul {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0 0 0.5rem;
+    overflow-x: auto;
+    list-style: none;
+  }
+
+  aside li {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .theme-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.7rem;
+    font-size: 0.83rem;
+    line-height: 1.4;
+    border: 1px solid var(--color-border);
+  }
+
+  .theme-link:hover,
+  .theme-link:focus-visible {
+    border-color: var(--color-accent);
+  }
+
+  .publication-groups {
+    min-width: 0;
+  }
+
+  .publication-groups section + section {
+    margin-top: 2rem;
+  }
+
+  .publication-groups section > header {
+    padding-bottom: 1rem;
+  }
+
+  h2 {
+    margin: 0 0 0.45rem;
+    padding: 0;
+    border: 0;
+    font: 400 clamp(1.6rem, 3.2vw, 2.25rem)/1.18 var(--font-editorial);
+    letter-spacing: -0.03em;
+  }
+
+  header p {
+    margin: 0;
+    color: var(--color-sidebar-muted);
+  }
+
+  .publication-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .publication-list li {
+    margin: 0;
+    padding-block: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .publication-year {
+    margin: 0 0 0.3rem;
+    color: var(--color-accent);
+    font: 0.76rem/1.4 var(--font-mono);
+  }
+
   h3 {
+    margin: 0 0 0.35rem;
+    line-height: 1.45;
+    font-size: 1.08rem;
     overflow-wrap: anywhere;
   }
 
-  /* Scrollspy active state — toggled by the script below (unlayered,
-     so it cleanly overrides the utility-based resting styles). */
-  .theme-nav-link--active {
-    background: rgba(101, 133, 148, 0.15);
-    border-color: var(--color-accent);
+  h3 a {
+    color: var(--color-heading);
+  }
+
+  h3 a:hover {
     color: var(--color-accent);
   }
-</style>
 
-<script>
-  // ── Scrollspy: highlight the theme nav link for the section in view ──
-  const sections = document.querySelectorAll("[data-theme-section]");
-  const links = document.querySelectorAll("[data-theme-nav]");
-
-  if (sections.length > 0 && links.length > 0 && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          links.forEach((link) => {
-            const nav = link as HTMLElement;
-            const active = nav.dataset.themeNav === entry.target.id;
-            nav.classList.toggle("theme-nav-link--active", active);
-          });
-        });
-      },
-      { rootMargin: "-15% 0px -70% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
+  .citation {
+    margin-bottom: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--color-sidebar-muted);
   }
-</script>
+
+  .publication-description {
+    margin-bottom: 0.25rem;
+    font-size: 0.92rem;
+  }
+
+  .publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    font-size: 0.83rem;
+  }
+
+  .publication-links a {
+    padding-block: 0.2rem;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  @media (max-width: 767px) {
+    aside {
+      margin-bottom: 1.35rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .bibliography {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    aside {
+      position: sticky;
+      top: 1.25rem;
+      align-self: start;
+    }
+
+    aside ul {
+      flex-direction: column;
+      overflow: visible;
+      gap: 0.25rem;
+      padding: 0;
+    }
+
+    .theme-link {
+      border-color: transparent;
+      border-left-color: var(--color-border);
+    }
+  }
+</style>

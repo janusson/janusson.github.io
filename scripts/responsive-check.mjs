@@ -194,6 +194,16 @@ try {
     );
   }
 
+  // MDX math parsing must leave the two dollar amounts in this paragraph intact.
+  await page.goto(`${site}/about/`, { waitUntil: "load" });
+  const tmcCopy = await page.locator("#laboratory-work").innerText();
+  check(
+    "About renders both TMC dollar amounts and their context as prose",
+    /\$100,000 a year in external testing costs/.test(tmcCopy) &&
+      /capital proposal of more than \$500,000/.test(tmcCopy) &&
+      (await page.locator("#laboratory-work .katex").count()) === 0,
+  );
+
   // The mobile header must reserve its own space: no floating button over the
   // page, and the drawer opens below the header so the toggle stays clickable.
   console.log("\n═══ mobile header & drawer (390px) ═══");

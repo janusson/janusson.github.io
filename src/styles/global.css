@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   Kanagawa Design System  —  Tailwind v4
+   Site theme utilities  —  Tailwind v4
    ═══════════════════════════════════════════════════════════════════
 
    Imported by src/layouts/BaseLayout.astro so every page ships the
@@ -20,7 +20,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /* ═══════════════════════════════════════════════════════════════════
-   Theme tokens — matches the Kanagawa Dragon dark theme.
+   Site palette, using the existing Kanagawa utility names.
 
    Each token generates both a utility class AND a CSS custom property:
      • <prefix>-kanagawa-<name>   →  bg-kanagawa-bg, text-kanagawa-gold, …
@@ -32,11 +32,11 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 @theme static {
-  --color-kanagawa-bg: #181616; /* Dragon Black  — page background      */
-  --color-kanagawa-sidebar: #0d0c0c; /* Dragon Black 0 — sidebar, depth       */
-  --color-kanagawa-text: #c5c9c5; /* Dragon White  — body copy            */
-  --color-kanagawa-muted: #8d968d; /* Dragon Ash    — WCAG AA on cards/bg  */
-  --color-kanagawa-accent: #7fa0af; /* Dragon Blue   — WCAG AA links/labels */
-  --color-kanagawa-gold: #c4b28a; /* Dragon Yellow — headings, emphasis   */
-  --color-kanagawa-wave: #223249; /* Wave Blue 1   — borders, rules       */
+  --color-kanagawa-bg: #181e1d;
+  --color-kanagawa-sidebar: #141a19;
+  --color-kanagawa-text: #eeebe2;
+  --color-kanagawa-muted: #adb9b3;
+  --color-kanagawa-accent: #a4c8ba;
+  --color-kanagawa-gold: #f4efe2;
+  --color-kanagawa-wave: #3a4945;
 }

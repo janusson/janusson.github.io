@@ -1,27 +1,52 @@
-/* Competency groups on the Experience page — kept in a stylesheet because MDX
-   treats `{ … }` in JSX children as expressions, so inline <style> blocks break the build. */
-.competency-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1.5rem;
-  margin: 1.25em 0 2em;
+.experience-page .fragment-alias {
+  display: block;
 }
 
-.competency-group {
-  padding-top: 0.75em;
-  border-top: 2px solid var(--color-border);
+.experience-page .career {
+  margin-top: 2rem;
+  border-inline-start: 1px solid var(--color-border);
 }
 
-.competency-group h3 {
-  margin: 0 0 0.5em;
-  font-size: 1rem;
+.experience-page .career-chapter {
+  position: relative;
+  padding-inline-start: clamp(1.15rem, 4vw, 2rem);
+  padding-bottom: 1.6rem;
 }
 
-.competency-group ul {
-  margin: 0;
-  padding-left: 1.1em;
+.experience-page .career-chapter::before {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  left: -0.23rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--color-accent);
 }
 
-.competency-group li {
-  margin-bottom: 0.35em;
+.experience-page .career-chapter:last-child {
+  padding-bottom: 0;
+}
+
+.experience-page h2 {
+  margin: 0 0 0.65rem;
+  padding: 0;
+  border: 0;
+  font: 400 clamp(1.55rem, 3vw, 2.1rem)/1.2 var(--font-editorial);
+  letter-spacing: -0.035em;
+}
+
+.experience-page strong {
+  color: var(--color-heading);
+  font-weight: 550;
+}
+
+.experience-page .instruments {
+  margin-top: 2rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.experience-page .experience-contact {
+  margin-top: 1.6rem;
 }

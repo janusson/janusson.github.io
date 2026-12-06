@@ -36,6 +36,8 @@ export interface Project {
   meta: { label: string; value: string }[];
   links: ProjectLink[];
   featured: boolean;
+  /** Section of the public project catalogue. */
+  category?: "mass-spectrometry" | "other";
   /**
    * The single most convincing result, rendered in the card's display slot.
    * Never a language, framework, or licence — those belong in `meta`.
@@ -78,13 +80,13 @@ export const projects: Project[] = [
     status: "Maintained on GitHub with public documentation; MIT licensed.",
     tagline: "Mass spectrometry data tools for MCP-compatible clients.",
     description:
-      "MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, as well as spectrum comparison and library search that returns ranked spectral similarity results. It reads mzML, MGF, and imzML files; vendor files are converted first. Clients refer to spectra by ID while Python runs the calculations on the underlying data, so large peak arrays stay out of model context.",
+      "MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, spectrum comparison, and similarity-ranked library search. It runs locally and uses spectrum IDs to keep peak arrays out of model context.",
     problem:
       "AI clients cannot hold large peak arrays in context, and ad-hoc access to mass spectrometry computations is hard to audit.",
     approach:
       "Expose local computations through MCP tools over stdio using server-side data references and per-result provenance.",
     limits:
-      "Requires an MCP-compatible client, and vendor files must be converted to mzML, MGF, or imzML first.",
+      "The core install reads mzML and MGF. Imaging support for imzML is optional, and native vendor files require conversion.",
     metric: { value: "Local", label: "computation with per-result provenance" },
     tech: ["Python", "MCP", "AI Integration", "MS Data Access"],
     meta: [
@@ -103,18 +105,18 @@ export const projects: Project[] = [
     name: "MassPilot",
     visibility: "proprietary",
     status: "Private and in development; not available for external use.",
-    tagline: "Review the evidence behind LC-HRMS annotations.",
+    tagline: "A local-first mass spectrometry workstation for macOS.",
     description:
-      "I am developing MassPilot for scientists reviewing LC-HRMS compound annotations. It helps reviewers inspect the evidence for a proposed assignment and document what needs a closer look.",
+      "I’m developing a local-first analytical chemistry workstation for macOS to make mass spectrometry data easier to access, interpret, and use.",
     problem:
-      "Annotation tables often summarize conclusions without surfacing the underlying chemical and spectral consistency checks needed for technical review.",
+      "Mass spectrometry data can be difficult to get into a form that is easy to inspect and interpret.",
     approach:
-      "Structured review of the chemical and spectral evidence behind each proposed assignment, with documented follow-up items, within a private workflow.",
-    limits: "No public code, data, or external access.",
-    metric: { value: "Private", label: "proprietary LC-HRMS review tool" },
-    tech: ["Python", "LC-HRMS", "QA Review"],
+      "Bring access to mass spectrometry data and its interpretation together in a local macOS workstation.",
+    limits: "Private and in development.",
+    metric: { value: "macOS", label: "local-first analytical chemistry workstation" },
+    tech: ["macOS", "Mass spectrometry"],
     meta: [
-      { label: "Domain", value: "LC-HRMS Evidence Review" },
+      { label: "Domain", value: "Analytical Chemistry" },
       { label: "License", value: "Proprietary" },
     ],
     links: [],
@@ -122,6 +124,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pysharpe",
+    category: "other",
     name: "PySharpe",
     visibility: "public",
     status: "Available on GitHub; MIT licensed.",
@@ -142,7 +145,7 @@ export const projects: Project[] = [
       { label: "License", value: "MIT" },
     ],
     links: [{ label: "GitHub", href: "https://github.com/janusson/PySharpe", external: true }],
-    featured: false,
+    featured: true,
   },
 ];
 

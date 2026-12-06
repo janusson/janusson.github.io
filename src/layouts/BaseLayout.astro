@@ -1,5 +1,6 @@
 ---
 import Sidebar from "../components/Sidebar.astro";
+import { contactLinks } from "../data/projects";
 import "../styles/global.css";
 import "../styles/fonts.css";
 import katexStyles from "katex/dist/katex.min.css?url";
@@ -134,29 +135,29 @@ const personSchema = {
                Shared tokens (not theme-dependent)
                ═══════════════════════════════════════════════════ */
       :root {
-        --sidebar-width: 280px;
         --mobile-header-height: 3.25rem; /* compact in-flow header on ≤768px */
-        --content-max-width: 48rem; /* ≈ Tailwind max-w-3xl — centered prose column */
+        --content-max-width: 48rem;
+        --site-width: 69rem;
+        --site-gutter: clamp(1.375rem, 5vw, 4rem);
+        --font-editorial: Georgia, "Times New Roman", serif;
         --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         --font-mono: "JetBrains Mono", "Fira Code", monospace;
       }
 
-      /* ═══════════════════════════════════════════════════════
-               Kanagawa Dragon  —  fixed theme
-               ═══════════════════════════════════════════════════ */
       :root {
-        --color-bg: #181616;
-        --color-sidebar: #0d0c0c;
-        --color-sidebar-text: #c5c9c5;
-        --color-sidebar-muted: #8d968d;
-        --color-accent: #7fa0af;
-        --color-link: #7fa0af;
-        --color-link-hover: #a2becb;
-        --color-text: #c5c9c5;
-        --color-heading: #c4b28a;
-        --color-border: #223249;
-        --color-card-bg: rgba(40, 39, 39, 0.3);
-        --color-body: #c8c093;
+        color-scheme: dark;
+        --color-bg: #181e1d;
+        --color-sidebar: #141a19;
+        --color-sidebar-text: #eeebe2;
+        --color-sidebar-muted: #adb9b3;
+        --color-accent: #a4c8ba;
+        --color-link: #a4c8ba;
+        --color-link-hover: #d5ebe1;
+        --color-text: #eeebe2;
+        --color-heading: #f4efe2;
+        --color-border: #3a4945;
+        --color-card-bg: #222b29;
+        --color-body: #cbd0c8;
       }
 
       *,
@@ -215,12 +216,7 @@ const personSchema = {
 
       body {
         font-family: var(--font-sans);
-        /* Frosted-glass layer: translucent so the SpectralNetwork canvas
-           reads through. NOTE: intentionally NO backdrop-filter on <body> —
-           a filter here would make <body> the containing block for fixed
-           descendants (SpectralNetwork, Sidebar) and break their viewport
-           anchoring. The blur lives on the content containers instead. */
-        background: rgba(24, 22, 22, 0.85);
+        background: var(--color-bg);
         color: var(--color-text);
         line-height: 1.7;
         display: flex;
@@ -242,7 +238,6 @@ const personSchema = {
 
       a:hover {
         color: var(--color-link-hover);
-        text-shadow: 0 0 8px rgba(127, 160, 175, 0.35);
       }
 
       a:focus-visible,
@@ -267,7 +262,10 @@ const personSchema = {
       }
 
       h1 {
-        font-size: 2.2rem;
+        font-family: var(--font-editorial);
+        font-size: clamp(2.3rem, 5vw, 3.6rem);
+        font-weight: 400;
+        line-height: 1.08;
         margin-top: 0;
       }
       h2 {
@@ -359,27 +357,6 @@ const personSchema = {
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
       }
 
-      /* About-page portrait — circular, floated right on desktop; centered
-         above the text on narrow screens. */
-      .about-portrait {
-        float: right;
-        width: 168px;
-        height: 168px;
-        object-fit: cover;
-        border-radius: 50%;
-        border: 1px solid var(--color-border);
-        box-shadow: 0 0 24px rgba(101, 133, 148, 0.18);
-        margin: 0.35em 0 1.25em 1.75em;
-      }
-
-      @media (max-width: 640px) {
-        .about-portrait {
-          float: none;
-          display: block;
-          margin: 0 auto 1.5em;
-        }
-      }
-
       hr {
         border: none;
         border-top: 1px solid var(--color-border);
@@ -389,19 +366,17 @@ const personSchema = {
       /* Layout */
       .page-wrapper {
         display: flex;
+        flex-direction: column;
         width: 100%;
         min-height: 100vh;
       }
 
-      /* Region right of the fixed sidebar; the inner column centers itself.
-         position: relative anchors page-level background layers (e.g. the
-         homepage SpectralNetwork) that pages inject via the background slot. */
+      /* Position the optional article background relative to the main content. */
       .main-content {
         position: relative;
         flex: 1;
         min-width: 0; /* let wide children (tables, <pre>) shrink instead of overflowing */
-        margin-left: var(--sidebar-width);
-        padding: 3rem clamp(1.5rem, 5vw, 5rem) 4rem;
+        padding: clamp(2rem, 5vw, 4rem) var(--site-gutter) 4rem;
       }
 
       /* Centered content column — balanced whitespace on widescreens */
@@ -411,17 +386,8 @@ const personSchema = {
         margin-inline: auto;
       }
 
-      /* Inline links inside prose are distinguished by colour alone — the
-         link colour measures 1.51:1 against body text and 1.10:1 against a
-         figure caption, both under the 3:1 WCAG 1.4.1 asks before colour can
-         carry the distinction. Underline them in every prose container, not
-         just <p>: a list item that is a link (a blog "further reading"
-         entry) and a link inside a caption were missing the underline.
-
-         Component links (cards, chips, the theme nav) always carry a class,
-         so `> a:not([class])` keeps this rule to unstyled prose links while
-         leaving their own treatment — and heading links nested in a list —
-         intact. */
+      /* Underline prose links so they are recognizable without color.
+         Classed links keep their component-specific treatment. */
       .content-container p a:not([class]),
       .content-container :is(li, figcaption, dd, td, blockquote) > a:not([class]) {
         text-decoration: underline;
@@ -593,16 +559,32 @@ const personSchema = {
         border-radius: 8px;
       }
 
-      @media (max-width: 768px) {
-        .page-wrapper {
-          flex-direction: column;
-        }
+      .site-footer {
+        border-top: 1px solid var(--color-border);
+        padding: 1.3rem var(--site-gutter);
+      }
 
+      .site-footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.4rem 1.5rem;
+        max-width: var(--site-width);
+        margin-inline: auto;
+        color: var(--color-sidebar-muted);
+        font-size: 0.85rem;
+      }
+
+      .site-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem 1.15rem;
+      }
+
+      @media (max-width: 768px) {
         .main-content {
-          margin-left: 0;
-          /* The mobile header sits in normal flow, so no clearance padding
-             is needed here — content starts below it. */
-          padding: 1.75rem 1.25rem 3rem;
+          padding-bottom: 3rem;
         }
 
         /* Keep in-page anchors clear of the sticky mobile header. */
@@ -622,6 +604,14 @@ const personSchema = {
           <slot />
         </div>
       </main>
+      <footer class="site-footer">
+        <div class="site-footer-inner">
+          <span>Eric Janusson · British Columbia, Canada</span>
+          <div class="site-footer-links">
+            {contactLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+          </div>
+        </div>
+      </footer>
     </div>
 
     <!-- Mermaid diagram rendering — bundled locally (no CDN), and only

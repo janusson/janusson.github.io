@@ -54,3 +54,18 @@ tests/fixtures/*.json
 .agents/
 .impeccable/
 .zed/
+
+# Never include repository internals or generated output, even if Git ignores are disabled.
+**/.git
+**/.git/**
+**/.delta
+**/.delta/**
+**/.worktrees
+**/.worktrees/**
+**/node_modules/**
+**/dist/**
+**/build/**
+**/.astro/**
+**/coverage/**
+**/repomix-output.*
+docs/portfolio-review/**

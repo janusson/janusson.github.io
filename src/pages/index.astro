@@ -1,77 +1,32 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CaffeineSearch from "../components/CaffeineSearch.astro";
+import ProjectLinks from "../components/ProjectLinks.astro";
 import { contactLinks, featuredProjects } from "../data/projects";
-import ResumeLink from "../components/ResumeLink.astro";
 
-const outcomes = [
-  {
-    label: "Analytical programme leadership",
-    detail:
-      "As acting technical lead I managed the analytical programme and owned its QA/QC procedures, including GMP batch record review, deviation investigations, and the stability programme.",
-    context: "TMC Manufacturing",
-  },
-  {
-    label: "In-house trace-element testing",
-    detail:
-      "I validated methods so the lab could run trace-element tests it had been sending out, saving more than $100,000 a year on external testing.",
-    context: "TMC Manufacturing",
-  },
-  {
-    label: "Capital proposal and ICP-MS commissioning",
-    detail:
-      "I wrote a capital proposal of more than $500,000 for ion chromatography and ICP-MS. I worked with the vendor to commission the ICP-MS.",
-    context: "TMC Manufacturing",
-  },
-  {
-    label: "Testing for stable-isotope production",
-    detail:
-      "I developed trace-element methods to support production against a ≥99.999% product purity specification.",
-    context: "TMC Manufacturing",
-  },
-];
-
-const email = contactLinks.find((link) => link.label === "Email")!;
-const github = contactLinks.find((link) => link.label === "GitHub")!;
-const softwareScope: Record<string, string> = {
-  massflow:
-    "Searches local MS/MS libraries, ranks candidates by spectral similarity, and records how each file was processed.",
-  msmcp:
-    "Lets MCP clients run mass spectrometry checks, compare spectra, and search libraries using local data.",
-  masspilot: "Helps scientists inspect the evidence behind LC-HRMS annotations.",
-};
+const msmcp = featuredProjects.find((project) => project.slug === "msmcp")!;
+const moreSoftware = featuredProjects.filter((project) => project.slug !== msmcp.slug);
+const publications = await getCollection("publications");
+const palladium = publications.find((paper) => paper.id === "2016-pd2dba3-activation-realtime")!;
+const clusters = publications.find(
+  (paper) => paper.id === "2019-pom-carbohydrate-isomer-selection",
+)!;
+const posts = (await getCollection("blog"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const date = new Intl.DateTimeFormat("en-CA", { dateStyle: "medium", timeZone: "UTC" });
 ---
 
 <BaseLayout
-  title="Eric Janusson, PhD | Analytical Chemistry, Mass Spectrometry & Scientific Software"
-  description="Eric Janusson, PhD: analytical chemistry and mass spectrometry leadership, analytical method development, laboratory operations, and scientific software. Based in British Columbia and available for senior roles."
+  title="Eric Janusson, PhD | Analytical Chemistry & Scientific Software"
+  description="Eric Janusson is an analytical chemist, mass spectrometrist, and software developer in British Columbia. Explore scientific software, published research, and technical writing."
 >
-  <div class="portfolio">
-    <header class="hero">
-      <div>
-        <p class="label">British Columbia, Canada</p>
-        <h1>Eric Janusson<span>, PhD</span></h1>
-        <p class="specialty">Analytical chemist and scientific software developer</p>
-        <p class="intro">
-          I specialize in mass spectrometry, analytical method development, and technically
-          difficult measurement workflows. I also build scientific software for the data those
-          workflows produce. I have led analytical development programmes end to end: commissioning
-          instruments, owning QA/QC procedures, and delivering validated methods into routine use.
-        </p>
-        <ul class="specialties">
-          <li>Mass spectrometry</li>
-          <li>Analytical method development and validation</li>
-          <li>Laboratory leadership and QA/QC ownership</li>
-          <li>Scientific computing</li>
-        </ul>
-        <p class="availability">
-          Available for senior analytical science, analytical development, and scientific software
-          roles.
-        </p>
-        <div class="actions">
-          <ResumeLink primary />
-          <a href="/about/">Professional experience <span aria-hidden="true">→</span></a>
-          <a href={email.href}>Email Eric <span aria-hidden="true">↗</span></a>
-        </div>
+  <div class="home">
+    <section class="introduction" aria-labelledby="intro-heading">
+      <div class="intro-name">
+        <h1 id="intro-heading">Eric Janusson<span>, PhD</span></h1>
+        <p class="location">British Columbia, Canada</p>
       </div>
       <img
         class="portrait"
@@ -79,328 +34,395 @@ const softwareScope: Record<string, string> = {
         alt="Portrait of Eric Janusson"
         width="512"
         height="512"
-        fetchpriority="high"
+        decoding="async"
       />
-    </header>
-
-    <section class="band" id="analytical" aria-labelledby="analytical-heading">
-      <h2 id="analytical-heading">Analytical development and laboratory delivery</h2>
-      <ul class="outcomes">
-        {
-          outcomes.map((outcome) => (
-            <li>
-              <article>
-                <p class="label">{outcome.context}</p>
-                <h3>{outcome.label}</h3>
-                <p>{outcome.detail}</p>
-              </article>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="section-note">
-        At Delic Labs I commissioned a federally authorized analytical laboratory, wrote its ISO/IEC
-        17025-aligned documentation, and launched external-client analytical services. At TMC I also
-        mentored across chemistry and engineering teams.
-      </p>
-      <a class="section-link" href="/about/"
-        >Full professional experience <span aria-hidden="true">→</span></a
-      >
-    </section>
-
-    <section class="band" id="research" aria-labelledby="research-heading">
-      <h2 id="research-heading">Mass spectrometry research</h2>
-      <div class="research">
-        <div>
-          <article>
-            <p class="label">University of Victoria · PhD</p>
-            <h3>Real-time reaction monitoring</h3>
-            <p>
-              I used mass spectrometry and UV–Vis to follow palladium precatalyst activation in real
-              time.
-            </p>
-            <a href="https://pubs.rsc.org/en/content/articlelanding/2017/cc/c6cc08824d"
-              >Read the palladium paper <span aria-hidden="true">↗</span></a
-            >
-          </article>
-          <article>
-            <p class="label">University of Glasgow · Postdoctoral research</p>
-            <h3>Ion mobility and cluster chemistry</h3>
-            <p>
-              I used ion mobility and high-resolution mass spectrometry to study how the choice of
-              reducing sugar affects which polyoxometalate isomers form.
-            </p>
-            <a href="https://eprints.gla.ac.uk/186345/"
-              >Read the cluster chemistry paper <span aria-hidden="true">↗</span></a
-            >
-          </article>
-        </div>
-        <figure>
-          <img
-            src="/assets/images/c9cc02361e-f3_hi-res.png"
-            alt="Mass spectrum with an inset mapping drift time against mass-to-charge ratio for polyoxometalate ions"
-            width="952"
-            height="746"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>
-            Ion mobility helped distinguish the reduced gamma isomer from overlapping signals in the
-            mass spectrum. Reproduced from <a
-              href="https://pubs.rsc.org/en/content/articlehtml/2019/cc/c9cc02361e"
-              >Janusson et al., <em>Chemical Communications</em> (2019), Fig. 3</a
-            >, first published by the Royal Society of Chemistry.
-          </figcaption>
-        </figure>
+      <div class="intro-text">
+        <p class="byline">Analytical chemist, mass spectrometrist, and software developer.</p>
+        <p>
+          I work across experimental chemistry and scientific computing. I want to make complex
+          measurements easier to interpret, reproduce, and use.
+        </p>
+        <ul class="inline-links">
+          {
+            contactLinks.map((link) => (
+              <li>
+                <a href={link.href}>
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
-      <a class="section-link" href="/publications/"
-        >All publications <span aria-hidden="true">→</span></a
-      >
     </section>
 
     <section class="band" id="work" aria-labelledby="software-heading">
-      <h2 id="software-heading">Scientific software</h2>
-      <p class="section-note">
-        At Delic Labs, the Python workflow I built processed more than 9,500 untargeted LC-MS/MS
-        spectra from botanical, fungal, and pharmaceutical samples and generated candidate
-        annotations.
-      </p>
+      <header class="band-header">
+        <h2 id="software-heading">Scientific software</h2>
+        <a href="/projects/">All projects <span aria-hidden="true">→</span></a>
+      </header>
+      <article class="feature">
+        <div class="feature-copy">
+          <p class="meta">Open source · MIT</p>
+          <h3><a href="/projects/#msmcp">MSMCP</a></h3>
+          <p class="project-lead">Mass spectrometry tools for AI clients</p>
+          <p>
+            Inspect acquisitions, compare spectra, and search local libraries from a Model Context
+            Protocol client. MSMCP runs the calculations locally and keeps the peak arrays on the
+            server.
+          </p>
+          <ProjectLinks links={msmcp.links} project={msmcp.name} />
+        </div>
+        <CaffeineSearch />
+      </article>
       <div class="software">
         {
-          featuredProjects.map((project) => (
+          moreSoftware.map((project) => (
             <article>
-              <p class="label">
-                {project.visibility === "public" ? "Open source · MIT" : "Private · Proprietary"}
+              <p class="meta">
+                {project.visibility === "public" ? "Open source · MIT" : "Private · In development"}
               </p>
               <h3>
                 <a href={`/projects/#${project.slug}`}>{project.name}</a>
               </h3>
-              <p>{softwareScope[project.slug]}</p>
-              {project.links.map((link) => (
-                <a class="project-link" href={link.href}>
-                  {link.label} <span aria-hidden="true">↗</span>
-                </a>
-              ))}
+              <p>{project.tagline}</p>
+              <ProjectLinks links={project.links} project={project.name} />
             </article>
           ))
         }
       </div>
-      <a class="section-link" href="/projects/">All projects <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="band contact" id="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Contact</h2>
-      <p>
-        Email is the best way to reach me about senior analytical science, analytical development,
-        or scientific software roles. A short note about the role or the analytical problem is
-        enough to get started.
-      </p>
-      <div class="actions">
-        <a class="btn btn--primary" href={email.href}>{email.value}</a>
-        <a href={github.href}>GitHub <span aria-hidden="true">↗</span></a>
-        <a href="/contact/">Contact details <span aria-hidden="true">→</span></a>
+    <section class="band" id="research" aria-labelledby="research-heading">
+      <header class="band-header">
+        <h2 id="research-heading">Selected research</h2>
+        <a href="/publications/">All publications <span aria-hidden="true">→</span></a>
+      </header>
+      <div class="research-stories">
+        <article>
+          <p class="meta">University of Victoria · {palladium.data.year}</p>
+          <h3>What happens as a palladium precatalyst activates?</h3>
+          <p>
+            We followed the neutral precatalyst by UV–Vis and tracked charged species by
+            electrospray mass spectrometry. The original ligand, dba, stayed bound to palladium
+            under most of the activation conditions we tested.
+          </p>
+          <a class="story-link" href={palladium.data.url}
+            >Read the palladium paper <span aria-hidden="true">↗</span></a
+          >
+        </article>
+        <article>
+          <p class="meta">University of Glasgow · {clusters.data.year}</p>
+          <h3>Can a sugar steer the assembly of a metal-oxide cluster?</h3>
+          <p>
+            We compared fructose and glucose as reducing agents. Ion mobility helped distinguish the
+            reduced Wells–Dawson gamma isomer from overlapping signals in the mass spectrum.
+            Fructose favoured that isomer under the conditions we tested.
+          </p>
+          <div class="research-links">
+            <a class="story-link" href={clusters.data.url}
+              >Read the cluster chemistry paper <span aria-hidden="true">↗</span></a
+            >
+            <a class="story-link" href="https://eprints.gla.ac.uk/186345/7/186345.pdf#page=3"
+              >Ion mobility figure <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </article>
       </div>
+    </section>
+
+    <section class="band laboratory" id="analytical" aria-labelledby="analytical-heading">
+      <header class="band-header">
+        <h2 id="analytical-heading">Laboratory experience</h2>
+        <a href="/about/#laboratory-work"
+          >More about my experience <span aria-hidden="true">→</span></a
+        >
+      </header>
+      <article id="measurement">
+        <span id="capabilities"></span>
+        <span id="leadership-heading"></span>
+        <p class="meta">TMC Manufacturing</p>
+        <h3 id="outcomes-heading">Bringing trace-element testing in-house</h3>
+        <p>
+          At TMC, we were sending trace-element samples out for analysis. I worked with the vendor
+          to commission the ICP-MS and validated methods the lab could run in-house to support
+          stable-isotope production.
+        </p>
+      </article>
+    </section>
+
+    {
+      posts.length > 0 && (
+        <section class="band" aria-labelledby="writing-heading">
+          <header class="band-header">
+            <h2 id="writing-heading">Recent writing</h2>
+            <a href="/posts/">
+              All posts <span aria-hidden="true">→</span>
+            </a>
+          </header>
+          <ul class="post-list">
+            {posts.map((post) => (
+              <li>
+                <time datetime={post.data.date.toISOString().slice(0, 10)} class="meta">
+                  {date.format(post.data.date)}
+                </time>
+                <div>
+                  <h3>
+                    <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+                  </h3>
+                  {post.data.description && <p>{post.data.description}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    <section class="band last-band" id="contact" aria-labelledby="contact-heading">
+      <header class="band-header">
+        <h2 id="contact-heading">Get in touch</h2>
+        <a href="/contact/">Contact details <span aria-hidden="true">→</span></a>
+      </header>
+      <p>
+        Send me a note about a research collaboration, a software project, or an analytical problem.
+      </p>
     </section>
   </div>
 </BaseLayout>
 
 <style>
-  :global(.content-container:has(.portfolio)) {
-    max-width: 70rem;
+  :global(.content-container:has(.home)) {
+    max-width: var(--site-width);
   }
 
-  .portfolio {
-    --rule: color-mix(in srgb, var(--color-accent) 30%, var(--color-bg));
+  :global(.main-content:has(.home)) {
+    padding-top: clamp(1.6rem, 4vw, 3.2rem);
   }
 
-  .hero {
+  .introduction {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(8rem, 25%);
-    align-items: center;
-    gap: clamp(1.25rem, 5vw, 4rem);
-    padding-block: clamp(1.5rem, 5vw, 4.5rem) clamp(2.5rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name portrait" "text portrait";
+    align-items: start;
+    gap: 0.65rem clamp(1rem, 7vw, 5rem);
+    max-width: 58rem;
+    padding-bottom: clamp(1.55rem, 3.8vw, 2.6rem);
   }
 
-  .portfolio h1 {
-    margin: 0.25em 0;
-    color: var(--color-text);
-    font-size: clamp(2.2rem, 5.2vw, 4.8rem);
-    line-height: 1.02;
-    letter-spacing: -0.065em;
+  .intro-name {
+    grid-area: name;
+  }
+
+  .intro-text {
+    grid-area: text;
+    max-width: 59ch;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 5.7vw, 4.45rem);
+    letter-spacing: -0.06em;
   }
 
   h1 span {
-    color: var(--color-heading);
+    color: var(--color-sidebar-muted);
+    font-size: 0.58em;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
   }
 
-  .specialty {
-    max-width: 30ch;
-    color: var(--color-heading);
-    font-size: clamp(1.14rem, 2vw, 1.65rem);
-    line-height: 1.35;
-    font-weight: 550;
+  .location {
+    margin: 0.65rem 0 0;
+    color: var(--color-sidebar-muted);
+    font: 0.78rem/1.5 var(--font-mono);
   }
 
-  .portfolio .intro {
-    color: var(--color-text);
+  .byline {
+    margin-bottom: 0.4rem;
+    font-size: clamp(1rem, 1.9vw, 1.19rem);
+    font-weight: 500;
+    color: var(--color-heading);
   }
 
   .portrait {
-    width: 100%;
+    grid-area: portrait;
+    display: block;
+    width: clamp(5.25rem, 16vw, 10.5rem);
     height: auto;
+    align-self: center;
     aspect-ratio: 1;
     object-fit: cover;
-    border: 1px solid var(--rule);
-    padding: 0.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    box-shadow: none;
   }
 
-  .actions {
+  .inline-links {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.4rem;
-    margin-top: 1.5rem;
+    gap: 0.25rem 1.2rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: 0.9rem;
   }
 
-  .actions a,
-  .section-link,
-  .project-link {
-    font-weight: 600;
+  .inline-links li {
+    margin: 0;
+  }
+
+  .inline-links a,
+  .band-header a,
+  .story-link {
+    display: inline-block;
+    padding-block: 0.25rem;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
   }
 
   .band {
-    border-top: 1px solid var(--rule);
-    padding-block: clamp(1.85rem, 4.5vw, 3.6rem);
+    border-top: 1px solid var(--color-border);
+    padding-block: clamp(1.35rem, 3.5vw, 2.5rem);
   }
 
-  .portfolio h2 {
-    margin: 0 0 1.25rem;
-    padding: 0;
-    border: 0;
-    font-size: clamp(1.55rem, 3vw, 2.6rem);
-    letter-spacing: -0.04em;
-    line-height: 1.15;
-  }
-
-  .portfolio h3 {
-    margin: 0 0 0.45rem;
-    font-size: 1.08rem;
-    line-height: 1.35;
-  }
-
-  .portfolio article p {
-    color: var(--color-text);
-  }
-  .portfolio article p.label,
-  .portfolio p.label,
-  figcaption {
-    color: var(--color-sidebar-muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.55;
-  }
-
-  .label {
-    margin: 0 0 0.65rem;
-  }
-
-  .outcomes,
-  .software,
-  .research {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .outcomes article,
-  .software article {
-    padding: clamp(1rem, 2.4vw, 1.65rem);
-    border: 1px solid var(--rule);
-    background: var(--color-card-bg);
-  }
-
-  .outcomes {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  }
-
-  .outcomes li {
-    display: flex;
-  }
-
-  .outcomes article {
-    flex: 1;
-  }
-
-  .specialties {
+  .band-header {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1.25rem 0 0;
-    padding: 0;
-    list-style: none;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 1.5rem;
+    margin-bottom: 1.3rem;
   }
 
-  .specialties li {
+  .band-header h2 {
     margin: 0;
-    padding: 0.3rem 0.7rem;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    color: var(--color-heading);
+    padding: 0;
+    border: 0;
+    font: 400 clamp(1.75rem, 3.4vw, 2.65rem)/1.15 var(--font-editorial);
+    letter-spacing: -0.035em;
+  }
+
+  .band-header a,
+  .story-link {
     font-size: 0.85rem;
   }
 
-  .availability {
-    margin: 1rem 0 0;
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 1.35rem clamp(1.75rem, 5vw, 4.5rem);
+  }
+
+  .meta {
+    margin: 0 0 0.45rem;
+    color: var(--color-accent);
+    font: 0.74rem/1.55 var(--font-mono);
+  }
+
+  .feature h3 {
+    margin: 0;
+    font: 400 clamp(2.15rem, 4.5vw, 3.2rem)/1.1 var(--font-editorial);
+    letter-spacing: -0.04em;
+  }
+
+  h3 a {
     color: var(--color-heading);
-    font-weight: 550;
   }
 
-  .section-note {
-    max-width: 68ch;
-    margin: 1.15rem 0 0;
+  h3 a:hover {
+    color: var(--color-accent);
   }
 
-  .research article + article {
+  .project-lead {
+    margin: 0.45rem 0 0.6rem;
+    color: var(--color-heading);
+    font-weight: 500;
+  }
+
+  .software {
+    display: grid;
+    gap: 1.1rem 2rem;
     margin-top: 1.5rem;
   }
 
-  .research figure {
-    margin: 0;
-    padding: 0.75rem;
-    border: 1px solid var(--rule);
-    align-self: start;
+  .software article {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
   }
 
-  .research img {
-    display: block;
-    width: 100%;
-    height: auto;
+  .software h3,
+  .research-stories h3,
+  .laboratory h3,
+  .post-list h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.12rem;
+    line-height: 1.4;
   }
-  figcaption {
-    margin-top: 0.65rem;
+
+  .software article > p:not(.meta),
+  .research-stories article > p:not(.meta) {
+    margin-bottom: 0.45rem;
   }
-  .project-link {
-    display: inline-block;
-    margin-right: 0.75rem;
-    font-size: 0.88rem;
+
+  .research-stories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem clamp(2rem, 7vw, 5.5rem);
   }
-  .section-link {
-    display: inline-block;
-    margin-top: 1.15rem;
+
+  .research-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
   }
-  .contact p {
+
+  .laboratory article {
     max-width: 62ch;
   }
 
-  @media (max-width: 560px) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr);
+  .laboratory article > span[id] {
+    display: block;
+  }
+
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .post-list li {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0 1.2rem;
+    margin: 0;
+    padding-block: 0.75rem;
+  }
+
+  .post-list li + li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .post-list p,
+  .laboratory article p:last-child,
+  .last-band p {
+    margin-bottom: 0;
+  }
+
+  .last-band {
+    padding-bottom: 0;
+  }
+
+  @media (max-width: 639px) {
+    .introduction {
+      grid-template-areas: "name portrait" "text text";
     }
-    .portrait {
-      display: none;
+
+    .feature,
+    .research-stories,
+    .post-list li {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -413,10 +435,6 @@ const softwareScope: Record<string, string> = {
   @media (min-width: 980px) {
     .software {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .research {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: 2rem;
     }
   }
 </style>
