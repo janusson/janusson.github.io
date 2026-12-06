@@ -152,4 +152,15 @@ describe("built-site link verification", () => {
     expect(result.status, result.output).toBe(1);
     expect(result.output).toContain(diagnostic);
   });
+
+  it("treats the separately published MassFlow docs as external, but nothing else", () => {
+    const allowed = verify(
+      `<a href="${origin}/MassFlow/">Docs</a><a href="/MassFlow/api/">API</a>`,
+    );
+    expect(allowed.status, allowed.output).toBe(0);
+
+    const lookalike = verify(`<a href="${origin}/MassFlowDocs/">Docs</a>`);
+    expect(lookalike.status, lookalike.output).toBe(1);
+    expect(lookalike.output).toContain(`${sourceRoute}: broken internal route`);
+  });
 });

@@ -7,6 +7,9 @@ const DIST_DIR = "dist";
 const PUBLIC_IMAGES_DIR = "public/assets/images";
 const SITE_ORIGIN = "https://ericjanusson.ca";
 const EXPECTED_HOST = "ericjanusson.ca";
+// Same-origin paths published by other repositories' GitHub Pages sites under
+// this custom domain; they are not part of this build's dist/.
+const SEPARATE_PAGES_SITES = ["/MassFlow/"];
 // Personal profile URLs the site no longer publishes. Scanned across generated
 // text assets so JSON-LD and sitemaps are covered, not only <a href> links.
 const RETIRED_PUBLIC_URLS = [/linkedin\.com\/in\/eric-?janusson/i];
@@ -245,7 +248,9 @@ function verifyDist() {
       }
 
       const isWebURL = url.protocol === "http:" || url.protocol === "https:";
-      const sameOrigin = url.origin === pageURL.origin;
+      const sameOrigin =
+        url.origin === pageURL.origin &&
+        !SEPARATE_PAGES_SITES.some((prefix) => url.pathname.startsWith(prefix));
       if ((isWebURL && !sameOrigin) || url.protocol === "mailto:" || url.protocol === "data:") {
         const relTokens = new Set((el.getAttribute("rel") ?? "").toLowerCase().split(/\s+/));
         if (

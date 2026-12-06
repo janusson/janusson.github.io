@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import MsmcpSearchFigure from "../components/MsmcpSearchFigure.astro";
+import MassflowEvidence from "../components/MassflowEvidence.astro";
 import ProjectLinks from "../components/ProjectLinks.astro";
 import { featuredProjects, projects } from "../data/projects";
 
@@ -13,8 +13,8 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
 >
   <h1>Projects</h1>
   <p>
-    My scientific software covers three parts of mass spectrometry work: local library search,
-    access to analytical computations, and review of compound annotation evidence.
+    I write open-source tools for two parts of mass spectrometry work, local library search and
+    access to analytical computations, and I’m developing a private macOS workstation.
   </p>
   <h2>Mass spectrometry software</h2>
   {
@@ -39,23 +39,27 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
         <div>
           <p>{project.problem}</p>
           <p>{project.description}</p>
-          <dl>
-            <dt>Intended user</dt>
-            <dd>{project.workflow.audience}</dd>
-            <dt>Input</dt>
-            <dd>{project.workflow.input}</dd>
-            <dt>Operation</dt>
-            <dd>{project.approach}</dd>
-            <dt>Output</dt>
-            <dd>{project.workflow.output}</dd>
-            <dt>Stack</dt>
-            <dd>
-              {project.meta.find((item) => item.label === "Stack")?.value ?? "macOS · Python"}
-            </dd>
-            <dt>Scientific connection</dt>
-            <dd>{project.workflow.connection}</dd>
-          </dl>
-          {project.slug === "msmcp" && <MsmcpSearchFigure />}
+          {project.workflow ? (
+            <dl>
+              <dt>Intended user</dt>
+              <dd>{project.workflow.audience}</dd>
+              <dt>Input</dt>
+              <dd>{project.workflow.input}</dd>
+              <dt>Operation</dt>
+              <dd>{project.approach}</dd>
+              <dt>Output</dt>
+              <dd>{project.workflow.output}</dd>
+              <dt>Stack</dt>
+              <dd>{project.meta.find((item) => item.label === "Stack")?.value}</dd>
+              <dt>Scientific connection</dt>
+              <dd>{project.workflow.connection}</dd>
+              <dt>Limits</dt>
+              <dd>{project.limits}</dd>
+            </dl>
+          ) : (
+            <p>{project.status}. Not available for external use.</p>
+          )}
+          {project.slug === "massflow" && <MassflowEvidence />}
         </div>
       </article>
     ))
@@ -73,11 +77,11 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
         </>
         <>
           <dt>Intended user</dt>
-          <dd>{exploratory.workflow.audience}</dd>
+          <dd>{exploratory.workflow?.audience}</dd>
         </>
         <>
           <dt>Input</dt>
-          <dd>{exploratory.workflow.input}</dd>
+          <dd>{exploratory.workflow?.input}</dd>
         </>
         <>
           <dt>Operation</dt>
@@ -85,7 +89,7 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
         </>
         <>
           <dt>Output</dt>
-          <dd>{exploratory.workflow.output}</dd>
+          <dd>{exploratory.workflow?.output}</dd>
         </>
         <>
           <dt>Stack</dt>
@@ -93,7 +97,11 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
         </>
         <>
           <dt>Connection</dt>
-          <dd>{exploratory.workflow.connection}</dd>
+          <dd>{exploratory.workflow?.connection}</dd>
+        </>
+        <>
+          <dt>Limits</dt>
+          <dd>{exploratory.limits}</dd>
         </>
       </dl>
       <ProjectLinks project={exploratory} />

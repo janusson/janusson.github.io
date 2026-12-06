@@ -1,13 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import MsmcpSearchFigure from "../components/MsmcpSearchFigure.astro";
+import MassflowEvidence from "../components/MassflowEvidence.astro";
 import ProjectLinks from "../components/ProjectLinks.astro";
 import { contactLinks, featuredProjects } from "../data/projects";
 
-const authorReusePolicy =
-  "https://www.rsc.org/publishing/journals/processes-and-policies/licences-copyright-and-permissions#reusing-royal-society-of-chemistry-material";
 const email = contactLinks.find((link) => link.label === "Email")!;
-const linkedin = contactLinks.find((link) => link.label === "LinkedIn")!;
 const evidence = [
   "Analytical method development and validation",
   "LC-MS/MS and high-resolution MS",
@@ -26,10 +23,11 @@ const evidence = [
     <div>
       <p class="metadata">British Columbia, Canada</p>
       <h1 id="intro">Eric Janusson, PhD</h1>
-      <p class="hero-role">Analytical scientist and mass spectrometrist</p>
+      <p class="hero-role">Analytical chemistry, mass spectrometry, and scientific software</p>
       <p>
-        I develop and validate analytical methods, commission laboratory instruments, and write
-        scientific software to make mass spectrometry data easier to interpret and review.
+        I develop and validate analytical methods, commission laboratory instruments, own the
+        quality documentation behind them, and write Python software that makes mass spectrometry
+        data easier to interpret and review.
       </p>
       <div class="actions">
         <a href="#contact" class="btn btn--primary">Discuss an opportunity</a>
@@ -137,12 +135,12 @@ const evidence = [
                 {project.problem} {project.approach}
               </p>
               <ProjectLinks project={project} />
-              {project.slug === "msmcp" && <MsmcpSearchFigure />}
             </div>
           </article>
         ))
       }
     </div>
+    <MassflowEvidence />
   </section>
 
   <section class="band" id="research" aria-labelledby="research-title">
@@ -159,27 +157,6 @@ const evidence = [
           species in real time, with UV–Vis tracking the neutral precatalyst. Dibenzylideneacetone
           stayed bound to palladium under most of the conditions tested.
         </p>
-        <figure class="research-figure">
-          <a href="/assets/images/reaction-monitoring-figure-3.webp">
-            <img
-              src="/assets/images/reaction-monitoring-figure-3.webp"
-              width="936"
-              height="988"
-              loading="lazy"
-              decoding="async"
-              alt="Enlarge UV–Vis and electrospray mass spectrometry time traces of palladium precatalyst activation."
-            />
-          </a>
-          <figcaption>
-            The neutral precatalyst signal falls as signals for charged palladium species rise.
-            Figure 3 reproduced from
-            <a href="https://doi.org/10.1039/C6CC08824D"
-              >Janusson et al., <cite>Chem. Commun.</cite>, 2017, 53, 854–856</a
-            >
-            with permission from the Royal Society of Chemistry under its
-            <a href={authorReusePolicy}>author reuse policy</a>.
-          </figcaption>
-        </figure>
         <a href="https://doi.org/10.1039/C6CC08824D">Read the palladium precatalyst paper</a>
       </article>
       <article>
@@ -190,30 +167,6 @@ const evidence = [
           high-resolution mass spectrometry. Fructose favoured the reduced Wells–Dawson gamma isomer
           under the conditions tested.
         </p>
-        <figure class="research-figure">
-          <a href="/assets/images/ion-mobility-figure-3.webp">
-            <img
-              src="/assets/images/ion-mobility-figure-3.webp"
-              width="952"
-              height="746"
-              loading="lazy"
-              decoding="async"
-              alt="Enlarge the mass spectrum and drift time versus mass-to-charge map of the gamma Wells–Dawson cluster. The bare cluster and multiply charged aggregates appear in distinct regions."
-            />
-          </a>
-          <figcaption>
-            In the drift-time map, the bare gamma Wells–Dawson cluster separates from multiply
-            charged cluster aggregates. Figure 3 reproduced from
-            <a href="https://pubs.rsc.org/en/content/articlelanding/2019/cc/c9cc02361e"
-              >Janusson et al., <cite>Chem. Commun.</cite>, 2019, 55, 5797–5800</a
-            >
-            with permission from the Royal Society of Chemistry under its
-            <a href={authorReusePolicy}>author reuse policy</a>.
-            <a href="https://eprints.gla.ac.uk/186345/7/186345.pdf#page=3"
-              >View the figure in context</a
-            >.
-          </figcaption>
-        </figure>
         <a href="https://pubs.rsc.org/en/content/articlelanding/2019/cc/c9cc02361e"
           >Read the cluster chemistry paper</a
         >
@@ -224,14 +177,12 @@ const evidence = [
   <section class="band contact" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Discuss a role or collaboration</h2>
     <p>
-      I’m based in British Columbia and open to senior roles in analytical science, mass
-      spectrometry, CMC analytical development, laboratory leadership, and scientific computing. I
-      also consider opportunities beyond my immediate region, selective consulting, and research
-      collaborations.
+      I’m open to senior roles in analytical science, mass spectrometry, CMC analytical development,
+      laboratory leadership, and scientific computing, and to research collaborations.
     </p>
     <div class="actions">
       <a class="btn btn--primary" href={email.href}>Email {email.value}</a>
-      <a class="btn" href={linkedin.href}>Connect on LinkedIn</a>
+      <a class="btn" href="/contact/">Other ways to reach me</a>
     </div>
   </section>
 </BaseLayout>
@@ -352,22 +303,6 @@ const evidence = [
   }
   .status.proprietary {
     color: var(--status-private);
-  }
-  .research-figure {
-    margin-block: var(--space-2);
-  }
-  .research-figure > a {
-    display: block;
-    max-width: 28rem;
-  }
-  .research-figure img {
-    width: 100%;
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    background: white;
-  }
-  .research-figure figcaption a {
-    display: inline;
   }
   @media (max-width: 43rem) {
     .hero,

@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ResumeLink from "../components/ResumeLink.astro";
 import { contactLinks } from "../data/projects";
 
 const email = contactLinks.find((link) => link.label === "Email")!;
-const linkedin = contactLinks.find((link) => link.label === "LinkedIn")!;
+const profiles = contactLinks.filter((link) => link !== email);
 ---
 
 <BaseLayout
@@ -21,6 +22,27 @@ const linkedin = contactLinks.find((link) => link.label === "LinkedIn")!;
     validation, instrument commissioning, regulated quality systems, and scientific Python
     workflows.
   </p>
-  <p><a class="btn btn--primary" href={email.href}>Email {email.value}</a></p>
-  <p><a class="btn" href={linkedin.href}>Connect on LinkedIn</a></p>
+  <p class="contact-actions">
+    <a class="btn btn--primary" href={email.href}>Email {email.value}</a>
+    <ResumeLink />
+  </p>
+  <h2>Public records</h2>
+  <ul>
+    {
+      profiles.map((link) => (
+        <li>
+          {link.label}: <a href={link.href}>{link.value}</a>
+        </li>
+      ))
+    }
+  </ul>
 </BaseLayout>
+
+<style>
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+</style>
