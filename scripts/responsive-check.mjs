@@ -229,13 +229,15 @@ try {
   // 1.51:1 against body text and 1.10:1 against a caption. Every unstyled link
   // inside a paragraph, list item, or caption is underlined; component links
   // (cards, chips, the theme nav) and heading links keep their own treatment.
+  // In the masthead design, bordered buttons stay undecorated, while the
+  // research theme links and paper titles are underlined as well.
   const proseLinkCases = [
     ["/about/", "main p a:not([class])", "underline"],
-    ["/about/", "main p a.btn", "none"],
+    ["/contact/", "main a.btn", "none"],
     ["/", "figcaption a", "underline"],
     ["/blog/2025-06-20-limits-of-detection-and-quantitation/", ".post-body li a", "underline"],
-    ["/publications/", "[data-theme-nav]", "none"],
-    ["/publications/", "h3 a", "none"],
+    ["/publications/", ".themes a", "underline"],
+    ["/publications/", "h4 a", "underline"],
   ];
   for (const [route, selector, expected] of proseLinkCases) {
     await page.goto(`${site}${route}`, { waitUntil: "load" });
@@ -251,35 +253,38 @@ try {
 
   // MDX math parsing must leave the two dollar amounts in this paragraph intact.
   await page.goto(`${site}/about/`, { waitUntil: "load" });
-  const tmcCopy = await page.locator("#laboratory-work").innerText();
+  const tmcList = page.locator("#laboratory-work + ul");
+  const tmcCopy = await tmcList.innerText();
   check(
     "About renders both TMC dollar amounts and their context as prose",
-    /\$100,000 a year in external testing costs/.test(tmcCopy) &&
+    /\$100,000 a year on external testing/.test(tmcCopy) &&
       /capital proposal of more than \$500,000/.test(tmcCopy) &&
-      (await page.locator("#laboratory-work .katex").count()) === 0,
+      (await tmcList.locator(".katex").count()) === 0,
   );
 
-  // The mobile header must reserve its own space: no floating button over the
-  // page, and the drawer opens below the header so the toggle stays clickable.
-  console.log("\n═══ mobile header & drawer (390px) ═══");
+  // The masthead reserves its own space above the content, and the menu
+  // button lives inside it. The masthead is not sticky by design; the modal
+  // menu's focus, Tab, and Escape behaviour is checked above.
+  console.log("\n═══ mobile masthead (390px) ═══");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${site}/`, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
 
   const headerLayout = await page.evaluate(() => {
-    const header = document.querySelector("header.mobile-header");
-    const toggle = document.querySelector(".sidebar-menu-toggle");
+    const header = document.querySelector("header.masthead");
+    const toggle = document.querySelector("#menu-open");
     const main = document.querySelector("main");
     if (!(header instanceof HTMLElement) || !(toggle instanceof HTMLElement) || !main) return null;
     const h = header.getBoundingClientRect();
     return {
       headerHeight: h.height,
       toggleInside: header.contains(toggle),
+      toggleVisible: toggle.offsetParent !== null,
       mainTop: main.getBoundingClientRect().top,
     };
   });
   check(
-    "mobile header sits in flow above the content",
+    "mobile masthead sits in flow above the content",
     headerLayout !== null &&
       headerLayout.headerHeight > 0 &&
       headerLayout.mainTop >= headerLayout.headerHeight - 1,
@@ -288,71 +293,9 @@ try {
       : "header or main missing",
   );
   check(
-    "menu toggle lives inside the header",
-    headerLayout?.toggleInside === true,
-    headerLayout?.toggleInside ? "" : "toggle is not a header child",
+    "menu button lives inside the masthead and is shown",
+    headerLayout?.toggleInside === true && headerLayout?.toggleVisible === true,
   );
-
-  const headerSticky = await page.evaluate(async () => {
-    const header = document.querySelector("header.mobile-header");
-    if (!(header instanceof HTMLElement)) return false;
-    window.scrollTo(0, 800);
-    await new Promise((resolve) => requestAnimationFrame(resolve));
-    const top = header.getBoundingClientRect().top;
-    window.scrollTo(0, 0);
-    return Math.abs(top) <= 1;
-  });
-  check("mobile header stays pinned while scrolling", headerSticky === true);
-
-  await page.click(".sidebar-menu-toggle");
-  await page.waitForTimeout(400);
-  const openState = await page.evaluate(() => {
-    const drawer = document.getElementById("sidebar");
-    const toggle = document.querySelector(".sidebar-menu-toggle");
-    const main = document.querySelector(".main-content");
-    const header = document.querySelector("header.mobile-header");
-    return {
-      expanded: toggle?.getAttribute("aria-expanded"),
-      drawerTop: drawer?.getBoundingClientRect().top ?? -1,
-      headerHeight: header?.getBoundingClientRect().height ?? 0,
-      visibility: drawer ? getComputedStyle(drawer).visibility : "missing",
-      focusInDrawer: drawer?.contains(document.activeElement) ?? false,
-      mainInert: main?.hasAttribute("inert") ?? false,
-    };
-  });
-  check("drawer opens", openState.expanded === "true" && openState.visibility === "visible");
-  check(
-    "drawer opens below the header",
-    openState.drawerTop >= openState.headerHeight - 1,
-    `drawer top ${Math.round(openState.drawerTop)}px / header ${Math.round(openState.headerHeight)}px`,
-  );
-  check("focus moves into the drawer", openState.focusInDrawer === true);
-  check("background content is inert while open", openState.mainInert === true);
-
-  // Tab is trapped between the toggle and the drawer links.
-  await page.keyboard.press("Tab");
-  const trapped = await page.evaluate(() => document.activeElement?.className ?? "");
-  check("Tab stays inside the drawer controls", trapped.includes("sidebar-menu-toggle"));
-
-  await page.keyboard.press("Escape");
-  await page.waitForTimeout(400);
-  const closedState = await page.evaluate(() => {
-    const drawer = document.getElementById("sidebar");
-    const toggle = document.querySelector(".sidebar-menu-toggle");
-    const main = document.querySelector(".main-content");
-    return {
-      expanded: toggle?.getAttribute("aria-expanded"),
-      visibility: drawer ? getComputedStyle(drawer).visibility : "missing",
-      focusRestored: document.activeElement === toggle,
-      mainInert: main?.hasAttribute("inert") ?? false,
-    };
-  });
-  check(
-    "Escape closes the drawer",
-    closedState.expanded === "false" && closedState.visibility === "hidden",
-  );
-  check("focus returns to the menu toggle", closedState.focusRestored === true);
-  check("background content is interactive again", closedState.mainInert === false);
 
   check(
     "zero browser runtime/console errors",
