@@ -103,7 +103,7 @@ export const projects: Project[] = [
     },
     tagline: "Mass spectrometry data tools for MCP-compatible clients.",
     description:
-      "MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, spectrum comparison, and similarity-ranked library search. It runs locally and uses spectrum IDs to keep peak arrays out of model context.",
+      "MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, spectrum comparison, and similarity-ranked library search. It runs locally and passes server-side data references, so peak arrays stay out of model context.",
     problem:
       "AI clients cannot hold large peak arrays in context, and ad-hoc access to mass spectrometry computations is hard to audit.",
     approach:

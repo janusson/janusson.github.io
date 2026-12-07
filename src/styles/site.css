@@ -56,6 +56,13 @@ body {
   background: var(--background-primary);
   color: var(--text-secondary);
   font: 1.0625rem/1.6 var(--font-sans);
+  /* Long technical tokens must wrap rather than widen the page at 320 px and 200% text. */
+  overflow-wrap: break-word;
+}
+/* Display math scrolls inside its own box instead of widening the page. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 body:has(#mobile-menu[open]) {
   overflow: hidden;

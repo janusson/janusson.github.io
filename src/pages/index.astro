@@ -140,6 +140,7 @@ const evidence = [
         ))
       }
     </div>
+    <h3 class="evidence-heading">MassFlow on its tutorial data</h3>
     <MassflowEvidence />
   </section>
 
@@ -273,6 +274,9 @@ const evidence = [
   .practice {
     margin-top: var(--space-5);
   }
+  .evidence-heading {
+    margin-top: var(--space-4);
+  }
   .section-heading {
     display: flex;
     flex-wrap: wrap;
@@ -283,7 +287,8 @@ const evidence = [
   }
   .section-heading a,
   .research-grid a,
-  .lead-outcome a {
+  .lead-outcome a,
+  .practice-grid a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -310,7 +315,7 @@ const evidence = [
     .research-grid,
     .project-row,
     .practice-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-3);
     }
     .portrait {

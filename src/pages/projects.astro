@@ -57,7 +57,7 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
               <dd>{project.limits}</dd>
             </dl>
           ) : (
-            <p>{project.status}. Not available for external use.</p>
+            <p>Not available for external use.</p>
           )}
           {project.slug === "massflow" && <MassflowEvidence />}
         </div>

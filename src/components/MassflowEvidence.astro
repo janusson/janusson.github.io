@@ -11,52 +11,66 @@ interface Props {
 
 const { show = ["spectrum", "session"] } = Astro.props;
 const tutorial = "https://github.com/janusson/MassFlow/tree/a47feb7/tutorial";
+// Built as one string so formatting cannot add whitespace inside <pre>.
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 ---
 
-<div class="evidence-figures">
-  {
-    show.includes("spectrum") && (
-      <figure>
-        <img
-          src="/assets/images/massflow-mirror-plot.svg"
-          width="640"
-          height="360"
-          loading="lazy"
-          decoding="async"
-          alt="Head-to-tail MS/MS plot. Above the axis, query scan_101 at precursor m/z 289.216; below, the library spectrum of testosterone [M+H]+. All five fragments, at m/z 109.065, 147.117, 253.195, 271.206 and 289.216, align. Cosine similarity 0.999."
-        />
-        <figcaption>
-          <strong>Spectral match evidence.</strong> A query spectrum (top) against a library
-          reference (bottom). The cosine score is MassFlow’s; an independent matchms calculation
-          gives the same value. A high score makes testosterone a candidate, not a confirmed
-          identification. Synthetic spectra from the <a href={tutorial}>MassFlow tutorial</a>.
-        </figcaption>
-      </figure>
-    )
-  }
-  {
-    show.includes("session") && (
-      <figure>
-        <pre tabindex="0" aria-label="MassFlow terminal session transcript">
-          <code>{session.trimEnd()}</code>
-        </pre>
-        <figcaption>
-          <strong>Recorded MassFlow session.</strong> Version 0.1.0a1 annotating the eight tutorial
-          queries. Four receive candidates; none is reported as significant, because the run had no
-          decoy hits to calibrate against. Console output verbatim; structured logs omitted.
-        </figcaption>
-      </figure>
-    )
-  }
+<div class="evidence">
+  <div class="evidence-figures">
+    {
+      show.includes("spectrum") && (
+        <figure>
+          <a href="/assets/images/massflow-mirror-plot.svg">
+            <img
+              src="/assets/images/massflow-mirror-plot.svg"
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              alt="Enlarge the head-to-tail MS/MS plot. Above the axis, query scan_101 at precursor m/z 289.216; below, the library spectrum of testosterone [M+H]+. All five fragments, at m/z 109.065, 147.117, 253.195, 271.206 and 289.216, align. Cosine similarity 0.999."
+            />
+          </a>
+          <figcaption>
+            <strong>Spectral match evidence.</strong> A query spectrum (top) against a library
+            reference (bottom). The cosine score is MassFlow’s; an independent matchms calculation
+            gives the same value. A high score makes testosterone a candidate, not a confirmed
+            identification. Synthetic spectra from the <a href={tutorial}>MassFlow tutorial</a>.
+          </figcaption>
+        </figure>
+      )
+    }
+    {
+      show.includes("session") && (
+        <figure>
+          <pre
+            tabindex="0"
+            aria-label="MassFlow terminal session transcript"
+            set:html={`<code>${escapeHtml(session.trimEnd())}</code>`}
+          />
+          <figcaption>
+            <strong>Recorded MassFlow session.</strong> Version 0.1.0a1 annotating the eight
+            tutorial queries. Four receive candidates; none is reported as significant, because the
+            run had no decoy hits to calibrate against. Console output verbatim; structured logs
+            omitted.
+          </figcaption>
+        </figure>
+      )
+    }
+  </div>
 </div>
 
 <style>
+  .evidence {
+    container-type: inline-size;
+  }
   .evidence-figures {
     display: grid;
     gap: var(--space-4);
     margin-top: var(--space-3);
   }
-  @media (min-width: 58rem) {
+  /* Side by side only where each figure still gets about 27rem. */
+  @container (min-width: 56rem) {
     .evidence-figures {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;

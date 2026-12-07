@@ -92,6 +92,8 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
     mermaid.initialize({
       startOnLoad: false,
       theme: "dark",
+      // Edge labels default to #ccc on #585858 (4.1:1); the site surface keeps them above 4.5:1.
+      themeVariables: { edgeLabelBackground: "#232a30" },
       // Enforce strict sanitization even on repository-authored diagrams.
       securityLevel: "strict",
     });
