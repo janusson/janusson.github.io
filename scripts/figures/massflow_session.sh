@@ -6,7 +6,8 @@
 # Runs the public MassFlow tutorial (synthetic demonstration spectra) with the
 # installed CLI and writes the verbatim transcript to
 # scripts/figures/massflow-session.txt. Structured JSON logs go to stderr and
-# are not part of the transcript. The last command prints selected columns of
+# are not part of the transcript. Trailing whitespace and the final blank
+# line are trimmed; nothing else is changed. The last command prints selected columns of
 # MassFlow's own results CSV via show_hits.py (one row per query, because
 # 0.1.0a1 writes each accepted hit twice). The site renders the transcript as
 # text in src/components/MassflowEvidence.astro.
@@ -38,6 +39,6 @@ run() {
   run "massflow --version"
   run "massflow annotate --config tutorial_config.yaml"
   run "python show_hits.py results/tutorial_experimental_results.csv"
-} > "$OUT"
+} | sed -e 's/[[:space:]]*$//' -e '$ { /^$/d; }' > "$OUT"
 
 echo "Wrote $OUT"

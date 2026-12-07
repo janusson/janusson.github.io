@@ -2,7 +2,7 @@ $ massflow --version
 MassFlow version: 0.1.0a1
 
 $ massflow annotate --config tutorial_config.yaml
-⚠ DEGRADED /private/tmp/claude/massflow-demo/tutorial_experimental.mgf: 
+⚠ DEGRADED /private/tmp/claude/massflow-demo/tutorial_experimental.mgf:
 decoy_null_empty, fdr_uncalibrated
 ⚠ Annotation finished with 1 degraded file(s); check the report sidecars for details.
 ✓ Annotation complete! Results saved to /private/tmp/claude/massflow-demo/results
@@ -17,4 +17,3 @@ query    precursor  candidate     cosine   n  status
 5          315.232  Progesterone   1.000   5  Uncalibrated
 6          365.233  no candidate       -   -  Unknown
 7          400.000  no candidate       -   -  Unknown
-

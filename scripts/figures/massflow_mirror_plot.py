@@ -108,6 +108,9 @@ def main(massflow_root: str, output: str):
                  loc="left", fontsize=10, color=ink)
     fig.tight_layout()
     fig.savefig(output, facecolor=surface, metadata={"Date": None, "Creator": None})
+    # matplotlib leaves trailing spaces in path data; strip them so the file passes git diff --check.
+    svg = Path(output)
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     print(f"cosine={score:.6f} matched={matched} -> {output}")
 
 
