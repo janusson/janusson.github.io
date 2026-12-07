@@ -169,10 +169,12 @@ for (const rec of employment.filter((r) => r.file.endsWith(CANONICAL_SOURCE))) {
   canonical.set(rec.employer, { window: { start: rec.start, end: rec.end }, role: rec.role });
 }
 
+// An empty canonical record must fail the build. Skipping the cross-checks
+// silently would leave employment dates and titles unverified.
 if (canonical.size === 0) {
-  flag("infos", "INFO", "no canonical employment source found", [
+  flag("discrepancies", "DISCREPANCY", "no canonical employment source found", [
     `  ${CANONICAL_SOURCE} contains no structured career entries — ` +
-      "employment window/title cross-checks skipped",
+      "employment window/title cross-checks cannot run",
   ]);
 }
 
@@ -316,7 +318,7 @@ for (const file of scanned) {
       const line = text.slice(0, match.index).split("\n").length;
       flag("discrepancies", "DISCREPANCY", `instrument with no evidence — ${platform}`, [
         `  ${rel}:${line}`,
-        `  "${platform}" is not in the career record (candidate_profile.md section 3.1).`,
+        `  "${platform}" is not in the owner's career record (instrument inventory).`,
         "  Evidence it there first, then register it in claim-register.json.",
       ]);
     }

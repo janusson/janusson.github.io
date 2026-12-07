@@ -23,6 +23,10 @@
     color 0.2s ease;
 }
 
+.contact-card--primary {
+  border-color: var(--color-accent);
+}
+
 .contact-card:hover {
   transform: translateY(-3px);
   border-color: var(--color-accent);
@@ -48,4 +52,14 @@
   font-family: var(--font-mono);
   font-size: 0.85rem;
   opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card {
+    transition: none;
+  }
+
+  .contact-card:hover {
+    transform: none;
+  }
 }

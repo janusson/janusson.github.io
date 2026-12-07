@@ -11,10 +11,10 @@ const { showPosts = true } = Astro.props;
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Posts", href: "/posts/" },
+  { label: "Experience", href: "/about/" },
   { label: "Projects", href: "/projects/" },
   { label: "Publications", href: "/publications/" },
-  { label: "About", href: "/about/" },
+  { label: "Posts", href: "/posts/" },
   { label: "Contact", href: "/contact/" },
 ].filter((item) => showPosts || item.href !== "/posts/");
 
@@ -24,11 +24,7 @@ const socialLinks: Array<{ label: string; icon: IconName; url: string }> = [
     icon: "github",
     url: "https://github.com/janusson",
   },
-  {
-    label: "LinkedIn",
-    icon: "linkedin",
-    url: "https://www.linkedin.com/in/eric-janusson",
-  },
+
   {
     label: "Google Scholar",
     icon: "graduation-cap",
@@ -45,24 +41,29 @@ const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
 const currentPath = normalizePath(Astro.url.pathname);
 ---
 
-<!-- ═══ Mobile hamburger (hidden on desktop) ═══
-     Rendered as a sibling of <aside> so it stays pinned to the viewport
-     while the drawer itself is translated off-canvas. -->
-<button
-  class="sidebar-menu-toggle"
-  aria-expanded="false"
-  aria-controls="sidebar"
-  aria-label="Toggle navigation menu"
-  type="button"
->
-  <span class="hamburger-box">
-    <span class="hamburger-inner"></span>
-  </span>
-</button>
+<!-- ═══ Compact mobile header (≤768px) ═══
+     Lives in normal flow so it reserves its own space instead of floating
+     over the page; `position: sticky` keeps it reachable while scrolling.
+     The drawer below opens underneath it, so the toggle stays clickable. -->
+<header class="mobile-header">
+  <a class="mobile-header-brand" href="/">Eric Janusson</a>
+  <button
+    class="sidebar-menu-toggle"
+    aria-expanded="false"
+    aria-controls="sidebar"
+    aria-label="Toggle navigation menu"
+    type="button"
+  >
+    <span class="hamburger-box">
+      <span class="hamburger-inner"></span>
+    </span>
+  </button>
+</header>
 
-<!-- ═══ Sidebar: fixed left rail on desktop, off-canvas drawer on mobile ═══ -->
+<!-- The same navigation becomes a drawer at narrow widths. -->
 <aside class="sidebar" id="sidebar" tabindex="-1">
   <div class="sidebar-inner">
+    <a class="masthead-brand" href="/">Eric Janusson</a>
     <!-- Navigation -->
     <nav class="sidebar-nav" aria-label="Main navigation">
       <ul>
@@ -109,116 +110,77 @@ const currentPath = normalizePath(Astro.url.pathname);
 <div class="sidebar-backdrop" aria-hidden="true"></div>
 
 <style>
-  /* ═══════════════════════════════════════════════
-       Desktop sidebar (fixed left rail)
-       ═══════════════════════════════════════════════ */
-
   .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: var(--sidebar-width);
-    height: 100vh;
-    height: 100dvh;
+    border-bottom: 1px solid var(--color-border);
     background: var(--color-sidebar);
     color: var(--color-sidebar-text);
-    overflow-y: auto;
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-    /* Subtle blue-tinted right edge separating the rail from content */
-    border-right: 1px solid rgba(101, 133, 148, 0.18);
+    padding-inline: var(--site-gutter);
   }
 
   .sidebar-inner {
+    min-height: 4.25rem;
+    max-width: var(--site-width);
+    margin-inline: auto;
     display: flex;
-    flex-direction: column;
-    padding: 2rem 1.5rem;
-    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
   }
 
-  .sidebar-nav {
-    flex: 1;
+  .masthead-brand,
+  .mobile-header-brand {
+    color: var(--color-heading);
+    font-family: var(--font-editorial);
+    font-weight: 400;
+    font-size: 1.24rem;
+    line-height: 1.2;
+    white-space: nowrap;
   }
 
   .sidebar-nav ul {
+    display: flex;
+    gap: clamp(0.5rem, 1.8vw, 1.35rem);
     list-style: none;
     padding: 0;
     margin: 0;
   }
 
   .sidebar-nav li {
-    margin-bottom: 0.15rem;
+    margin: 0;
   }
 
   .sidebar-nav-link {
-    display: block;
-    padding: 0.5rem 0.75rem;
-    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--color-sidebar-muted);
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    position: relative;
+    font-size: 0.86rem;
+    white-space: nowrap;
   }
 
-  .sidebar-nav-link:hover {
-    background: rgba(101, 133, 148, 0.1);
-    color: var(--color-sidebar-text);
-    text-decoration: none;
-    transform: translateX(4px);
-  }
-
+  .sidebar-nav-link:hover,
   .sidebar-nav-link--active {
-    /* 0.08 tint, not 0.15: accent text on a 15% tint measured 4.27:1. */
-    background: rgba(101, 133, 148, 0.08);
-    color: var(--color-accent);
-    font-weight: 600;
-  }
-
-  .sidebar-nav-link--active::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3px;
-    height: 60%;
-    background: var(--color-accent);
-    border-radius: 0 2px 2px 0;
+    color: var(--color-heading);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+    text-decoration-color: var(--color-accent);
   }
 
   .sidebar-social {
-    display: flex;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(34, 50, 73, 0.4);
+    display: none;
   }
 
   .sidebar-social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
+    display: grid;
+    place-items: center;
     color: var(--color-sidebar-muted);
-    font-size: 1rem;
-    transition: all 0.2s ease;
-    text-decoration: none;
-  }
-
-  .sidebar-social-link:hover {
-    background: rgba(101, 133, 148, 0.15);
-    color: var(--color-accent);
-    text-decoration: none;
-    box-shadow: 0 0 12px rgba(101, 133, 148, 0.25);
   }
 
   /* ── Mobile-only chrome: hidden on desktop ── */
+  .mobile-header {
+    display: none;
+  }
+
   .sidebar-menu-toggle {
     display: none;
   }
@@ -287,12 +249,27 @@ const currentPath = normalizePath(Astro.url.pathname);
        ═══════════════════════════════════════════════ */
 
   @media (max-width: 768px) {
-    /* ── Floating hamburger toggle (top left of the viewport) ── */
-    .sidebar-menu-toggle.enhanced {
-      position: fixed;
-      top: 0.75rem;
-      left: 0.75rem;
+    /* ── Compact header: in flow, sticky, own space ── */
+    .mobile-header {
+      position: sticky;
+      top: 0;
       z-index: 130;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: var(--mobile-header-height);
+      padding: 0 var(--site-gutter);
+      background: var(--color-sidebar);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .masthead-brand {
+      display: none;
+    }
+
+    /* ── Menu toggle inside the header ── */
+    .sidebar-menu-toggle.enhanced {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -300,12 +277,11 @@ const currentPath = normalizePath(Astro.url.pathname);
       height: 44px;
       padding: 0;
       margin: 0;
-      background: var(--color-sidebar);
-      border: 1px solid rgba(34, 50, 73, 0.5);
+      background: transparent;
+      border: 1px solid var(--color-border);
       border-radius: 8px;
       cursor: pointer;
       color: var(--color-accent);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
       -webkit-tap-highlight-color: transparent;
       transition:
@@ -322,18 +298,21 @@ const currentPath = normalizePath(Astro.url.pathname);
       outline-offset: 2px;
     }
 
-    /* ── Drawer: slides in from the left, overlaying the content ── */
+    /* ── Drawer: opens below the header, overlaying the content ── */
     .sidebar {
       position: relative;
       width: 100%;
       height: auto;
+      padding: 0;
+      overflow-y: auto;
     }
 
     .sidebar.enhanced {
       position: fixed;
+      top: var(--mobile-header-height);
       width: min(85vw, 300px);
-      height: 100vh;
-      height: 100dvh;
+      height: calc(100vh - var(--mobile-header-height));
+      height: calc(100dvh - var(--mobile-header-height));
       z-index: 120;
       transform: translateX(-100%);
       visibility: hidden; /* removes it from the tab order when closed */
@@ -353,7 +332,7 @@ const currentPath = normalizePath(Astro.url.pathname);
     .sidebar-backdrop {
       display: block;
       position: fixed;
-      inset: 0;
+      inset: var(--mobile-header-height) 0 0 0;
       z-index: 110;
       background: rgba(0, 0, 0, 0.5);
       opacity: 0;
@@ -369,12 +348,11 @@ const currentPath = normalizePath(Astro.url.pathname);
     /* ── Drawer contents ── */
     .sidebar-inner {
       padding: 1rem;
-      height: auto;
-    }
-
-    .sidebar.enhanced .sidebar-inner {
-      padding: 4.75rem 1rem 1.5rem; /* top clears the floating hamburger */
       min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
     }
 
     /* ── Navigation: vertical, touch-friendly ── */
@@ -392,6 +370,7 @@ const currentPath = normalizePath(Astro.url.pathname);
     .sidebar-nav-link {
       font-size: 1rem;
       font-weight: 500;
+      text-decoration: none;
       padding: 0 1rem;
       min-height: 48px;
       display: flex;
@@ -418,12 +397,9 @@ const currentPath = normalizePath(Astro.url.pathname);
       font-weight: 600;
     }
 
-    .sidebar-nav-link--active::before {
-      display: none;
-    }
-
     /* ── Social links — pinned to the bottom of the drawer ── */
     .sidebar-social {
+      display: flex;
       justify-content: flex-start;
       gap: 0.5rem;
       margin-top: auto;
@@ -432,8 +408,8 @@ const currentPath = normalizePath(Astro.url.pathname);
     }
 
     .sidebar-social-link {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       font-size: 1.1rem;
     }
   }
@@ -480,7 +456,9 @@ const currentPath = normalizePath(Astro.url.pathname);
 
       // Keep background content out of the tab order while the drawer is open.
       if ("inert" in HTMLElement.prototype) {
-        document.querySelector(".main-content")?.toggleAttribute("inert", open);
+        document.querySelectorAll(".main-content, .site-footer").forEach((element) => {
+          element.toggleAttribute("inert", open);
+        });
       }
 
       if (open) {

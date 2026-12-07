@@ -1,5 +1,5 @@
 {
-  "$comment": "Instrument and platform claims permitted on this site, mirroring the career record (~/Agent/Career/candidate_profile.md section 3.1). Adding a platform here is a claim about Eric: evidence it in the record first, then register it. Checked by audit-facts.mjs, which runs inside `make check`.",
+  "$comment": "Instrument and platform claims permitted on this site, mirroring the owner's private career record (instrument inventory). Adding a platform here is a claim about Eric: evidence it in the record first, then register it. Checked by audit-facts.mjs, which runs inside `make check`.",
   "instruments": [
     {
       "name": "LC-MS/MS",

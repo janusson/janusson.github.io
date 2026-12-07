@@ -38,3 +38,7 @@ archive/
 
 # Local agent tool cache
 .impeccable/
+
+# Delta clones and worktrees
+.delta/
+.worktrees/

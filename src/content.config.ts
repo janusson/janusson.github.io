@@ -9,7 +9,13 @@ const blog = defineCollection({
     .object({
       title: z.string(),
       date: z.date(),
-      tags: z.array(z.string()).default([]),
+      /**
+       * Pagefind stores this list as one comma-delimited string (see
+       * src/pages/blog/[...slug].astro), so a comma inside a tag would split it.
+       */
+      tags: z
+        .array(z.string().refine((tag) => !tag.includes(","), "Tags must not contain commas"))
+        .default([]),
       description: z.string().optional(),
       lastUpdated: z.date().optional(),
     })
@@ -30,6 +36,10 @@ const publications = defineCollection({
     /** Grouping key — shared with the Publications page display groups. */
     theme: z.enum(PUBLICATION_THEME_KEYS),
     journal: z.string(),
+    authors: z.array(z.string()).min(1),
+    citation: z.string(),
+    doi: z.string().startsWith("10.").optional(),
+    correctionDoi: z.string().startsWith("10.").optional(),
     /** Publication year — kept exactly as in the original bibliography. */
     year: z.number().int().min(1990).max(2030),
     /** Original link, preserved verbatim. */

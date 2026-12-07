@@ -7,6 +7,15 @@ const DIST_DIR = "dist";
 const PUBLIC_IMAGES_DIR = "public/assets/images";
 const SITE_ORIGIN = "https://ericjanusson.ca";
 const EXPECTED_HOST = "ericjanusson.ca";
+// Same-origin paths published by other repositories' GitHub Pages sites under
+// this custom domain; they are not part of this build's dist/.
+const SEPARATE_PAGES_SITES = ["/MassFlow/"];
+// Personal profile URLs the site no longer publishes. Scanned across generated
+// text assets so JSON-LD and sitemaps are covered, not only <a href> links.
+const RETIRED_PUBLIC_URLS = [/linkedin\.com\/in\/eric-?janusson/i];
+const TEXT_ASSET_PATTERN = /\.(html?|xml|txt|json|js)$/i;
+/** DOM nodeType values that contribute text: text nodes and elements. */
+const TEXT_OR_ELEMENT = new Set([3, 1]);
 
 function walk(dir) {
   const files = [];
@@ -18,11 +27,49 @@ function walk(dir) {
   return files;
 }
 
+/**
+ * Nested anchors are invalid HTML. Browsers reparent the inner link, which can
+ * pull a card's label out of its own layout box, so reject the source markup
+ * before JSDOM's error recovery hides the problem.
+ */
+function hasNestedAnchor(html) {
+  let depth = 0;
+  for (const match of html.matchAll(/<a\b[^>]*>|<\/a\s*>/gi)) {
+    if (match[0][1] === "/") {
+      depth = Math.max(0, depth - 1);
+    } else {
+      if (depth > 0) return true;
+      depth += 1;
+    }
+  }
+  return false;
+}
+
 function normalizeRoute(relPath) {
   const withSlash = "/" + relPath.replace(/\\/g, "/");
   if (withSlash === "/index.html") return "/";
   if (withSlash.endsWith("/index.html")) return withSlash.slice(0, -10);
   return withSlash;
+}
+
+function encodePathname(pathname) {
+  // Index literal filenames in URL form rather than decoding URL separators
+  // into filesystem separators (e.g. %2F must not turn into a directory).
+  return pathname.split("/").map(encodeURIComponent).join("/");
+}
+
+function normalizeURLPathname(pathname) {
+  return pathname
+    .split("/")
+    .map((segment) => {
+      try {
+        segment = decodeURIComponent(segment);
+      } catch {
+        // Treat malformed escapes as literal filename characters.
+      }
+      return encodeURIComponent(segment);
+    })
+    .join("/");
 }
 
 function checkImageMetadata(filePath, failures) {
@@ -93,12 +140,24 @@ function verifyDist() {
 
   // 2. Build route index from generated HTML
   const allFiles = walk(DIST_DIR);
+  const assetPaths = new Set(
+    allFiles.map((file) => encodePathname("/" + relative(DIST_DIR, file).replace(/\\/g, "/"))),
+  );
   const htmlFiles = allFiles.filter((file) => file.endsWith(".html"));
   if (htmlFiles.length === 0) failures.push("No HTML files built under dist/");
 
+  for (const file of allFiles.filter((f) => TEXT_ASSET_PATTERN.test(f))) {
+    const text = readFileSync(file, "utf8");
+    for (const pattern of RETIRED_PUBLIC_URLS) {
+      if (pattern.test(text)) {
+        failures.push(`${relative(DIST_DIR, file)}: retired personal profile URL published`);
+      }
+    }
+  }
+
   const routes = new Map();
   for (const file of htmlFiles) {
-    const route = normalizeRoute(relative(DIST_DIR, file));
+    const route = encodePathname(normalizeRoute(relative(DIST_DIR, file)));
     const html = readFileSync(file, "utf8");
     const doc = new JSDOM(html).window.document;
     const ids = new Set(
@@ -120,15 +179,35 @@ function verifyDist() {
         failures.push(`Sitemap entry uses non-apex origin: ${loc}`);
         continue;
       }
-      const route = loc.slice(SITE_ORIGIN.length) || "/";
+      const route = normalizeURLPathname(new URL(loc).pathname);
       if (!routes.has(route)) {
         failures.push(`Sitemap route not found in dist/: ${route}`);
       }
     }
   }
 
+  // App Store review links to these URLs, so they must stay resolvable and
+  // canonicalise to themselves. They are static files, so the sitemap never
+  // lists them.
+  for (const route of ["/billet/", "/billet/privacy/", "/billet/support/"]) {
+    const page = routes.get(route);
+    if (!page) {
+      failures.push(`Registered Billet URL is missing from dist/: ${route}`);
+      continue;
+    }
+    const canonical = page.doc.querySelector('link[rel="canonical"]')?.getAttribute("href");
+    if (canonical !== `${SITE_ORIGIN}${route}`) {
+      failures.push(`Registered Billet URL ${route}: canonical is ${canonical ?? "missing"}`);
+    }
+  }
+
   // 4. Per-page HTML hygiene, links, canonicals, security attributes
   for (const [route, { html, doc }] of routes) {
+    if (hasNestedAnchor(html)) {
+      failures.push(`${route}: nested <a> elements break card layout`);
+    }
+
+    const pageURL = new URL(route, SITE_ORIGIN);
     const canonicalHref = doc.querySelector('link[rel="canonical"]')?.getAttribute("href");
     if (!canonicalHref || !canonicalHref.startsWith(`${SITE_ORIGIN}/`)) {
       failures.push(`${route}: invalid or missing canonical URL (${canonicalHref ?? "none"})`);
@@ -139,14 +218,15 @@ function verifyDist() {
       failures.push(`${route}: missing strict-origin-when-cross-origin referrer policy`);
     }
 
-    // Check internal href links and anchors (skipping inline <script> text literals)
-    for (const el of doc.querySelectorAll("[href]")) {
+    // Check internal href/src references and anchors (skipping inline <script> literals)
+    for (const el of doc.querySelectorAll("[href], [src]")) {
       const tagName = el.tagName.toLowerCase();
-      const href = el.getAttribute("href") ?? "";
+      const attr = el.hasAttribute("href") ? "href" : "src";
+      const href = el.getAttribute(attr) ?? "";
       if (!href) continue;
 
       if (/^(javascript|vbscript):/i.test(href.trim())) {
-        failures.push(`${route}: unsafe script URL in href="${href}"`);
+        failures.push(`${route}: unsafe script URL in ${attr}="${href}"`);
         continue;
       }
 
@@ -159,25 +239,39 @@ function verifyDist() {
         }
       }
 
-      if (
-        href.startsWith("http://") ||
-        href.startsWith("https://") ||
-        href.startsWith("mailto:") ||
-        href.startsWith("data:")
-      ) {
+      let url;
+      try {
+        url = new URL(href, pageURL);
+      } catch {
+        failures.push(`${route}: invalid URL ${attr}="${href}"`);
+        continue;
+      }
+
+      const isWebURL = url.protocol === "http:" || url.protocol === "https:";
+      const sameOrigin =
+        url.origin === pageURL.origin &&
+        !SEPARATE_PAGES_SITES.some((prefix) => url.pathname.startsWith(prefix));
+      if ((isWebURL && !sameOrigin) || url.protocol === "mailto:" || url.protocol === "data:") {
         const relTokens = new Set((el.getAttribute("rel") ?? "").toLowerCase().split(/\s+/));
         if (
           tagName === "link" &&
           (relTokens.has("stylesheet") || relTokens.has("preload")) &&
-          !href.startsWith(SITE_ORIGIN)
+          !sameOrigin
         ) {
           failures.push(`${route}: external stylesheet/preload URL disallowed (${href})`);
         }
         continue;
       }
 
-      const [rawPath, hash] = href.split("#");
-      let targetRoute = rawPath || route;
+      // Preserve the existing rejection of unsupported non-web schemes.
+      if (!isWebURL) {
+        failures.push(`${route}: broken internal route ${attr}="${href}"`);
+        continue;
+      }
+
+      // Queries do not affect the built file or route. Resolve relative paths
+      // before applying the site's directory-style route normalization.
+      let targetRoute = normalizeURLPathname(url.pathname);
       if (
         targetRoute !== "/" &&
         !targetRoute.endsWith(".html") &&
@@ -187,27 +281,59 @@ function verifyDist() {
         targetRoute += "/";
       }
 
-      if (/\.(css|js|svg|png|jpg|jpeg|webp|woff2|xml|txt|ico)$/i.test(targetRoute)) {
-        const assetPath = join(DIST_DIR, targetRoute.replace(/^\//, ""));
-        if (!existsSync(assetPath)) {
-          failures.push(`${route}: broken static asset href="${href}"`);
+      if (/\.(css|js|svg|png|jpg|jpeg|webp|woff2|xml|txt|ico|pdf)$/i.test(targetRoute)) {
+        if (!assetPaths.has(targetRoute)) {
+          failures.push(`${route}: broken static asset ${attr}="${href}"`);
         }
         continue;
       }
 
       const target = routes.get(targetRoute);
       if (!target) {
-        failures.push(`${route}: broken internal route href="${href}"`);
-      } else if (hash && !target.ids.has(hash)) {
-        failures.push(`${route}: broken fragment anchor href="${href}"`);
+        failures.push(`${route}: broken internal route ${attr}="${href}"`);
+      } else if (url.hash) {
+        let hash;
+        try {
+          hash = decodeURIComponent(url.hash.slice(1));
+        } catch {
+          failures.push(`${route}: invalid fragment encoding ${attr}="${href}"`);
+          continue;
+        }
+        if (!target.ids.has(hash)) {
+          failures.push(`${route}: broken fragment anchor ${attr}="${href}"`);
+        }
+      }
+    }
+
+    // Pagefind derives a `data-pagefind-meta` value by concatenating the
+    // element's text, so several text-bearing children merge into one value with
+    // no separator ("LOD" + "LOQ" → "LODLOQ") and the site's comma-splitting
+    // renderer shows a single merged chip. One child — including one wrapper
+    // element — is fine; more than one is a silently corrupted value.
+    for (const el of doc.querySelectorAll("[data-pagefind-meta]")) {
+      const textChildren = [...el.childNodes].filter(
+        (node) => TEXT_OR_ELEMENT.has(node.nodeType) && node.textContent?.trim(),
+      );
+      if (textChildren.length > 1) {
+        failures.push(
+          `${route}: data-pagefind-meta="${el.getAttribute(
+            "data-pagefind-meta",
+          )}" splits into ${textChildren.length} children; Pagefind joins them without a separator`,
+        );
       }
     }
 
     // Disallow external CDN script sources
     for (const script of doc.querySelectorAll("script[src]")) {
       const src = script.getAttribute("src") ?? "";
-      if (/^https?:\/\//i.test(src) && !src.startsWith(SITE_ORIGIN)) {
-        failures.push(`${route}: external script src disallowed (${src})`);
+      if (/^(https?:)?\/\//i.test(src)) {
+        try {
+          if (new URL(src, pageURL).origin !== pageURL.origin) {
+            failures.push(`${route}: external script src disallowed (${src})`);
+          }
+        } catch {
+          failures.push(`${route}: invalid script src (${src})`);
+        }
       }
     }
 

@@ -1,114 +1,163 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import FeaturedProjectCard from "../components/FeaturedProjectCard.astro";
-import { projects } from "../data/projects";
+import MassflowEvidence from "../components/MassflowEvidence.astro";
+import ProjectLinks from "../components/ProjectLinks.astro";
+import { featuredProjects, projects } from "../data/projects";
 
-const publicMassSpec = projects.filter(
-  (project) => project.visibility === "public" && project.slug !== "pysharpe",
-);
-const proprietaryWork = projects.filter((project) => project.visibility === "proprietary");
-const otherOpenSource = projects.filter(
-  (project) => project.visibility === "public" && project.slug === "pysharpe",
-);
+const exploratory = projects.find((project) => project.slug === "pysharpe")!;
 ---
 
 <BaseLayout
   title="Projects"
-  description="Mass spectrometry and Python software by Eric Janusson, including MassFlow, MSMCP, MassPilot, and PySharpe."
+  description="MassFlow, MSMCP, and MassPilot by Eric Janusson, with their analytical workflows, public resources, and scope."
 >
   <h1>Projects</h1>
-  <p class="projects-intro">
-    I write software for searching, analysing, and reviewing mass spectrometry data.
+  <p>
+    I write open-source tools for two parts of mass spectrometry work, local library search and
+    access to analytical computations, and I’m developing a private macOS workstation.
   </p>
-
-  <nav class="stack-strip" aria-label="Mass spectrometry software index">
-    <a href="#massflow" class="stack-step">
-      <span class="stack-kicker">Open Source · MIT</span>
-      <strong class="stack-name">MassFlow</strong>
-      <span class="stack-role">Local MS/MS library search</span>
-    </a>
-    <a href="#msmcp" class="stack-step">
-      <span class="stack-kicker">Open Source · MIT</span>
-      <strong class="stack-name">MSMCP</strong>
-      <span class="stack-role">Mass spectrometry tools for MCP clients</span>
-    </a>
-    <a href="#masspilot" class="stack-step">
-      <span class="stack-kicker">Private · Proprietary</span>
-      <strong class="stack-name">MassPilot</strong>
-      <span class="stack-role">LC-HRMS evidence review</span>
-    </a>
-  </nav>
-
-  <h2>Open-source mass spectrometry software</h2>
-  <div class="case-list">
-    {publicMassSpec.map((project) => <FeaturedProjectCard project={project} />)}
-  </div>
-
-  <h2>Private project</h2>
-  <div class="case-list">
-    {proprietaryWork.map((project) => <FeaturedProjectCard project={project} />)}
-  </div>
-
-  <h2>Other open-source software</h2>
-  <div class="case-list">
-    {otherOpenSource.map((project) => <FeaturedProjectCard project={project} />)}
-  </div>
+  <h2>Mass spectrometry software</h2>
+  {
+    featuredProjects.map((project) => (
+      <article class="case-row" id={project.slug}>
+        <header>
+          <p class:list={["metadata", project.visibility]}>{project.status}</p>
+          <h3>{project.name}</h3>
+          <p>{project.tagline}</p>
+          <ProjectLinks project={project} />
+          {project.slug === "msmcp" && (
+            <a class="evidence-link" href="https://msmcp.dev/workflows/#worked-example">
+              Worked caffeine search example
+            </a>
+          )}
+          {project.slug === "massflow" && (
+            <a class="evidence-link" href={project.links[1].href + "#readme"}>
+              MassFlow usage and output examples
+            </a>
+          )}
+        </header>
+        <div>
+          <p>{project.problem}</p>
+          <p>{project.description}</p>
+          {project.workflow ? (
+            <dl>
+              <dt>Intended user</dt>
+              <dd>{project.workflow.audience}</dd>
+              <dt>Input</dt>
+              <dd>{project.workflow.input}</dd>
+              <dt>Operation</dt>
+              <dd>{project.approach}</dd>
+              <dt>Output</dt>
+              <dd>{project.workflow.output}</dd>
+              <dt>Stack</dt>
+              <dd>{project.meta.find((item) => item.label === "Stack")?.value}</dd>
+              <dt>Scientific connection</dt>
+              <dd>{project.workflow.connection}</dd>
+              <dt>Limits</dt>
+              <dd>{project.limits}</dd>
+            </dl>
+          ) : (
+            <p>Not available for external use.</p>
+          )}
+          {project.slug === "massflow" && <MassflowEvidence />}
+        </div>
+      </article>
+    ))
+  }
+  <section class="exploratory" aria-labelledby="exploratory-title">
+    <h2 id="exploratory-title">Exploratory software</h2>
+    <article id={exploratory.slug}>
+      <h3>{exploratory.name}</h3>
+      <p class="metadata">{exploratory.status}</p>
+      <p>{exploratory.description}</p>
+      <dl>
+        <>
+          <dt>Problem</dt>
+          <dd>{exploratory.problem}</dd>
+        </>
+        <>
+          <dt>Intended user</dt>
+          <dd>{exploratory.workflow?.audience}</dd>
+        </>
+        <>
+          <dt>Input</dt>
+          <dd>{exploratory.workflow?.input}</dd>
+        </>
+        <>
+          <dt>Operation</dt>
+          <dd>{exploratory.approach}</dd>
+        </>
+        <>
+          <dt>Output</dt>
+          <dd>{exploratory.workflow?.output}</dd>
+        </>
+        <>
+          <dt>Stack</dt>
+          <dd>Python · Streamlit</dd>
+        </>
+        <>
+          <dt>Connection</dt>
+          <dd>{exploratory.workflow?.connection}</dd>
+        </>
+        <>
+          <dt>Limits</dt>
+          <dd>{exploratory.limits}</dd>
+        </>
+      </dl>
+      <ProjectLinks project={exploratory} />
+    </article>
+  </section>
 </BaseLayout>
 
 <style>
-  .projects-intro {
-    color: var(--color-sidebar-muted);
-    margin-bottom: 1.75em;
-  }
-
-  .stack-strip {
+  .case-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 2.25rem;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--border-subtle);
   }
-
-  .stack-step {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: var(--color-card-bg);
-    transition:
-      border-color 0.2s ease,
-      transform 0.2s ease;
+  h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
   }
-
-  .stack-step:hover {
-    border-color: var(--color-accent);
-    transform: translateY(-2px);
-    text-shadow: none;
+  .public {
+    color: var(--status-public);
   }
-
-  .stack-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent);
+  .proprietary {
+    color: var(--status-private);
   }
-
-  .stack-name {
-    color: var(--color-heading);
-    font-size: 1rem;
+  .evidence-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
-
-  .stack-role {
-    font-size: 0.84rem;
-    color: var(--color-sidebar-muted);
-    line-height: 1.4;
+  dl {
+    display: grid;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    gap: var(--space-1) var(--space-2);
+    margin: 0;
   }
-
-  .case-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  dt {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .exploratory {
+    border-top: 1px solid var(--border-subtle);
+    margin-top: var(--space-3);
+    max-width: var(--reading-width);
+  }
+  @media (max-width: 43rem) {
+    .case-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+    dl {
+      grid-template-columns: 1fr;
+      gap: var(--space-half);
+    }
+    dd + dt {
+      margin-top: var(--space-1);
+    }
   }
 </style>
