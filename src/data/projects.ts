@@ -73,7 +73,7 @@ export const projects: Project[] = [
     approach:
       "Use configuration files, similarity scoring, and reusable SQLite libraries to make local searches and their provenance easier to inspect.",
     limits:
-      "Library matches are candidates that need further evidence, and results depend on the reference library used.",
+      "Library matches are candidate annotations, not confirmed identifications; results depend on the reference library used.",
     metric: { value: "Provenance", label: "per-file sidecar for every run" },
     tech: ["Python", "matchms", "pyteomics", "MS/MS"],
     meta: [
