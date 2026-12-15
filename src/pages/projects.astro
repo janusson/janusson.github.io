@@ -9,12 +9,12 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
 
 <BaseLayout
   title="Projects"
-  description="MassFlow, MSMCP, and MassPilot by Eric Janusson, with their analytical workflows, public resources, and scope."
+  description="Open-source scientific software by Eric Janusson, including MassFlow and MSMCP, with their analytical workflows and scope."
 >
   <h1>Projects</h1>
   <p>
     I write open-source tools for two parts of mass spectrometry work, local library search and
-    access to analytical computations, and I’m developing a private macOS workstation.
+    access to analytical computations.
   </p>
   <h2>Mass spectrometry software</h2>
   {
@@ -64,6 +64,19 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
       </article>
     ))
   }
+  <section class="exploratory" aria-labelledby="development-title">
+    <h2 id="development-title">Research and development</h2>
+    <article id="chromamcp">
+      <h3>ChromaMCP</h3>
+      <p class="metadata">Specification only · No implementation</p>
+      <p>
+        A proposed MCP server for chromatographic system suitability, instrument qualification,
+        and analytical procedure development and validation. It is a design direction, not working
+        software or a validated system.
+      </p>
+      <a class="evidence-link" href="https://github.com/janusson/ChromaMCP">Read the specification</a>
+    </article>
+  </section>
   <section class="exploratory" aria-labelledby="exploratory-title">
     <h2 id="exploratory-title">Exploratory software</h2>
     <article id={exploratory.slug}>
