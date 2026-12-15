@@ -118,31 +118,9 @@ export const projects: Project[] = [
       { label: "License", value: "MIT" },
     ],
     links: [
-      { label: "Documentation", href: "https://msmcp.dev/", external: true },
-      { label: "GitHub", href: "https://github.com/janusson/MSMCP", external: true },
+      { label: "Website", href: "https://msmcp.dev/", external: true },
+      { label: "Source", href: "https://github.com/janusson/MSMCP", external: true },
     ],
-    featured: true,
-  },
-  {
-    slug: "masspilot",
-    name: "MassPilot",
-    visibility: "proprietary",
-    status: "Private · In development",
-    tagline: "A local-first mass spectrometry workstation for macOS.",
-    description:
-      "I’m developing a local-first analytical chemistry workstation for macOS to make mass spectrometry data easier to access, interpret, and use.",
-    problem:
-      "Mass spectrometry data can be difficult to get into a form that is easy to inspect and interpret.",
-    approach:
-      "Bring access to mass spectrometry data and its interpretation together in a local macOS workstation.",
-    limits: "Private and in development.",
-    metric: { value: "macOS", label: "local-first analytical chemistry workstation" },
-    tech: ["macOS", "Mass spectrometry"],
-    meta: [
-      { label: "Domain", value: "Analytical Chemistry" },
-      { label: "License", value: "Proprietary" },
-    ],
-    links: [],
     featured: true,
   },
   {
