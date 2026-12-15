@@ -7,11 +7,11 @@ import { contactLinks, featuredProjects } from "../data/projects";
 const email = contactLinks.find((link) => link.label === "Email")!;
 const evidence = [
   "Analytical method development and validation",
-  "LC-MS/MS and high-resolution MS",
   "ICP-MS and trace-element analysis",
-  "Instrument commissioning",
-  "Regulated quality work",
-  "Scientific Python",
+  "LC-MS/MS and high-resolution MS",
+  "Instrument specification and commissioning",
+  "QA/QC and ISO/IEC 17025-aligned procedures",
+  "Laboratory technical leadership",
 ];
 ---
 
@@ -23,15 +23,15 @@ const evidence = [
     <div>
       <p class="metadata">British Columbia, Canada</p>
       <h1 id="intro">Eric Janusson, PhD</h1>
-      <p class="hero-role">Analytical chemistry, mass spectrometry, and scientific software</p>
+      <p class="hero-role">Analytical chemist and mass spectrometrist</p>
       <p>
-        I develop analytical methods and scientific software for making, interpreting, and reviewing
-        chemical measurements. My work connects laboratory practice with reproducible mass
-        spectrometry workflows.
+        I develop and validate analytical methods, lead laboratory programmes, and advance mass
+        spectrometry capabilities. I also build scientific software to make analytical data easier
+        to interpret and reproduce.
       </p>
       <div class="actions">
         <a href="#contact" class="btn btn--primary">Discuss an opportunity</a>
-        <a href="#measurement" class="btn">Review selected work</a>
+        <a href="/about/#laboratory-work" class="btn">Review laboratory experience</a>
       </div>
     </div>
     <img
@@ -49,36 +49,6 @@ const evidence = [
     <ul>{evidence.map((item) => <li>{item}</li>)}</ul>
   </section>
 
-  <section class="band" id="work" aria-labelledby="software-title">
-    <div class="section-heading">
-      <h2 id="software-title">Scientific software</h2>
-      <a href="/projects/">All projects <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="project-list">
-      {
-        featuredProjects.map((project) => (
-          <article class="project-row" id={project.slug === "msmcp" ? "ai" : undefined}>
-            <div>
-              <p class:list={["metadata", "status", project.visibility]}>{project.status}</p>
-              <h3>
-                <a href={`/projects/#${project.slug}`}>{project.name}</a>
-              </h3>
-              <p>{project.tagline}</p>
-            </div>
-            <div>
-              <p>
-                {project.problem} {project.approach}
-              </p>
-              <ProjectLinks project={project} />
-            </div>
-          </article>
-        ))
-      }
-    </div>
-    <h3 class="evidence-heading">MassFlow on its tutorial data</h3>
-    <MassflowEvidence show={["spectrum"]} />
-  </section>
-
   <section class="band" id="measurement" aria-labelledby="outcomes-heading">
     <h2 id="outcomes-heading">Selected scientific work</h2>
     <div class="outcomes">
@@ -86,8 +56,8 @@ const evidence = [
         <p class="metadata">Trace-element analysis</p>
         <h3>Moved trace-element testing in-house</h3>
         <p>
-          Developed and validated trace-element methods to bring previously outsourced testing
-          into a regulated laboratory.
+          Developed and validated trace-element methods for high-purity materials, bringing
+          previously outsourced testing into a regulated laboratory.
         </p>
         <a href="/about/#laboratory-work">Laboratory and quality experience</a>
       </article>
@@ -96,14 +66,14 @@ const evidence = [
           <p class="metadata">Analytical instrumentation</p>
           <h3>Built analytical laboratory capability</h3>
           <p>
-            Prepared a capital proposal for ion chromatography and ICP-MS and worked with the vendor
-            to commission the ICP-MS.
+            Prepared a capital proposal for ion chromatography and ICP-MS, and worked with the
+            vendor to commission the ICP-MS.
           </p>
           <a href="/about/#laboratory-work">Laboratory experience</a>
         </article>
         <article class="minor-outcome">
           <p class="metadata">Untargeted LC-MS/MS</p>
-          <h3>Built a reproducible MS/MS processing workflow</h3>
+          <h3>Developed a reproducible MS/MS workflow</h3>
           <p>
             Wrote a Python workflow that processed <strong>more than 9,500 MS/MS spectra</strong> from
             botanical, fungal, and pharmaceutical samples and generated candidate annotations.
@@ -143,6 +113,36 @@ const evidence = [
         >
       </article>
     </div>
+  </section>
+
+  <section class="band" id="work" aria-labelledby="software-title">
+    <div class="section-heading">
+      <h2 id="software-title">Scientific software</h2>
+      <a href="/projects/">All projects <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="project-list">
+      {
+        featuredProjects.map((project) => (
+          <article class="project-row" id={project.slug === "msmcp" ? "ai" : undefined}>
+            <div>
+              <p class:list={["metadata", "status", project.visibility]}>{project.status}</p>
+              <h3>
+                <a href={`/projects/#${project.slug}`}>{project.name}</a>
+              </h3>
+              <p>{project.tagline}</p>
+            </div>
+            <div>
+              <p>
+                {project.problem} {project.approach}
+              </p>
+              <ProjectLinks project={project} />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <h3 class="evidence-heading">MassFlow on its tutorial data</h3>
+    <MassflowEvidence show={["spectrum"]} />
   </section>
 
   <section class="band contact" id="contact" aria-labelledby="contact-title">
