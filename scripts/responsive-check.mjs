@@ -251,15 +251,14 @@ try {
     );
   }
 
-  // MDX math parsing must leave the two dollar amounts in this paragraph intact.
+  // Keep the scientific outcomes without disclosing industrial employer or financial figures.
   await page.goto(`${site}/about/`, { waitUntil: "load" });
-  const tmcList = page.locator("#laboratory-work + ul");
-  const tmcCopy = await tmcList.innerText();
+  const laboratoryCopy = await page.locator("main").innerText();
   check(
-    "About renders both TMC dollar amounts and their context as prose",
-    /\$100,000 a year on external testing/.test(tmcCopy) &&
-      /capital proposal of more than \$500,000/.test(tmcCopy) &&
-      (await tmcList.locator(".katex").count()) === 0,
+    "About preserves analytical capability without confidential details",
+    /trace-element methods for high-purity materials/.test(laboratoryCopy) &&
+      /capital proposal for ion chromatography and ICP-MS/.test(laboratoryCopy) &&
+      !/TMC Manufacturing|\$100,000|\$500,000/.test(laboratoryCopy),
   );
 
   // The masthead reserves its own space above the content, and the menu
