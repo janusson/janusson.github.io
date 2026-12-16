@@ -1,0 +1,87 @@
+---
+title: "Case study draft — bringing trace-element testing in-house"
+status: owner-confirmation-required
+publish: false
+---
+
+# DRAFT — bringing trace-element testing in-house
+
+**Do not publish.** This file lives outside `src/content/blog/`, is excluded from the build, and is
+not a blog post. Every claim marked `[OWNER CONFIRM]` needs evidence or a direct statement from Eric
+before this can be moved into `src/content/blog/`.
+
+## Why this topic
+
+The trace-element work is the strongest laboratory-delivery story already on the site: it combines
+method development, validation, capital planning, vendor commissioning, and production support. It
+is a good case study only if the constraints and the outcome can be stated without guessing. The
+repository currently supports the outline below, not a complete narrative.
+
+## Facts already supported by the repository
+
+- Eric validated trace-element methods so the laboratory could run tests it had been sending out
+  (`src/pages/index.astro`, `src/pages/about.mdx`).
+- He developed and validated trace-element methods to support stable-isotope production against a
+  ≥99.999% product purity specification (`src/pages/about.mdx`).
+- He wrote a capital proposal of more than $500,000 for ion chromatography and ICP-MS and worked
+  with the vendor to commission the ICP-MS (`src/pages/index.astro`, `src/pages/about.mdx`).
+- The role also covered GMP batch review, deviation investigations, and stability testing
+  (`src/pages/about.mdx`).
+- Employer and window: TMC Manufacturing, 2024–2026 (`src/pages/about.mdx`).
+
+## Missing facts — owner confirmation required
+
+- `[OWNER CONFIRM]` Which trace-element tests were previously outsourced (analytes, matrices,
+  detection limits, sample volume).
+- `[OWNER CONFIRM]` What the existing workflow could not do (turnaround, cost, sample stability,
+  chain of custody, method ownership, scheduling).
+- `[OWNER CONFIRM]` The constraints on bringing the work in-house: facility, contamination control,
+  instrument availability, staffing, validation samples, quality-system requirements.
+- `[OWNER CONFIRM]` What Eric personally did versus what the vendor, quality team, or other staff
+  did. The site may claim only his contribution.
+- `[OWNER CONFIRM]` The validation design: parameters, acceptance criteria, reference materials,
+  calibration range, uncertainty, and how the method was verified.
+- `[OWNER CONFIRM]` Whether the capital proposal was funded and which instruments were installed.
+  The site currently says “worked with the vendor to commission the ICP-MS,” not “installed.”
+- `[OWNER CONFIRM]` The measurable outcome: turnaround, cost, sample capacity, reduced external
+  spend, audit result, or production enablement. Do not substitute a plausible number.
+- `[OWNER CONFIRM]` What remained out of scope or was handed to another team.
+- `[OWNER CONFIRM]` Permission to describe the production specification, even at the
+  ≥99.999% level already published.
+
+## Draft skeleton (fill only with confirmed facts)
+
+### The problem
+
+`[OWNER CONFIRM: the outsourced test, the operational pain, and why it mattered.]`
+
+### Constraints
+
+`[OWNER CONFIRM: facility, instrumentation, staffing, validation, quality-system, and timeline
+constraints.]`
+
+### What Eric did
+
+`[OWNER CONFIRM: personal contribution, separated from vendor and team contributions.]`
+
+### Commissioning and validation
+
+`[OWNER CONFIRM: proposal, instrument selection, installation/commissioning, method validation,
+and acceptance criteria.]`
+
+### Outcome
+
+`[OWNER CONFIRM: verified result and its limits. Include a number only if a record supports it.]`
+
+### What I would do differently
+
+`[OWNER CONFIRM: optional; omit rather than invent.]`
+
+## Publication checklist
+
+- [ ] Every `[OWNER CONFIRM]` is replaced with a supported fact or removed.
+- [ ] No proprietary method details, customer data, or employer-confidential information.
+- [ ] No cost, turnaround, or purity claim without a source Eric can defend.
+- [ ] `make audit` passes.
+- [ ] `make verify` passes after moving the file to `src/content/blog/`.
+- [ ] Owner approves the final copy and the employer attribution.

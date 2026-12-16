@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'pages' }}
@@ -35,11 +33,6 @@ jobs:
       - name: Run checks (lint, format, tests)
         run: make check
 
-      - name: Setup Pages
-        if: github.event_name != 'pull_request'
-        id: pages
-        uses: actions/configure-pages@v5
-
       - name: Build with Astro
         run: npm run build
 
@@ -47,13 +40,20 @@ jobs:
         run: make verify-site
 
       - name: Upload artifact
-        if: github.event_name != 'pull_request'
+        # Production deploys are restricted to main, including manual dispatches
+        # from any other branch.
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: "./dist"
 
   deploy:
-    if: github.event_name != 'pull_request'
+    # Pages only ever publishes main. A workflow_dispatch run on a feature
+    # branch builds and verifies, then stops here.
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

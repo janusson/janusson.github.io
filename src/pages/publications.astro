@@ -1,17 +1,4 @@
 ---
-/**
- * Publications — bibliography organized by research theme.
- *
- * Entries live in the `publications` content collection
- * (src/content/publications/) and are grouped by their `theme` field.
- * DOI links and publication years are preserved verbatim from the
- * original bibliography — the refactor only re-organizes presentation.
- *
- * Layout: sticky theme sidebar on desktop (scrollspy-highlighted),
- * horizontal tab strip on mobile, themed sections to the right.
- * Same Tailwind conventions as the homepage: `!` where BaseLayout's
- * unlayered base styles would otherwise outrank a utility.
- */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { PUBLICATION_THEMES } from "../data/publications";
@@ -19,113 +6,66 @@ import { PUBLICATION_THEMES } from "../data/publications";
 const publications = (await getCollection("publications")).sort(
   (a, b) => b.data.year - a.data.year,
 );
-
 const grouped = PUBLICATION_THEMES.map((theme) => ({
   ...theme,
   entries: publications.filter((pub) => pub.data.theme === theme.key),
 }));
-
-const total = publications.length;
 ---
 
 <BaseLayout
-  title="Publications"
-  description="Journal articles, preprints, and doctoral research by Eric Janusson."
+  title="Research"
+  description="Research and publications by Eric Janusson on mass spectrometry fundamentals, real-time reaction monitoring, polyoxometalate chemistry, and applied analytical chemistry."
 >
-  <h1>Publications</h1>
-  <p style="color: var(--color-sidebar-muted); margin-bottom: 2em;">
-    {total} works, including journal articles, preprints, and my PhD dissertation. See also{" "}
-    <a
-      href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ"
-      target="_blank"
-      rel="noopener noreferrer">Google Scholar</a
-    >{" "}
-    and{" "}
-    <a href="https://orcid.org/0000-0002-3207-7067" target="_blank" rel="noopener noreferrer"
-      >ORCID</a
-    >{" "}
-    profiles.
+  <h1>Research</h1>
+  <p>
+    My research examines how experimental conditions shape mass spectrometry evidence. My doctoral
+    work studied electrospray response and developed methods for following reactions in real time.
+    At Glasgow I used ion mobility and high-resolution mass spectrometry to study metal-oxide
+    cluster assembly. Applied work includes analytical methods for complex sample matrices.
+  </p>
+  <p>
+    Research profiles on <a href="https://orcid.org/0000-0002-3207-7067">ORCID</a> and <a
+      href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ">Google Scholar</a
+    >.
   </p>
 
-  <div class="md:grid md:grid-cols-[13rem_1fr] md:gap-10">
-    <!-- ═══ Sticky theme navigation (tab strip on mobile) ═══ -->
-    <aside aria-label="Research themes" class="md:sticky md:top-8 md:self-start">
-      <nav>
-        <ul
-          class="m-0! flex list-none gap-2 overflow-x-auto p-0! pb-1! md:flex-col md:gap-1 md:pb-0!"
-        >
-          {
-            grouped.map((theme) => (
-              <li class="m-0! shrink-0">
-                <a
-                  href={`#${theme.key}`}
-                  data-theme-nav={theme.key}
-                  class="flex items-center gap-2 whitespace-nowrap rounded-md border border-kanagawa-wave px-3! py-2! text-sm text-(--color-text)! transition hover:border-kanagawa-accent hover:text-(--color-accent)! md:whitespace-normal"
-                >
-                  <span class="font-mono text-[0.7rem] uppercase tracking-widest">
-                    {theme.title}
-                  </span>
-                  <span
-                    class="ml-auto! shrink-0 rounded-full border border-kanagawa-wave px-2! font-mono text-[0.7rem] text-kanagawa-gold"
-                    aria-label={`${theme.entries.length} publications`}
-                  >
-                    {theme.entries.length}
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </aside>
-
-    <!-- ═══ Themed sections ═══ -->
-    <div class="min-w-0">
+  <div class="bibliography">
+    <nav class="themes" aria-label="Jump to a research theme">
+      <p class="theme-heading">Research themes</p>
+      <p class="scroll-cue">Scroll to see more themes <span aria-hidden="true">→</span></p>
+      <ul>
+        {
+          grouped.map((theme) => (
+            <li>
+              <a href={`#${theme.key}`}>{theme.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="paper-list">
+      <h2>Publications</h2>
       {
         grouped.map((theme) => (
-          <section
-            id={theme.key}
-            data-theme-section
-            class="scroll-mt-8! py-2!"
-            aria-labelledby={`${theme.key}-heading`}
-          >
-            <header class="mb-4!">
-              <h2 id={`${theme.key}-heading`} class="mt-0!">
-                {theme.title}
-              </h2>
-              <p class="m-0! text-sm text-kanagawa-muted!">{theme.blurb}</p>
-            </header>
-
-            <ol class="m-0! list-none p-0!">
+          <section id={theme.key} aria-labelledby={`${theme.key}-heading`}>
+            <h3 id={`${theme.key}-heading`}>{theme.title}</h3>
+            <p>{theme.blurb}</p>
+            <ol>
               {theme.entries.map((pub) => (
-                <li class="m-0! border-b border-kanagawa-wave py-4!">
-                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span class="font-mono text-xs tabular-nums text-kanagawa-gold">
-                      {pub.data.year}
-                    </span>
-                    {pub.data.featured && <span class="chip chip--tech">Selected</span>}
-                    {pub.data.url?.includes("doi.org") && (
-                      <a href={pub.data.url} target="_blank" rel="noopener noreferrer" class="chip">
-                        DOI &nearr;
-                      </a>
-                    )}
-                  </div>
-
-                  <h3 class="mt-1! mb-0! text-[1.05rem]! leading-snug">
+                <li>
+                  <p class="metadata">
+                    {pub.data.year} · {pub.data.journal}
+                  </p>
+                  <h4>
                     {pub.data.url ? (
-                      <a href={pub.data.url} target="_blank" rel="noopener noreferrer">
+                      <a href={pub.data.url}>
                         <span set:html={pub.data.title} />
                       </a>
                     ) : (
                       <span set:html={pub.data.title} />
                     )}
-                  </h3>
-
-                  <div class="mt-1! text-sm italic text-kanagawa-muted">{pub.data.journal}</div>
-
-                  <p class="mt-2! mb-0! text-sm leading-relaxed opacity-85">
-                    {pub.data.description}
-                  </p>
+                  </h4>
+                  <p>{pub.data.description}</p>
                 </li>
               ))}
             </ol>
@@ -137,44 +77,85 @@ const total = publications.length;
 </BaseLayout>
 
 <style>
-  /* Wider column: the sticky theme sidebar needs room beside the list. */
-  :global(.content-container) {
-    max-width: 62rem;
+  .bibliography {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: var(--space-5);
+    margin-top: var(--space-4);
   }
-
-  /* Long chemical names must fit beside both navigation columns. */
-  h3 {
-    overflow-wrap: anywhere;
+  .themes {
+    position: sticky;
+    top: var(--space-3);
+    align-self: start;
   }
-
-  /* Scrollspy active state — toggled by the script below (unlayered,
-     so it cleanly overrides the utility-based resting styles). */
-  .theme-nav-link--active {
-    background: rgba(101, 133, 148, 0.15);
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+  .theme-heading {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .scroll-cue {
+    display: none;
+  }
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+  .themes a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-1);
+    font-size: 0.9375rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+  }
+  .paper-list h2 {
+    margin-top: 0;
+  }
+  section {
+    padding-top: var(--space-2);
+  }
+  section:target > h3 {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  section li {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: var(--space-2);
+  }
+  section li .metadata {
+    margin-bottom: var(--space-half);
+  }
+  h4 {
+    margin: 0 0 var(--space-1);
+    font-size: 1.0625rem;
+  }
+  @media (max-width: 56rem) {
+    .bibliography {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+    .themes {
+      position: static;
+    }
+    .theme-heading {
+      margin-bottom: var(--space-half);
+    }
+    .scroll-cue {
+      display: block;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-half);
+    }
+    .themes ul {
+      display: flex;
+      gap: var(--space-1);
+      overflow-x: auto;
+      padding: var(--space-1);
+      margin: 0 calc(-1 * var(--space-1));
+    }
+    .themes li {
+      flex: none;
+      margin: 0;
+    }
   }
 </style>
-
-<script>
-  // ── Scrollspy: highlight the theme nav link for the section in view ──
-  const sections = document.querySelectorAll("[data-theme-section]");
-  const links = document.querySelectorAll("[data-theme-nav]");
-
-  if (sections.length > 0 && links.length > 0 && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          links.forEach((link) => {
-            const nav = link as HTMLElement;
-            const active = nav.dataset.themeNav === entry.target.id;
-            nav.classList.toggle("theme-nav-link--active", active);
-          });
-        });
-      },
-      { rootMargin: "-15% 0px -70% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
-  }
-</script>

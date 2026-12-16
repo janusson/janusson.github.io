@@ -1,64 +1,116 @@
 ---
 layout: ../layouts/BaseLayout.astro
-title: About
-description: Eric Janusson's work in mass spectrometry, analytical method development, and laboratory operations.
+title: Experience
+description: Professional experience of Eric Janusson, PhD, in analytical method development, mass spectrometry, laboratory operations, and scientific software.
 ---
 
-# About
+import register from "../../claim-register.json";
+import ResumeLink from "../components/ResumeLink.astro";
 
-<img
-  src="/assets/images/eric-janusson.jpg"
-  alt="Portrait of Eric Janusson"
-  width="168"
-  height="168"
-  loading="eager"
-  decoding="async"
-  class="about-portrait"
-/>
+# Experience
 
-I'm an analytical chemist and mass spectrometrist based in British Columbia. I develop and validate
-analytical methods, commission laboratory instruments, and write Python software to analyse the data
-they produce.
+I'm an analytical chemist and mass spectrometrist based in British Columbia, with a PhD in analytical
+chemistry. I develop and validate analytical methods, specify and commission instruments, and lead
+laboratory programmes. I have led analytical development in a GMP-regulated operation and an
+ISO/IEC 17025-aligned laboratory. Scientific software complements my experimental work.
 
-## Laboratory work
+**Roles I'm targeting:** senior analytical scientist, analytical development and CMC, mass
+spectrometry, laboratory leadership, and scientific software. See [Contact](/contact/) for
+availability.
 
-- **Analytical development and laboratory operations | TMC Manufacturing (2024 – 2026)**
+<p>
+  <ResumeLink />
+</p>
 
-  I developed and validated trace-element methods for stable-isotope production. I helped bring
-  testing in-house, wrote the capital proposal for ion chromatography and ICP-MS, and worked with
-  the vendor on ICP-MS commissioning. My work also included GMP batch review, deviation
-  investigations, and stability testing.
+## Capabilities
 
-- **Lead Chemist | Delic Labs (2021 – 2022)**
+My laboratory practice spans inorganic trace-element analysis, ICP-MS, ICP-OES, untargeted LC-MS/MS,
+method development and validation, and instrument specification and commissioning. I write QA/QC
+procedures that connect sample preparation, measurements, and review, and provide technical guidance
+to chemistry and engineering teams.
 
-  I helped commission the lab, validated methods, and wrote quality documentation aligned with
-  ISO/IEC 17025. I used untargeted LC-MS/MS to profile complex samples and developed a Python
-  workflow for processing and annotating the spectra.
+## Professional chronology
 
-## Research
+1. **Analytical Development & Laboratory Operations | Regulated laboratory (2024 – 2026)** — trace-element method validation, analytical programme delivery, and ICP-MS commissioning.
+2. **Lead Chemist | Delic Labs (2021 – 2023)** — laboratory commissioning, analytical services, and untargeted MS/MS workflows.
+3. **Postdoctoral Research Associate | University of Glasgow (2017 – 2019)** — ion mobility and high-resolution mass spectrometry of polyoxometalate assembly.
+4. **PhD Researcher | University of Victoria (2012 – 2017)** — electrospray fundamentals and real-time reaction monitoring.
 
-- **Postdoctoral Research Associate | University of Glasgow (2017 – 2020)**
+## Laboratory and quality experience
 
-  I used travelling-wave ion mobility and high-resolution mass spectrometry to study how
-  polyoxometalate clusters assemble. In one study, we compared fructose and glucose as reducing
-  agents. Fructose favoured one Wells–Dawson isomer under the conditions we tested. I wrote Python
-  scripts to process the mass spectrometry data.
-  [Read the cluster chemistry paper](https://eprints.gla.ac.uk/186345/).
+<span id="laboratory-work"></span>
+
+- **Analytical development and laboratory operations | Regulated laboratory (2024 – 2026)**
+
+  - As acting technical lead, managed the analytical programme and owned its QA/QC procedures.
+  - Developed and validated trace-element methods for high-purity materials.
+  - Established in-house analytical capability for tests previously outsourced.
+  - Wrote a capital proposal for ion chromatography and ICP-MS.
+  - Worked with the vendor to commission the ICP-MS.
+
+  _Responsibilities:_ GMP batch review, deviation investigations, the stability programme, and
+  mentoring across chemistry and engineering teams.
+
+- **Lead Chemist | Delic Labs (2021 – 2023)**
+
+  - Commissioned a federally authorized analytical laboratory and launched its external-client
+    analytical services.
+  - Wrote quality documentation aligned with ISO/IEC 17025 and validated analytical methods.
+  - Used untargeted LC-MS/MS to profile complex samples.
+  - Developed a Python workflow to process untargeted LC-MS/MS data from botanical, fungal, and
+    pharmaceutical samples and generate candidate annotations. The workflow processed more than 9,500
+    MS/MS spectra.
+
+## Research background
+
+- **Postdoctoral Research Associate | University of Glasgow (2017 – 2019)**
+
+  - Used travelling-wave ion mobility and high-resolution mass spectrometry to study how
+    polyoxometalate clusters assemble.
+  - Compared fructose and glucose as reducing agents. Fructose favoured one Wells–Dawson isomer under
+    the conditions tested.
+  - Wrote Python scripts to process the mass spectrometry data.
+  - [Read the cluster chemistry paper](https://eprints.gla.ac.uk/186345/).
 
 - **PhD Researcher | University of Victoria (2012 – 2017)**
 
-  I studied how solvent composition and the position of the electrospray emitter affect ion
-  signals. For my dissertation, I developed methods to monitor reactions by mass spectrometry in
-  real time. In one study, I used pressurized sample infusion to follow charged species as
-  phosphine ligands activated a palladium precatalyst. We used UV–Vis to track the neutral
-  precatalyst.
-  [Read the palladium paper](https://pubs.rsc.org/en/content/articlelanding/2017/cc/c6cc08824d).
+  - Studied how solvent composition and the position of the electrospray emitter affect ion signals.
+  - Developed methods to monitor reactions by mass spectrometry in real time for my dissertation. This work later supported step-by-step observation of a catalytic amination.
+  - In one study, used pressurized sample infusion to follow charged species as phosphine ligands
+    activated a palladium precatalyst. UV–Vis tracked the neutral precatalyst.
+  - [Read the palladium paper](https://pubs.rsc.org/en/content/articlelanding/2017/cc/c6cc08824d).
 
 [See my publications](/publications/).
 
-## Software
+## Complementary scientific software
 
-I maintain [MassFlow](https://github.com/janusson/MassFlow) for local MS/MS library searches and
-[MSMCP](https://msmcp.dev/) for running mass spectrometry calculations from MCP clients. I'm also
-developing MassPilot, a private tool for reviewing the evidence behind LC-HRMS annotations.
+- **MassFlow** (open source, MIT). I maintain this tool for local MS/MS library searches. It ranks
+  candidate annotations by spectral similarity and writes a provenance file for each run.
+  [GitHub](https://github.com/janusson/MassFlow)
+- **MSMCP** (open source, MIT). I maintain this server for mass spectrometry checks, spectrum
+  comparison, and library search from MCP clients. Computations run locally on your data.
+  [Website](https://msmcp.dev/) · [Source](https://github.com/janusson/MSMCP)
+
 [See the projects](/projects/).
+
+## Selected instruments and methods
+
+<details>
+  <summary>Hands-on instruments and platforms</summary>
+  <ul>
+    {register.instruments.map(({ name }) => (
+      <li>{name}</li>
+    ))}
+  </ul>
+</details>
+
+<details>
+  <summary>Analytical and computational methods</summary>
+  <ul>
+    <li>Trace-element method development and validation</li>
+    <li>Untargeted DIA LC-MS/MS profiling</li>
+    <li>Pressurized sample infusion for real-time reaction monitoring</li>
+    <li>Travelling-wave ion mobility coupled with high-resolution mass spectrometry</li>
+    <li>Version-controlled Python pipelines, spectral similarity, and local reference libraries</li>
+  </ul>
+</details>

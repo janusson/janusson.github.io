@@ -19,6 +19,9 @@ describe("FeaturedProjectCard", () => {
     expect(article?.getAttribute("id")).toBe(publicProject!.slug);
     expect(doc.querySelector(".visibility-badge")?.textContent?.trim()).toBe("Open Source");
     expect(doc.querySelector(".featured-private-note")).toBeNull();
+    expect(doc.querySelectorAll(".featured-facts dt")).toHaveLength(3);
+    expect(doc.querySelector(".featured-facts")?.textContent).toContain(publicProject!.status);
+    expect(doc.querySelector(".featured-facts")?.textContent).toContain(publicProject!.limits);
 
     for (const anchor of doc.querySelectorAll("a[target='_blank']")) {
       expect(anchor.getAttribute("rel")).toBe("noopener noreferrer");

@@ -21,6 +21,13 @@ async function renderLayout(
 }
 
 describe("BaseLayout", () => {
+  it.each(["/404", "/404/"])("points the %s canonical at the built error page", async (path) => {
+    const { doc } = await renderLayout(path);
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      "https://ericjanusson.ca/404.html",
+    );
+  });
+
   it("emits apex canonical URL, strict referrer policy, skip target, and Person JSON-LD", async () => {
     const { html, doc } = await renderLayout("/projects");
 
@@ -39,6 +46,24 @@ describe("BaseLayout", () => {
     expect(schema.url).toBe("https://ericjanusson.ca");
     expect((schema.homeLocation as { name: string }).name).toBe("British Columbia, Canada");
     expect(html).not.toContain('securityLevel: "loose"');
+  });
+
+  it("points the error page canonical at the built file and keeps it out of search", async () => {
+    const { doc } = await renderLayout("/404");
+
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      "https://ericjanusson.ca/404.html",
+    );
+    expect(doc.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
+
+    const { doc: normal } = await renderLayout("/projects");
+    expect(normal.querySelector('meta[name="robots"]')).toBeNull();
+  });
+
+  it("does not publish the retired personal LinkedIn profile URL", async () => {
+    const { html } = await renderLayout("/contact/");
+
+    expect(html).not.toMatch(/linkedin\.com\/in\/eric-?janusson/i);
   });
 
   it("loads KaTeX stylesheet only when math is requested", async () => {

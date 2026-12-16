@@ -1,0 +1,25 @@
+---
+import { resumeLink } from "../data/resume";
+
+interface Props {
+  /** Render as the page's primary action instead of an inline link. */
+  primary?: boolean;
+}
+
+const { primary = false } = Astro.props;
+const link = resumeLink();
+---
+
+<a class={primary ? "btn btn--primary" : "resume-link"} href={link.href} download={link.download}>
+  {link.label}<span class="resume-arrow" aria-hidden="true">{link.download ? "↓" : "→"}</span>
+</a>
+
+<style>
+  .resume-link {
+    font-weight: 600;
+  }
+
+  .resume-arrow {
+    margin-left: 0.35em;
+  }
+</style>

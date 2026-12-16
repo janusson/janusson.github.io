@@ -1,0 +1,217 @@
+---
+// Peak pairs from the MSMCP 1.0.2 public MGF fixture; normalized to its base peak.
+// Result reproduced via load_spectrum, search_library, and check_search_status.
+const peaks = [
+  [110.0713, 40],
+  [120.0808, 100],
+  [136.0757, 60],
+  [138.0662, 420],
+];
+const ticks = [100, 110, 120, 130, 140, 150];
+const x = (mz: number) => ((mz - ticks[0]) / (ticks[ticks.length - 1] - ticks[0])) * 100;
+const basePeak = Math.max(...peaks.map(([, intensity]) => intensity));
+---
+
+<figure data-synthetic-search class="spectrum">
+  <div class="spectrum-heading">
+    <strong>Caffeine library search</strong>
+    <span>Synthetic MS/MS</span>
+  </div>
+  <div
+    class="spectrum-plot"
+    role="img"
+    aria-label="Synthetic query spectrum. Fragment m/z 110.0713, 120.0808, 136.0757 and 138.0662. Relative intensities approximately 10, 24, 14 and 100 percent, respectively."
+  >
+    <span class="intensity-label" aria-hidden="true">Rel. intensity (%)</span>
+    <div class="plot-area" aria-hidden="true">
+      <span class="y-tick y-tick-top">100</span>
+      <span class="y-tick y-tick-middle">50</span>
+      <span class="y-tick y-tick-bottom">0</span>
+      <span class="plot-midline"></span>
+      {
+        peaks.map(([mz, intensity]) => (
+          <span
+            class:list={["peak", { "peak--base": intensity === basePeak }]}
+            style={{ "--x": x(mz) + "%", "--height": (intensity / basePeak) * 100 + "%" }}
+          />
+        ))
+      }
+      {
+        ticks.map((tick) => (
+          <span class="x-tick" style={{ "--x": x(tick) + "%" }}>
+            {tick}
+          </span>
+        ))
+      }
+    </div>
+    <span class="mz-label" aria-hidden="true">Fragment <i>m/z</i></span>
+  </div>
+  <dl class="search-result" aria-label="Library search result">
+    <div>
+      <dt>Top candidate</dt>
+      <dd>Caffeine</dd>
+    </div>
+    <div>
+      <dt>Similarity</dt>
+      <dd>1.0000</dd>
+    </div>
+    <div>
+      <dt>Precursor <i>m/z</i></dt>
+      <dd>195.0877</dd>
+    </div>
+  </dl>
+  <figcaption>
+    The synthetic query duplicates the caffeine library entry, so it ranks first. A similarity score
+    does not establish a chemical identity.
+    <span class="spectrum-links">
+      <a href="https://msmcp.dev/workflows/#worked-example">Worked example</a>
+      <a href="https://github.com/janusson/MSMCP/tree/1.0.2/examples">Source data</a>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .spectrum {
+    min-width: 0;
+    padding: clamp(0.9rem, 2.2vw, 1.4rem);
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+  }
+
+  .spectrum-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 0.75rem;
+    color: var(--color-heading);
+    line-height: 1.4;
+  }
+
+  .spectrum-heading span {
+    color: var(--color-accent);
+    font: 0.72rem/1.5 var(--font-mono);
+  }
+
+  .spectrum-plot {
+    position: relative;
+    padding: 1.85rem 0.75rem 2.5rem 2.15rem;
+    color: var(--color-sidebar-muted);
+    font: 0.69rem/1 var(--font-mono);
+  }
+
+  .intensity-label {
+    position: absolute;
+    top: 0.75rem;
+    left: 2.15rem;
+    font-size: 0.6rem;
+  }
+
+  .plot-area {
+    position: relative;
+    height: clamp(5.25rem, 9vw, 7.25rem);
+    border-inline-start: 1px solid var(--color-sidebar-muted);
+    border-block-end: 1px solid var(--color-sidebar-muted);
+  }
+
+  .plot-midline,
+  .plot-area::before {
+    position: absolute;
+    inset-inline: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .plot-area::before {
+    content: "";
+    top: 0;
+  }
+
+  .plot-midline {
+    top: 50%;
+  }
+
+  .peak {
+    position: absolute;
+    bottom: 0;
+    left: var(--x);
+    height: var(--height);
+    width: 2px;
+    background: var(--color-accent);
+  }
+
+  .peak--base {
+    width: 3px;
+    background: var(--color-heading);
+  }
+
+  .x-tick {
+    position: absolute;
+    top: calc(100% + 0.55rem);
+    left: var(--x);
+    transform: translateX(-50%);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .y-tick {
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    transform: translateY(-50%);
+  }
+
+  .y-tick-top {
+    top: 0;
+  }
+
+  .y-tick-middle {
+    top: 50%;
+  }
+
+  .y-tick-bottom {
+    top: 100%;
+  }
+
+  .mz-label {
+    position: absolute;
+    bottom: 0.3rem;
+    inset-inline: 2.15rem 0.75rem;
+    text-align: center;
+  }
+
+  .search-result {
+    display: grid;
+    grid-template-columns: 1.1fr 0.8fr 1fr;
+    gap: 0.3rem 0.5rem;
+    padding-block: 0.65rem;
+    border-block: 1px solid var(--color-border);
+  }
+
+  dt {
+    font-size: 0.72rem;
+    color: var(--color-sidebar-muted);
+  }
+
+  dd {
+    font: 0.84rem/1.5 var(--font-mono);
+    color: var(--color-heading);
+  }
+
+  .spectrum-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.9rem;
+    margin-top: 0.25rem;
+  }
+
+  .spectrum-links a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  figcaption {
+    margin-top: 0.65rem;
+    color: var(--color-sidebar-muted);
+    font-size: 0.79rem;
+    line-height: 1.55;
+  }
+</style>

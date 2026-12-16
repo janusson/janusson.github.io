@@ -14,7 +14,15 @@ describe("projects data", () => {
 
   it("provides non-empty required copy for every project", () => {
     for (const project of projects) {
-      for (const field of ["name", "tagline", "description", "problem", "approach"] as const) {
+      for (const field of [
+        "name",
+        "tagline",
+        "description",
+        "problem",
+        "approach",
+        "status",
+        "limits",
+      ] as const) {
         expect(project[field].trim(), `${project.slug}.${field}`).not.toBe("");
       }
       expect(project.tech.length, `${project.slug}.tech`).toBeGreaterThan(0);
