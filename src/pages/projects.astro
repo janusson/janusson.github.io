@@ -4,6 +4,7 @@ import MassflowEvidence from "../components/MassflowEvidence.astro";
 import ProjectLinks from "../components/ProjectLinks.astro";
 import { featuredProjects, projects } from "../data/projects";
 
+const masspilot = projects.find((project) => project.slug === "masspilot")!;
 const exploratory = projects.find((project) => project.slug === "pysharpe")!;
 ---
 
@@ -23,13 +24,19 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
           <p>{project.tagline}</p>
           <ProjectLinks project={project} />
           {project.slug === "msmcp" && (
-            <a class="evidence-link" href="https://msmcp.dev/workflows/#worked-example">
-              Worked caffeine search example
+            <a
+              class="evidence-link"
+              href="https://github.com/janusson/MSMCP/tree/4695f3de63d358ccd3645b9df644ca4f4e0a792d/examples"
+            >
+              Run the offline MCP workflows
             </a>
           )}
           {project.slug === "massflow" && (
-            <a class="evidence-link" href={project.links[1].href + "#readme"}>
-              MassFlow usage and output examples
+            <a
+              class="evidence-link"
+              href="https://github.com/janusson/MassFlow/blob/main/docs/getting-started/quickstart.md"
+            >
+              Read the MassFlow quickstart
             </a>
           )}
         </header>
@@ -50,6 +57,8 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
               <dd>{project.meta.find((item) => item.label === "Stack")?.value}</dd>
               <dt>Scientific connection</dt>
               <dd>{project.workflow.connection}</dd>
+              <dt>Verification</dt>
+              <dd>{project.verification}</dd>
               <dt>Limits</dt>
               <dd>{project.limits}</dd>
             </dl>
@@ -63,6 +72,21 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
   }
   <section class="exploratory" aria-labelledby="development-title">
     <h2 id="development-title">Research and development</h2>
+    <article id={masspilot.slug}>
+      <h3>{masspilot.name}</h3>
+      <p class="metadata">{masspilot.status}</p>
+      <p>{masspilot.description}</p>
+      <dl>
+        <dt>Problem</dt>
+        <dd>{masspilot.problem}</dd>
+        <dt>Approach</dt>
+        <dd>{masspilot.approach}</dd>
+        <dt>Verification</dt>
+        <dd>{masspilot.verification}</dd>
+        <dt>Limits</dt>
+        <dd>{masspilot.limits}</dd>
+      </dl>
+    </article>
     <article id="chromamcp">
       <h3>ChromaMCP</h3>
       <p class="metadata">Specification only · No implementation</p>
@@ -108,11 +132,19 @@ const exploratory = projects.find((project) => project.slug === "pysharpe")!;
           <dd>{exploratory.workflow?.connection}</dd>
         </>
         <>
+          <dt>Verification</dt>
+          <dd>{exploratory.verification}</dd>
           <dt>Limits</dt>
           <dd>{exploratory.limits}</dd>
         </>
       </dl>
       <ProjectLinks project={exploratory} />
+      <a
+        class="evidence-link"
+        href="https://github.com/janusson/PySharpe/tree/e4a6be1777ac2b3f66d9820400bdb5326b4d28f1/examples/rebalance_demo"
+      >
+        Run the offline rebalance check
+      </a>
     </article>
   </section>
 </BaseLayout>

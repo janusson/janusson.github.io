@@ -38,6 +38,7 @@ export interface Project {
   approach: string;
   /** Known scope limits, stated so a card never implies more than the tool does. */
   limits: string;
+  verification: string;
   tech: string[];
   /** Compact inline metadata chips (Stack / Domain / License) */
   meta: { label: string; value: string }[];
@@ -45,53 +46,14 @@ export interface Project {
   featured: boolean;
   /** Section of the public project catalogue. */
   category?: "mass-spectrometry" | "other";
-  /**
-   * The single most convincing result, rendered in the card's display slot.
-   * Never a language, framework, or licence — those belong in `meta`.
-   */
-  metric: { value: string; label: string };
 }
 
 export const projects: Project[] = [
   {
-    slug: "massflow",
-    name: "MassFlow",
-    visibility: "public",
-    status: "Open source · MIT",
-    workflow: {
-      audience: "Analytical scientists running local MS/MS library searches.",
-      input: "MS/MS in mzML, mzXML, or MGF and reference spectra in MSP or SQLite.",
-      output: "Ranked candidate annotations in CSV, with a provenance file for each input.",
-      connection:
-        "Extends the reproducible spectral-processing approach used in untargeted MS/MS profiling.",
-    },
-    tagline: "Local MS/MS library search and candidate annotation.",
-    description:
-      "MassFlow searches MS/MS spectra in mzML, mzXML, or MGF files against local MSP or SQLite libraries. It ranks candidate annotations by spectral similarity, exports CSV results, and writes a provenance file for each input.",
-    problem:
-      "A spectral match is hard to audit when the library, scoring parameters, and processing record are not kept with the result.",
-    approach:
-      "Use configuration files, similarity scoring, and reusable SQLite libraries to make local searches and their provenance easier to inspect.",
-    limits:
-      "Library matches are candidate annotations, not confirmed identifications; results depend on the reference library used.",
-    metric: { value: "Provenance", label: "per-file sidecar for every run" },
-    tech: ["Python", "matchms", "pyteomics", "MS/MS"],
-    meta: [
-      { label: "Stack", value: "Python · matchms · pyteomics" },
-      { label: "Domain", value: "MS/MS Annotation" },
-      { label: "License", value: "MIT" },
-    ],
-    links: [
-      { label: "Documentation", href: "https://ericjanusson.ca/MassFlow/", external: true },
-      { label: "GitHub", href: "https://github.com/janusson/MassFlow", external: true },
-    ],
-    featured: true,
-  },
-  {
     slug: "msmcp",
     name: "MSMCP",
     visibility: "public",
-    status: "Open source · MIT",
+    status: "Released on PyPI · MIT",
     workflow: {
       audience: "Scientists and developers working with MCP-compatible clients.",
       input:
@@ -107,10 +69,11 @@ export const projects: Project[] = [
     problem:
       "AI clients cannot hold large peak arrays in context, and ad-hoc access to mass spectrometry computations is hard to audit.",
     approach:
-      "Expose local computations through MCP tools over stdio using server-side data references and per-result provenance.",
+      "Parse spectra locally and pass opaque handles between MCP tools over stdio. Deterministic Python functions compute on the source arrays. Clients receive results and provenance without sending whole peak lists through the model.",
     limits:
-      "The core install reads mzML and MGF. Imaging support for imzML is optional, and native vendor files require conversion.",
-    metric: { value: "Local", label: "computation with per-result provenance" },
+      "Core readers handle mzML and MGF. imzML requires the imaging extra and native vendor files require conversion. Library scores are uncalibrated similarity rankings.",
+    verification:
+      "A scripted MCP client exercises the same stdio transport as an AI client. The offline fixtures check precursor mass arithmetic, a duplicate-spectrum cosine match and the provenance reported with results.",
     tech: ["Python", "MCP", "AI Integration", "MS Data Access"],
     meta: [
       { label: "Stack", value: "Python · MCP" },
@@ -122,6 +85,65 @@ export const projects: Project[] = [
       { label: "Source", href: "https://github.com/janusson/MSMCP", external: true },
     ],
     featured: true,
+  },
+  {
+    slug: "massflow",
+    name: "MassFlow",
+    visibility: "public",
+    status: "Exploratory alpha · MIT",
+    workflow: {
+      audience: "Analytical scientists running local MS/MS library searches.",
+      input: "MS/MS in mzML, mzXML, or MGF and reference spectra in MSP or SQLite.",
+      output: "Ranked candidate annotations in CSV, with a provenance file for each input.",
+      connection:
+        "Extends the reproducible spectral-processing approach used in untargeted MS/MS profiling.",
+    },
+    tagline: "Local MS/MS library search and candidate annotation.",
+    description:
+      "MassFlow searches MS/MS spectra in mzML, mzXML, or MGF files against local MSP or SQLite libraries. It ranks candidate annotations by spectral similarity, exports CSV results, and writes a provenance file for each input.",
+    problem:
+      "A spectral match is hard to audit when the library, scoring parameters, and processing record are not kept with the result.",
+    approach:
+      "A YAML configuration sets processing and scoring parameters. Reusable SQLite libraries provide source-linked records, while CSV and a sidecar let readers inspect the rankings and the settings that produced them.",
+    limits:
+      "Scores rank candidates within the supplied library. Chemical identity needs independent support, and numerical confidence diagnostics are uncalibrated.",
+    verification:
+      "The synthetic CLI example exercises candidate retrieval and export. The CSV records scores and matched peaks, while the YAML sidecar records the run configuration and input lineage. Numerical tests independently check peak-matching behaviour.",
+    tech: ["Python", "matchms", "pyteomics", "MS/MS"],
+    meta: [
+      { label: "Stack", value: "Python · matchms · pyteomics" },
+      { label: "Domain", value: "MS/MS Annotation" },
+      { label: "License", value: "MIT" },
+    ],
+    links: [
+      { label: "Documentation", href: "https://ericjanusson.ca/MassFlow/", external: true },
+      { label: "GitHub", href: "https://github.com/janusson/MassFlow", external: true },
+    ],
+    featured: true,
+  },
+  {
+    slug: "masspilot",
+    name: "MassPilot",
+    visibility: "proprietary",
+    status: "Proprietary · In development",
+    tagline: "Review the evidence behind LC-HRMS annotations.",
+    description:
+      "I am developing MassPilot for scientists reviewing LC-HRMS compound annotations. It helps reviewers inspect the evidence for a proposed assignment and document what needs a closer look.",
+    problem:
+      "Annotation tables summarize proposed assignments. Reviewing them requires examining the chemical and spectral consistency behind each assignment.",
+    approach:
+      "Treat analytical consistency review as a separate step so scientists can inspect and document the basis for a proposed assignment.",
+    verification:
+      "The public description records the intended review workflow. Independent verification of the implementation requires access to the private software.",
+    limits:
+      "Private development project. Analytical consistency alone cannot establish compound identity.",
+    tech: ["LC-HRMS", "QA Review"],
+    meta: [
+      { label: "Domain", value: "LC-HRMS Evidence Review" },
+      { label: "License", value: "Proprietary" },
+    ],
+    links: [],
+    featured: false,
   },
   {
     slug: "pysharpe",
@@ -143,10 +165,11 @@ export const projects: Project[] = [
     problem:
       "Comparing portfolio strategies across notebooks makes assumptions and results hard to reproduce.",
     approach:
-      "Bring optimization, historical backtesting, and DCA simulation into a reproducible Python workflow.",
+      "Keep research and execution inputs explicit. The buy-only planner consumes saved target weights, latest prices and holdings. It allocates new cash across underweight positions and rounds down to whole shares.",
     limits:
-      "Backtests depend on historical data and the stated Canadian tax and account assumptions.",
-    metric: { value: "Backtests", label: "strategy comparison" },
+      "The offline example checks an allocation rule with supplied weights and prices. It cannot establish optimality or future performance. Backtests depend on their data and account assumptions.",
+    verification:
+      "The offline example runs the CLI with fictional holdings, prices and target weights. A separate exact-fraction calculation checks the inputs, scores, whole-share orders and conservation of cash.",
     tech: ["Python", "Optimization", "Backtesting", "Streamlit"],
     meta: [
       { label: "Stack", value: "Python · Streamlit" },
