@@ -68,4 +68,3 @@ tests/fixtures/*.json
 **/.astro/**
 **/coverage/**
 **/repomix-output.*
-docs/portfolio-review/**

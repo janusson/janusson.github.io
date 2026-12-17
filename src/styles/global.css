@@ -1,42 +1,13 @@
 /* ═══════════════════════════════════════════════════════════════════
-   Site theme utilities  —  Tailwind v4
-   ═══════════════════════════════════════════════════════════════════
-
-   Imported by src/layouts/BaseLayout.astro so every page ships the
-   utilities and theme variables used by the visualization components
-   (React islands rendered inside MDX blog posts).
+   Tailwind utilities for interactive MDX components (LodSandbox.astro).
 
    NOTE: Tailwind's Preflight reset is intentionally NOT imported here.
-   The site's base typography is hand-rolled in BaseLayout.astro as
-   unlayered styles, and enabling Preflight would silently reset
-   headings, list bullets, and form controls across every page.
-   Revisit when the whole site is migrated to Tailwind.
-
+   The site's base typography is hand-rolled in site.css as unlayered
+   styles, and enabling Preflight would silently reset headings, list
+   bullets, and form controls across every page.
    ═══════════════════════════════════════════════════════════════════ */
 
 @layer theme, base, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-
-/* ═══════════════════════════════════════════════════════════════════
-   Site palette, using the existing Kanagawa utility names.
-
-   Each token generates both a utility class AND a CSS custom property:
-     • <prefix>-kanagawa-<name>   →  bg-kanagawa-bg, text-kanagawa-gold, …
-     • --color-kanagawa-<name>    →  var(--color-kanagawa-accent), …
-
-   Marked `static` so the variables are always emitted into :root —
-   SVG glyphs reference them via var() from .tsx sources, which the
-   utility scanner would not otherwise register as "usage".
-   ═══════════════════════════════════════════════════════════════════ */
-
-@theme static {
-  --color-kanagawa-bg: #181e1d;
-  --color-kanagawa-sidebar: #141a19;
-  --color-kanagawa-text: #eeebe2;
-  --color-kanagawa-muted: #adb9b3;
-  --color-kanagawa-accent: #a4c8ba;
-  --color-kanagawa-gold: #f4efe2;
-  --color-kanagawa-wave: #3a4945;
-}

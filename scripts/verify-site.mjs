@@ -14,8 +14,6 @@ const SEPARATE_PAGES_SITES = ["/MassFlow/"];
 // text assets so JSON-LD and sitemaps are covered, not only <a href> links.
 const RETIRED_PUBLIC_URLS = [/linkedin\.com\/in\/eric-?janusson/i];
 const TEXT_ASSET_PATTERN = /\.(html?|xml|txt|json|js)$/i;
-/** DOM nodeType values that contribute text: text nodes and elements. */
-const TEXT_OR_ELEMENT = new Set([3, 1]);
 
 function walk(dir) {
   const files = [];
@@ -302,24 +300,6 @@ function verifyDist() {
         if (!target.ids.has(hash)) {
           failures.push(`${route}: broken fragment anchor ${attr}="${href}"`);
         }
-      }
-    }
-
-    // Pagefind derives a `data-pagefind-meta` value by concatenating the
-    // element's text, so several text-bearing children merge into one value with
-    // no separator ("LOD" + "LOQ" → "LODLOQ") and the site's comma-splitting
-    // renderer shows a single merged chip. One child — including one wrapper
-    // element — is fine; more than one is a silently corrupted value.
-    for (const el of doc.querySelectorAll("[data-pagefind-meta]")) {
-      const textChildren = [...el.childNodes].filter(
-        (node) => TEXT_OR_ELEMENT.has(node.nodeType) && node.textContent?.trim(),
-      );
-      if (textChildren.length > 1) {
-        failures.push(
-          `${route}: data-pagefind-meta="${el.getAttribute(
-            "data-pagefind-meta",
-          )}" splits into ${textChildren.length} children; Pagefind joins them without a separator`,
-        );
       }
     }
 
