@@ -93,9 +93,9 @@ what must never be published — are in [`docs/repository-guide.md`](docs/reposi
 - **Facts** — `audit-facts.mjs` parses `src/pages/about.mdx`; run it after
   editing employment dates.
 - **Drafts** — case-study drafts stay in the gitignored `drafts/` directory and
-  are never built. The tracked trace-element draft is force-added so it can be
-  reviewed; `publish: false` and its location outside `src/content/blog/` keep it
-  out of the site until the owner confirms every marked fact.
+  are never committed or built. `publish: false` and the location outside
+  `src/content/blog/` keep them out of the site until the owner confirms every
+  marked fact.
 - **Publications** — `title`, `journal`, and `year` in
   `src/content/publications/*.mdx` are copied from the DOI record rather than
   rewritten (see the collection note in `src/content.config.ts`).
