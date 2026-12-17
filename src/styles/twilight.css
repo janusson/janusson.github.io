@@ -1,0 +1,78 @@
+/* Pacific Twilight — shared dark surfaces, section-specific atmospheric colour.
+   Route themes change colour only; layout and accessible controls remain shared. */
+html[data-theme] {
+  --background-primary: #172039;
+  --background-secondary: #242e49;
+  --text-primary: #fff4e7;
+  --text-secondary: #d0d4e4;
+  --accent-primary: #c5d6f6;
+  --accent-secondary: #f2bdab;
+  --border-subtle: #74809d;
+  --focus-ring: #ffe0b6;
+  --status-public: var(--accent-primary);
+  --status-private: var(--accent-secondary);
+  --atmosphere: #413b60;
+}
+
+html[data-theme="dawn"] {
+  --background-primary: #1c2a36;
+  --background-secondary: #2b3b47;
+  --accent-primary: #c0d8e0;
+  --accent-secondary: #eed2af;
+  --atmosphere: #3d4d5a;
+}
+
+html[data-theme="astral"] {
+  --background-primary: #151b32;
+  --background-secondary: #252e4c;
+  --accent-primary: #c5ccff;
+  --accent-secondary: #d9d1f5;
+  --atmosphere: #3a3d69;
+}
+
+html[data-theme="ocean"] {
+  --background-primary: #122832;
+  --background-secondary: #213944;
+  --accent-primary: #a9e1d7;
+  --accent-secondary: #c9e6de;
+  --atmosphere: #285361;
+}
+
+html[data-theme="afterglow"] {
+  --background-primary: #2a2033;
+  --background-secondary: #3b2e46;
+  --accent-primary: #e9c5e3;
+  --accent-secondary: #f5c7ad;
+  --atmosphere: #59405f;
+}
+
+html[data-theme="harbour"] {
+  --background-primary: #1c293a;
+  --background-secondary: #2c3d50;
+  --accent-primary: #c0d7ed;
+  --accent-secondary: #f1d7ad;
+  --atmosphere: #40556a;
+}
+
+html[data-theme] body {
+  background-image: radial-gradient(
+    ellipse 70rem 32rem at 86% 0%,
+    var(--atmosphere),
+    transparent
+  );
+  background-repeat: no-repeat;
+}
+
+html[data-theme] .btn {
+  border-radius: 0.5rem;
+}
+
+html[data-theme] .site-footer {
+  background: var(--background-primary);
+}
+
+@media (forced-colors: active) {
+  html[data-theme] body {
+    background-image: none;
+  }
+}

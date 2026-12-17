@@ -21,6 +21,21 @@ async function renderLayout(
 }
 
 describe("BaseLayout", () => {
+  it.each([
+    ["/", "twilight"],
+    ["/about/", "dawn"],
+    ["/publications/", "astral"],
+    ["/projects", "ocean"],
+    ["/posts/", "afterglow"],
+    ["/blog/example/", "afterglow"],
+    ["/contact/", "harbour"],
+    ["/404", "twilight"],
+  ])("assigns the section palette for %s", async (path, theme) => {
+    const { doc } = await renderLayout(path);
+    expect(doc.documentElement.dataset.theme).toBe(theme);
+    expect(doc.querySelector('link[rel="icon"]')?.getAttribute("href")).toBe("/favicon.svg");
+  });
+
   it.each(["/404", "/404/"])("points the %s canonical at the built error page", async (path) => {
     const { doc } = await renderLayout(path);
     expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
