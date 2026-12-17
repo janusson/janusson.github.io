@@ -55,11 +55,7 @@ html[data-theme="harbour"] {
 }
 
 html[data-theme] body {
-  background-image: radial-gradient(
-    ellipse 70rem 32rem at 86% 0%,
-    var(--atmosphere),
-    transparent
-  );
+  background-image: radial-gradient(ellipse 70rem 32rem at 86% 0%, var(--atmosphere), transparent);
   background-repeat: no-repeat;
 }
 

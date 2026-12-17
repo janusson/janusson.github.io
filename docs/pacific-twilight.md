@@ -7,14 +7,14 @@ not the original generated bitmap.
 
 ## Section palettes
 
-| Section | Theme | Accent |
-| --- | --- | --- |
-| Home and fallback | Twilight | Peach and moonlight |
-| Experience | Dawn | Slate and warm stone |
-| Research | Astral | Indigo and starlight |
-| Projects | Ocean | Marine blue and sea glass |
-| Writing and articles | Afterglow | Plum and mauve |
-| Contact | Harbour | Blue-grey and pale gold |
+| Section              | Theme     | Accent                    |
+| -------------------- | --------- | ------------------------- |
+| Home and fallback    | Twilight  | Peach and moonlight       |
+| Experience           | Dawn      | Slate and warm stone      |
+| Research             | Astral    | Indigo and starlight      |
+| Projects             | Ocean     | Marine blue and sea glass |
+| Writing and articles | Afterglow | Plum and mauve            |
+| Contact              | Harbour   | Blue-grey and pale gold   |
 
 Keep the shared type system, content hierarchy, accessible navigation and identity.
 Use art as atmosphere, not as a background for dense prose. Maintain strong contrast,
