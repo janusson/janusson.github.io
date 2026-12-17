@@ -101,7 +101,7 @@ jobs:
       issues: write
     steps:
       - name: Post dated maintenance receipt
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           CHECK_RESULT: ${{ needs.checks.result }}
           REPOSITORY_HEALTH: ${{ needs.checks.outputs.repository_health }}
