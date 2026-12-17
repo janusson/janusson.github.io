@@ -258,7 +258,7 @@ try {
     "About preserves analytical capability without confidential details",
     /trace-element methods for high-purity materials/.test(laboratoryCopy) &&
       /capital proposal for ion chromatography and ICP-MS/.test(laboratoryCopy) &&
-      !/TMC Manufacturing|\$100,000|\$500,000/.test(laboratoryCopy),
+      !/\$\d[\d,]*|\bManufacturing\b/i.test(laboratoryCopy),
   );
 
   // The masthead reserves its own space above the content, and the menu

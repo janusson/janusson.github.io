@@ -61,7 +61,7 @@ test: $(STAMP)
 test-cov: $(STAMP)
 	$(NODE_BIN)/vitest run --coverage
 
-## build         Build the site (Astro + Pagefind)
+## build         Build the static site with Astro
 build: $(STAMP)
 	npm run build
 
@@ -84,7 +84,7 @@ audit-facts:
 verify-site:
 	node scripts/verify-site.mjs
 
-## responsive-check  Verify mobile layouts (grids, timeline, tabs) via headless Chromium
+## responsive-check  Verify responsive layouts and browser behavior via headless Chromium
 responsive-check: build
 	sh scripts/responsive-check.sh
 

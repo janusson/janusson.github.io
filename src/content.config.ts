@@ -9,13 +9,7 @@ const blog = defineCollection({
     .object({
       title: z.string(),
       date: z.date(),
-      /**
-       * Pagefind stores this list as one comma-delimited string (see
-       * src/pages/blog/[...slug].astro), so a comma inside a tag would split it.
-       */
-      tags: z
-        .array(z.string().refine((tag) => !tag.includes(","), "Tags must not contain commas"))
-        .default([]),
+      tags: z.array(z.string()).default([]),
       description: z.string().optional(),
       lastUpdated: z.date().optional(),
     })

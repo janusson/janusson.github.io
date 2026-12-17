@@ -3,10 +3,9 @@ import { runScript } from "./run-script.mjs";
 
 /**
  * `scripts/verify-site.mjs` is the CI gate that decides whether a build is
- * publishable: canonicals, link security, internal links, anchors, image
- * metadata, and Pagefind metadata. Nothing else tests it, so a change that
- * quietly stopped one of those checks would keep CI green. Each fixture is a
- * minimal valid build plus one mutation that must fail the gate.
+ * publishable: canonicals, link security, internal links, anchors, registered
+ * Billet URLs, retired profiles, résumé downloads, and image metadata. Each
+ * fixture is a minimal valid build plus one mutation that must fail the gate.
  */
 const ORIGIN = "https://ericjanusson.ca";
 
@@ -191,26 +190,117 @@ describe("verify-site", () => {
     expect(failures(result)[0]).toContain("external script src disallowed");
   });
 
-  it("rejects Pagefind metadata split across several children", () => {
+  it("accepts a valid fragment anchor on another page", () => {
     const result = runScript(
       "scripts/verify-site.mjs",
-      build({
-        body: '<div data-pagefind-meta="tags"><span>LOD</span><span>LOQ</span></div>',
-      }),
-    );
-
-    expect(result.status).toBe(1);
-    expect(failures(result)[0]).toContain('data-pagefind-meta="tags" splits into 2 children');
-  });
-
-  it("accepts Pagefind metadata that wraps a single child", () => {
-    const result = runScript(
-      "scripts/verify-site.mjs",
-      build({ body: '<h1 data-pagefind-meta="title"><span>A post</span></h1>' }),
+      build({ body: '<a href="/about/#top">Team</a>' }, { body: '<h2 id="top">About</h2>' }),
     );
 
     expect(result.stderr).toBe("");
     expect(result.status).toBe(0);
+  });
+
+  it("rejects a registered Billet URL whose canonical is wrong", () => {
+    const result = runScript(
+      "scripts/verify-site.mjs",
+      build(
+        {},
+        {},
+        {
+          "dist/billet/support/index.html": page({
+            canonical: `${ORIGIN}/support/`,
+            body: "<h1>Support</h1>",
+          }),
+        },
+      ),
+    );
+
+    expect(result.status).toBe(1);
+    expect(failures(result)).toContain(
+      `Registered Billet URL /billet/support/: canonical is ${ORIGIN}/support/`,
+    );
+  });
+
+  it("fails when generated HTML publishes the retired personal LinkedIn profile", () => {
+    const result = runScript(
+      "scripts/verify-site.mjs",
+      build({
+        body: '<script type="application/ld+json">{"sameAs":["https://www.linkedin.com/in/eric-janusson"]}</script>',
+      }),
+    );
+
+    expect(result.status).toBe(1);
+    expect(failures(result)).toContain("index.html: retired personal profile URL published");
+  });
+
+  it("fails when a non-HTML metadata file publishes the retired URL", () => {
+    const result = runScript(
+      "scripts/verify-site.mjs",
+      build(
+        {},
+        {},
+        {
+          "dist/sitemap-0.xml": `<urlset><url><loc>${ORIGIN}/</loc></url><url><loc>${ORIGIN}/about/</loc></url><!-- https://www.linkedin.com/in/eric-janusson --></urlset>`,
+        },
+      ),
+    );
+
+    expect(result.status).toBe(1);
+    expect(failures(result)).toContain("sitemap-0.xml: retired personal profile URL published");
+  });
+
+  it("accepts a linked résumé PDF that exists in dist/", () => {
+    const result = runScript(
+      "scripts/verify-site.mjs",
+      build(
+        {
+          body: '<a href="/assets/files/eric-janusson-resume.pdf" download="eric-janusson-resume.pdf">Download résumé (PDF)</a>',
+        },
+        {},
+        { "dist/assets/files/eric-janusson-resume.pdf": "%PDF-1.4\n" },
+      ),
+    );
+
+    expect(result.stderr).toBe("");
+    expect(result.status).toBe(0);
+  });
+
+  it("fails when a linked résumé PDF is missing from dist/", () => {
+    const result = runScript(
+      "scripts/verify-site.mjs",
+      build({
+        body: '<a href="/assets/files/eric-janusson-resume.pdf">Download résumé (PDF)</a>',
+      }),
+    );
+
+    expect(result.status).toBe(1);
+    expect(failures(result)).toContain(
+      '/: broken static asset href="/assets/files/eric-janusson-resume.pdf"',
+    );
+  });
+
+  it("stays valid when the résumé falls back to a pre-addressed email request", () => {
+    const result = runScript(
+      "scripts/verify-site.mjs",
+      build({
+        body: '<a href="mailto:eric@ericjanusson.ca?subject=R%C3%A9sum%C3%A9%20request">Request a résumé</a>',
+      }),
+    );
+
+    expect(result.stderr).toBe("");
+    expect(result.status).toBe(0);
+  });
+
+  it("fails when a card nests an anchor inside another anchor", () => {
+    const result = runScript(
+      "scripts/verify-site.mjs",
+      build({
+        body: '<a class="card" href="/"><span><a href="mailto:eric@ericjanusson.ca">eric@ericjanusson.ca</a></span></a>',
+      }),
+    );
+
+    expect(result.status).toBe(1);
+    expect(failures(result)).toContain("/: nested <a> elements break card layout");
   });
 
   it("rejects image metadata in public/assets/images", () => {
