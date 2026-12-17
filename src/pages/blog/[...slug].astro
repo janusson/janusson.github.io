@@ -18,10 +18,10 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} math={needsMath}>
-  <article data-pagefind-body>
+  <article>
     <header class="post-header">
-      <h1 data-pagefind-meta="title">{post.data.title}</h1>
-      <p class="post-meta" data-pagefind-meta="date">
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">
         {
           post.data.date.toLocaleDateString("en-CA", {
             year: "numeric",
@@ -34,17 +34,8 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
       {
         post.data.tags.length > 0 && (
           <div class="post-tags">
-            {/* Pagefind reads a meta element's raw text, so chips nested inside
-                it concatenate into one value ("LOD" + "LOQ" → "LODLOQ"). Keep
-                the indexed value flat and comma-separated; the visible chips are
-                excluded so the excerpt does not repeat the tags. */}
-            <span data-pagefind-meta="tags" hidden>
-              {post.data.tags.join(", ")}
-            </span>
             {post.data.tags.map((tag) => (
-              <span class="post-tag" data-pagefind-ignore>
-                {tag}
-              </span>
+              <span class="post-tag">{tag}</span>
             ))}
           </div>
         )

@@ -5,21 +5,17 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build",
     "preview": "astro preview",
     "audit": "node audit-facts.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.9",
     "@astrojs/mdx": "^7.0.8",
-    "@astrojs/react": "^6.0.6",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.12",
-    "d3": "^7.9.2",
     "katex": "^0.19.1",
     "mermaid": "^12.3.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "tailwindcss": "^4.3.5"
@@ -27,12 +23,9 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.5",
-    "@testing-library/dom": "^10.4.2",
-    "@types/d3": "^7.4.3",
     "@types/jsdom": "^30.0.0",
     "@vitest/coverage-v8": "^4.1.12",
     "jsdom": "^30.1.3",
-    "pagefind": "^1.6.0",
     "playwright-core": "^1.65.1",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^0.14.1",

@@ -26,20 +26,6 @@
   --reading-width: 46rem;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-
-  /* Compatibility for existing technical articles and embedded tools. */
-  --color-bg: var(--background-primary);
-  --color-sidebar: var(--background-secondary);
-  --color-sidebar-muted: var(--text-secondary);
-  --color-sidebar-text: var(--text-primary);
-  --color-accent: var(--accent-primary);
-  --color-link: var(--accent-primary);
-  --color-link-hover: var(--text-primary);
-  --color-text: var(--text-primary);
-  --color-heading: var(--text-primary);
-  --color-border: var(--border-subtle);
-  --color-card-bg: var(--background-secondary);
-  --color-body: var(--text-secondary);
 }
 
 *,

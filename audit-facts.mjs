@@ -140,7 +140,7 @@ function extractEmployment(text, file) {
   // Prose mentions: "University of Glasgow (2017 – 2021)" in case studies, etc.
   // Run on bold-stripped text so **Role | Employer (…)** bullets aren't double-counted.
   const proseRe =
-    /(University of Victoria|University of Glasgow|Delic Labs|TMC Manufacturing)\s*\((\d{4})\s*[–—-]\s*(\d{4}|present|now)\)/gi;
+    /(University of Victoria|University of Glasgow|Delic Labs)\s*\((\d{4})\s*[–—-]\s*(\d{4}|present|now)\)/gi;
   for (const m of text.replace(/\*\*[^*]*\*\*/g, " ").matchAll(proseRe)) {
     employment.push({
       employer: m[1],
