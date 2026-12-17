@@ -20,7 +20,7 @@ jobs:
     outputs:
       vulnerabilities: ${{ steps.audit.outputs.vulnerabilities }}
       live_probe: ${{ steps.live.outputs.state }}
-      build_probe: ${{ steps.build.outcome }}
+      repository_health: ${{ steps.repository.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,37 +31,52 @@ jobs:
         run: |
           npm ci
           touch node_modules/.install-stamp
-      - name: Run repository checks and static build
-        id: build
-        run: make check && npm run build
-      - name: Probe production HTTPS and recognizable content
+      - name: Run repository checks, static build, and site verification
+        id: repository
+        run: make verify
+      - name: Probe production HTTPS and expected content
         id: live
         if: always()
-        # The site sits behind Cloudflare, which challenges non-browser clients from
-        # datacenter ranges. A challenge means the edge is up but this probe cannot
-        # read the origin: report that as "blocked" (the receipt records it) instead
-        # of failing the ledger, while any other status still fails the run. A
-        # persistent "blocked" means CI never verified production — add a WAF rule
-        # exempting this probe, or check the site by hand each week.
+        # The site sits behind Cloudflare, which may challenge non-browser clients from
+        # datacenter ranges. Only a confirmed challenge (cf-mitigated: challenge) with
+        # 403/429 is classified as "blocked/unverified"; generic Cloudflare headers by
+        # themselves are not proof of a challenge. A blocked result means CI cannot
+        # verify production, not that production is healthy. Any other status,
+        # unexpected body, or DNS/TLS/transport failure must fail the ledger.
         run: |
+          set +e
           headers="$RUNNER_TEMP/homepage.headers"
           body="$RUNNER_TEMP/homepage.html"
           status=$(curl --silent --show-error --location --retry 2 --max-time 30 \
             --dump-header "$headers" --output "$body" --write-out "%{http_code}" \
-            "https://ericjanusson.ca/") || true
+            "https://ericjanusson.ca/")
+          curl_exit=$?
+          set -e
+          if [ "$curl_exit" -ne 0 ]; then
+            case "$curl_exit" in
+              6) reason="dns" ;;
+              35|51|53|54|58|59|60|64|66|77|80|82|83|90|91) reason="tls" ;;
+              *) reason="transport" ;;
+            esac
+            echo "::error::Production probe failed: curl exit $curl_exit ($reason)."
+            echo "state=failed ($reason; curl $curl_exit)" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
           status="${status:-000}"
           echo "Production probe: HTTP $status"
-          if [ "$status" = "200" ] && grep --ignore-case --quiet --fixed-strings "Eric" "$body"; then
+          if [ "$status" = "200" ] \
+            && grep --ignore-case --quiet --fixed-strings "Eric Janusson, PhD" "$body" \
+            && grep --ignore-case --quiet --fixed-strings "Analytical chemist and mass spectrometrist" "$body"; then
             echo "state=ok" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           if { [ "$status" = "403" ] || [ "$status" = "429" ]; } \
-            && grep --ignore-case --quiet --extended-regexp '^(server: *cloudflare|cf-ray:|cf-mitigated:)' "$headers"; then
-            echo "::warning::The Cloudflare edge answered HTTP $status to this automated client; production reachability is unverified and needs a manual check."
-            echo "state=blocked ($status)" >> "$GITHUB_OUTPUT"
+            && grep --ignore-case --quiet --extended-regexp '^cf-mitigated: *challenge([[:space:]]|$)' "$headers"; then
+            echo "::warning::The Cloudflare edge returned a confirmed challenge (HTTP $status); production reachability is unverified and needs a manual check."
+            echo "state=blocked ($status; confirmed challenge)" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          echo "::error::Production probe failed: HTTP $status without the expected content."
+          echo "::error::Production probe failed: HTTP $status with unexpected content or without a confirmed challenge."
           echo "state=failed ($status)" >> "$GITHUB_OUTPUT"
           exit 1
       - name: Capture dependency audit (report only; do not hide advisories)
@@ -89,25 +104,28 @@ jobs:
         uses: actions/github-script@v7
         env:
           CHECK_RESULT: ${{ needs.checks.result }}
-          BUILD_PROBE: ${{ needs.checks.outputs.build_probe }}
+          REPOSITORY_HEALTH: ${{ needs.checks.outputs.repository_health }}
           LIVE_PROBE: ${{ needs.checks.outputs.live_probe }}
           VULNERABILITIES: ${{ needs.checks.outputs.vulnerabilities }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           COMMIT_SHA: ${{ github.sha }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
         with:
           script: |
             const date = new Date().toISOString().slice(0, 10);
             const body = [
               `### Automated weekly maintenance — ${date}`,
               `- Site: https://ericjanusson.ca/`,
-              `- Checks job: ${process.env.CHECK_RESULT || 'unavailable'}`,
-              `- Build/tests: ${process.env.BUILD_PROBE || 'not run'}`,
-              `- Live HTTPS/content probe: ${process.env.LIVE_PROBE || 'not run'}`,
+              `- Repository health (${process.env.EVENT_NAME || 'unknown event'} on ${process.env.REF_NAME || 'unknown ref'}): checks job ${process.env.CHECK_RESULT || 'unavailable'}; repository verification (checks, static build, site verification): ${process.env.REPOSITORY_HEALTH || 'not run'}`,
+              `- Production reachability: ${process.env.LIVE_PROBE || 'not run'} (ok, blocked/unverified, or failed; distinct from repository health)`,
               `- npm audit: ${process.env.VULNERABILITIES || 'not available'} (findings need human triage)`,
               `- Main commit checked: \`${process.env.COMMIT_SHA}\``,
+              `- Workflow: ${process.env.WORKFLOW_NAME || 'Weekly maintenance check'}`,
               `- [Workflow evidence](${process.env.RUN_URL})`,
               '',
-              'Scope: automated build, npm audit, and HTTPS/content probe only. This does not independently verify TLS-chain details, every link, Dependabot PR compatibility, or production deployment SHA. No dependency changes or merges were performed.'
+              'Scope: repository verification (checks, static build and post-build site verification) is separate from production reachability. A blocked Cloudflare challenge means production reachability is unverified, not proven healthy. This does not independently verify TLS-chain details, every link, Dependabot PR compatibility, or production deployment SHA. No dependency changes or merges were performed.'
             ].join('\n');
             await github.rest.issues.createComment({
               ...context.repo,
