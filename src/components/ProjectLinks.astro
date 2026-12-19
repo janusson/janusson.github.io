@@ -12,9 +12,7 @@ const { project } = Astro.props;
     <ul aria-label={`${project.name} resources`}>
       {project.links.map(({ href, label }) => (
         <li>
-          <a href={href}>
-            {project.name} {label === "GitHub" ? "repository" : label.toLowerCase()}
-          </a>
+          <a href={href}>{label}</a>
         </li>
       ))}
     </ul>

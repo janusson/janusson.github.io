@@ -2,115 +2,78 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MassflowEvidence from "../components/MassflowEvidence.astro";
 import ProjectLinks from "../components/ProjectLinks.astro";
-import { contactLinks, featuredProjects } from "../data/projects";
+import { contactLinks, publicProjects } from "../data/projects";
 
 const email = contactLinks.find((link) => link.label === "Email")!;
-const evidence = [
-  "Analytical method development and validation",
-  "ICP-MS and trace-element analysis",
-  "LC-MS/MS and high-resolution MS",
-  "Instrument specification and commissioning",
-  "QA/QC and ISO/IEC 17025-aligned procedures",
-  "Laboratory technical leadership",
-];
 ---
 
 <BaseLayout
-  title="Eric Janusson, PhD · Analytical Chemistry and Mass Spectrometry"
-  description="Analytical scientist and mass spectrometrist in British Columbia. Analytical method development, laboratory operations, published research, and scientific software."
+  title="Eric Janusson, PhD · Analytical chemist, mass spectrometrist, software developer"
+  description="Analytical chemist, mass spectrometrist and software developer in British Columbia. Selected publications and scientific software for mass spectrometry and chromatography."
 >
   <section class="hero" aria-labelledby="intro">
     <div>
       <p class="metadata">British Columbia, Canada</p>
       <h1 id="intro">Eric Janusson, PhD</h1>
-      <p class="hero-role">Analytical chemist and mass spectrometrist</p>
-      <p>
-        I develop and validate analytical methods, lead laboratory programmes, and advance mass
-        spectrometry capabilities. I also build scientific software to make analytical data easier
-        to interpret and reproduce.
-      </p>
-      <div class="actions">
-        <a href="#contact" class="btn btn--primary">Discuss an opportunity</a>
-        <a href="/about/#laboratory-work" class="btn">Review laboratory experience</a>
-      </div>
+      <p class="hero-role">Analytical chemist, mass spectrometrist, software developer</p>
     </div>
-    <img
-      class="portrait"
-      src="/assets/images/eric-janusson.jpg"
-      alt="Portrait of Eric Janusson"
-      width="512"
-      height="512"
-      decoding="async"
-    />
-  </section>
-
-  <section class="evidence" id="capabilities" aria-labelledby="evidence-title">
-    <h2 id="evidence-title">Areas of practice</h2>
-    <ul>{evidence.map((item) => <li>{item}</li>)}</ul>
-  </section>
-
-  <section class="band" id="measurement" aria-labelledby="outcomes-heading">
-    <h2 id="outcomes-heading">Selected scientific work</h2>
-    <div class="outcomes">
-      <article class="lead-outcome">
-        <p class="metadata">Trace-element analysis</p>
-        <h3>Moved trace-element testing in-house</h3>
-        <p>
-          Developed and validated trace-element methods for high-purity materials, bringing
-          previously outsourced testing into a regulated laboratory.
-        </p>
-        <a href="/about/#laboratory-work">Laboratory and quality experience</a>
-      </article>
-      <div>
-        <article class="minor-outcome">
-          <p class="metadata">Analytical instrumentation</p>
-          <h3>Built analytical laboratory capability</h3>
-          <p>
-            Prepared a capital proposal for ion chromatography and ICP-MS, and worked with the
-            vendor to commission the ICP-MS.
-          </p>
-          <a href="/about/#laboratory-work">Laboratory experience</a>
-        </article>
-        <article class="minor-outcome">
-          <p class="metadata">Untargeted LC-MS/MS</p>
-          <h3>Developed a reproducible MS/MS workflow</h3>
-          <p>
-            Wrote a Python workflow that processed <strong>more than 9,500 MS/MS spectra</strong> from
-            botanical, fungal, and pharmaceutical samples and generated candidate annotations.
-          </p>
-          <a href="/about/#laboratory-work">Analytical workflow experience</a>
-        </article>
-      </div>
+    <div class="hero-visual">
+      <img
+        class="portrait"
+        src="/assets/images/eric-janusson.jpg"
+        alt="Portrait of Eric Janusson"
+        width="512"
+        height="512"
+        decoding="async"
+      />
     </div>
   </section>
 
   <section class="band" id="research" aria-labelledby="research-title">
     <div class="section-heading">
       <h2 id="research-title">Selected research</h2>
-      <a href="/publications/">All research and publications <span aria-hidden="true">→</span></a>
+      <a href="/publications/">All publications <span aria-hidden="true">→</span></a>
     </div>
-    <div class="research-grid">
+    <div class="research-list">
       <article>
-        <p class="metadata">Reaction monitoring · University of Victoria</p>
-        <h3>What happens as a palladium precatalyst activates?</h3>
-        <p>
-          We used pressurized sample infusion and electrospray mass spectrometry to follow charged
-          species in real time, with UV–Vis tracking the neutral precatalyst. Dibenzylideneacetone
-          stayed bound to palladium under most of the conditions tested.
+        <p class="metadata">University of Victoria · PhD research</p>
+        <h3>Palladium precatalyst activation</h3>
+        <p class="research-subtitle">
+          Real-time reaction monitoring using electrospray mass spectrometry and UV–Vis
+          spectroscopy.
         </p>
-        <a href="https://doi.org/10.1039/C6CC08824D">Read the palladium precatalyst paper</a>
+        <p class="publication-detail">
+          Eric Janusson, Harmen S. Zijlstra, Peter P. T. Nguyen, Landon MacGillivray, Julio
+          Martelino, J. Scott McIndoe. <cite>Chemical Communications</cite> 53(5), 854–856 (2017).
+        </p>
+        <p>
+          Pressurized sample infusion and electrospray mass spectrometry followed charged species in
+          real time, with UV–Vis tracking the neutral precatalyst. Dibenzylideneacetone stayed bound
+          to palladium under most of the conditions tested.
+        </p>
+        <p class="work-links">
+          <a href="https://doi.org/10.1039/C6CC08824D">Read the paper (DOI)</a>
+        </p>
       </article>
       <article>
-        <p class="metadata">Ion mobility · University of Glasgow</p>
-        <h3>Can a sugar steer metal-oxide cluster assembly?</h3>
-        <p>
-          We compared fructose and glucose as reducing agents using travelling-wave ion mobility and
-          high-resolution mass spectrometry. Fructose favoured the reduced Wells–Dawson gamma isomer
-          under the conditions tested.
+        <p class="metadata">University of Glasgow · Postdoctoral research</p>
+        <h3>Metal-oxide cluster assembly</h3>
+        <p class="research-subtitle">
+          Travelling-wave ion mobility and high-resolution mass spectrometry of polyoxometalates.
         </p>
-        <a href="https://pubs.rsc.org/en/content/articlelanding/2019/cc/c9cc02361e"
-          >Read the cluster chemistry paper</a
-        >
+        <p class="publication-detail">
+          Eric Janusson, Noël de Kler, Laia Vilà-Nadal, De-Liang Long, Leroy Cronin.
+          <cite>Chemical Communications</cite> 55(41), 5797–5800 (2019).
+        </p>
+        <p>
+          Fructose and glucose were compared as reducing agents in polyoxometalate synthesis.
+          Fructose favoured the Wells–Dawson gamma isomer under the conditions tested.
+        </p>
+        <p class="work-links">
+          <a href="https://doi.org/10.1039/c9cc02361e">Read the paper (DOI)</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://eprints.gla.ac.uk/186345/">Open-access manuscript</a>
+        </p>
       </article>
     </div>
   </section>
@@ -118,50 +81,82 @@ const evidence = [
   <section class="band" id="work" aria-labelledby="software-title">
     <div class="section-heading">
       <h2 id="software-title">Scientific software</h2>
-      <a href="/projects/">All projects <span aria-hidden="true">→</span></a>
+      <a href="/projects/">All software <span aria-hidden="true">→</span></a>
     </div>
     <div class="project-list">
       {
-        featuredProjects.map((project) => (
+        publicProjects.map((project) => (
           <article class="project-row" id={project.slug === "msmcp" ? "ai" : undefined}>
             <div>
-              <p class:list={["metadata", "status", project.visibility]}>{project.status}</p>
+              <p class="metadata">{project.status}</p>
               <h3>
                 <a href={`/projects/#${project.slug}`}>{project.name}</a>
               </h3>
-              <p>{project.tagline}</p>
             </div>
             <div>
-              <p>
-                {project.problem} {project.approach}
-              </p>
+              <p>{project.tagline}</p>
               <ProjectLinks project={project} />
             </div>
           </article>
         ))
       }
     </div>
-    <h3 class="evidence-heading">MassFlow on its tutorial data</h3>
-    <MassflowEvidence show={["spectrum"]} />
+    <div class="tutorial-example">
+      <h3>MassFlow tutorial spectra</h3>
+      <MassflowEvidence show={["spectrum"]} />
+    </div>
+  </section>
+
+  <section class="band" id="experience" aria-labelledby="experience-title">
+    <!-- Preserve inbound anchors from the former homepage sections. -->
+    <span id="measurement"></span>
+    <span id="capabilities"></span>
+    <span id="outcomes-heading"></span>
+    <span id="evidence-title"></span>
+    <div class="section-heading">
+      <h2 id="experience-title">Experience</h2>
+      <a href="/about/">Experience and methods <span aria-hidden="true">→</span></a>
+    </div>
+    <ol class="chronology">
+      <li>
+        <span class="chronology-date">2024–2026</span>
+        <span>
+          <a href="/about/#regulated-laboratory"
+            >Analytical Development &amp; Laboratory Operations</a
+          >, regulated laboratory
+        </span>
+      </li>
+      <li>
+        <span class="chronology-date">2021–2023</span>
+        <span><a href="/about/#delic-labs">Lead Chemist</a>, Delic Labs</span>
+      </li>
+      <li>
+        <span class="chronology-date">2017–2019</span>
+        <span>
+          <a href="/about/#university-of-glasgow">Postdoctoral Research Associate</a>, University of
+          Glasgow
+        </span>
+      </li>
+      <li>
+        <span class="chronology-date">2012–2017</span>
+        <span>
+          <a href="/about/#university-of-victoria">PhD Researcher</a>, University of Victoria
+        </span>
+      </li>
+    </ol>
   </section>
 
   <section class="band contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Discuss a role or collaboration</h2>
-    <p>
-      I’m open to senior roles in analytical science, mass spectrometry, CMC analytical development,
-      laboratory leadership, and scientific computing, and to research collaborations.
-    </p>
-    <div class="actions">
-      <a class="btn btn--primary" href={email.href}>Email {email.value}</a>
-      <a class="btn" href="/contact/">Other ways to reach me</a>
-    </div>
+    <h2 id="contact-title">Contact</h2>
+    <p><a href={email.href}>{email.value}</a></p>
+    <p><a href="/contact/">Contact details and résumé</a></p>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-5);
   }
@@ -169,47 +164,33 @@ const evidence = [
     margin-block: var(--space-1) var(--space-2);
   }
   .hero-role {
+    max-width: 32ch;
     font-size: clamp(1.2rem, 3vw, 1.55rem);
+    line-height: 1.35;
     font-weight: 600;
     color: var(--text-primary);
   }
+  .hero-visual {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 100%;
+    min-width: 0;
+    min-height: 19rem;
+    aspect-ratio: 5 / 4;
+    padding: var(--space-2);
+    background: var(--background-secondary) url("/assets/images/pacific-twilight.svg") center /
+      cover no-repeat;
+    border: 1px solid var(--border-subtle);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
   .portrait {
-    width: min(100%, 17rem);
+    width: min(35%, 8rem);
     aspect-ratio: 1;
     object-fit: cover;
-    justify-self: end;
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1);
-    margin-top: var(--space-3);
-  }
-  .evidence {
-    margin-top: var(--space-5);
-    background: var(--background-secondary);
-    padding: var(--space-3);
-    border-block: 1px solid var(--border-subtle);
-  }
-  .evidence h2 {
-    margin: 0 0 var(--space-2);
-    font-size: 1rem;
-  }
-  .evidence ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-1) var(--space-3);
-  }
-  .evidence ul {
-    padding: 0;
-    list-style: none;
-    margin: 0;
-    font-size: 0.9375rem;
-  }
-  .evidence li {
-    margin: 0;
+    border: 2px solid var(--text-primary);
+    border-radius: 50%;
   }
   .band {
     margin-top: clamp(var(--space-5), 7vw, var(--space-8));
@@ -217,31 +198,10 @@ const evidence = [
     border-top: 1px solid var(--border-subtle);
   }
   .band h2,
-  .outcomes h3,
+  .research-list h3,
   .project-row h3,
-  .research-grid h3 {
+  .tutorial-example h3 {
     margin-top: 0;
-  }
-  .outcomes,
-  .research-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-    gap: var(--space-4);
-  }
-  .lead-outcome {
-    padding: var(--space-3);
-    border-inline-start: 3px solid var(--accent-secondary);
-    background: var(--background-secondary);
-  }
-  .lead-outcome h3 {
-    font-size: clamp(1.35rem, 3vw, 1.85rem);
-  }
-  .minor-outcome + .minor-outcome {
-    padding-top: var(--space-2);
-    border-top: 1px solid var(--border-subtle);
-  }
-  .evidence-heading {
-    margin-top: var(--space-4);
   }
   .section-heading {
     display: flex;
@@ -252,12 +212,46 @@ const evidence = [
     margin-bottom: var(--space-2);
   }
   .section-heading a,
-  .research-grid a,
-  .lead-outcome a,
-  .minor-outcome a {
+  .work-links a,
+  .research-list a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+  .research-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .research-list article {
+    display: flex;
+    flex-direction: column;
+  }
+  .research-list h3 {
+    margin-block: var(--space-1) var(--space-1);
+    font-size: 1.35rem;
+  }
+  .research-subtitle {
+    margin-bottom: var(--space-2);
+    color: var(--text-primary);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .publication-detail {
+    margin-bottom: var(--space-2);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .publication-detail cite {
+    font-style: italic;
+  }
+  .work-links {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding-top: var(--space-1);
+  }
+  .work-links span {
+    color: var(--text-secondary);
   }
   .project-row {
     display: grid;
@@ -269,28 +263,61 @@ const evidence = [
   .project-row:last-child {
     border-bottom: 1px solid var(--border-subtle);
   }
-  .status.public {
-    color: var(--status-public);
+  .project-row h3 {
+    margin-block: var(--space-1) 0;
   }
-  .status.proprietary {
-    color: var(--status-private);
+  .project-row h3 a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .project-row h3 a:hover {
+    text-decoration: underline;
+  }
+  .project-row p {
+    margin-bottom: var(--space-1);
+  }
+  .tutorial-example {
+    margin-top: var(--space-4);
+  }
+  .chronology {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chronology li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .chronology-date {
+    font: 0.875rem/1.7 var(--font-mono);
+    color: var(--accent-secondary);
+  }
+  .contact p {
+    margin-bottom: var(--space-1);
   }
   @media (max-width: 43rem) {
     .hero,
-    .outcomes,
-    .research-grid,
+    .research-list,
     .project-row {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-3);
     }
-    .portrait {
-      justify-self: start;
-      width: 9rem;
+    .hero-visual {
+      min-height: 12rem;
+      aspect-ratio: 16 / 9;
     }
-    .evidence ul {
-      grid-template-columns: 1fr;
+    .portrait {
+      width: min(35%, 7rem);
     }
     .project-row {
+      gap: 0;
+    }
+    .chronology li {
+      grid-template-columns: minmax(0, 1fr);
       gap: 0;
     }
   }

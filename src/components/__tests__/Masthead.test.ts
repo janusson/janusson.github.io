@@ -5,8 +5,8 @@ import Masthead from "../Masthead.astro";
 
 const NAV_LINKS = [
   { label: "Experience", href: "/about/" },
-  { label: "Projects", href: "/projects/" },
-  { label: "Research", href: "/publications/" },
+  { label: "Publications", href: "/publications/" },
+  { label: "Software", href: "/projects/" },
   { label: "Writing", href: "/posts/" },
   { label: "Contact", href: "/contact/" },
 ] as const;

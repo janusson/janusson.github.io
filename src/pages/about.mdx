@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/BaseLayout.astro
 title: Experience
-description: Professional experience of Eric Janusson, PhD, in analytical method development, mass spectrometry, laboratory operations, and scientific software.
+description: Experience of Eric Janusson, PhD, in analytical chemistry, mass spectrometry, laboratory operations, and scientific software.
 ---
 
 import register from "../../claim-register.json";
@@ -9,25 +9,9 @@ import ResumeLink from "../components/ResumeLink.astro";
 
 # Experience
 
-I'm an analytical chemist and mass spectrometrist based in British Columbia, with a PhD in analytical
-chemistry. I develop and validate analytical methods, specify and commission instruments, and lead
-laboratory programmes. I have led analytical development in a GMP-regulated operation and an
-ISO/IEC 17025-aligned laboratory. Scientific software complements my experimental work.
-
-**Roles I'm targeting:** senior analytical scientist, analytical development and CMC, mass
-spectrometry, laboratory leadership, and scientific software. See [Contact](/contact/) for
-availability.
-
 <p>
   <ResumeLink />
 </p>
-
-## Capabilities
-
-My laboratory practice spans inorganic trace-element analysis, ICP-MS, ICP-OES, untargeted LC-MS/MS,
-method development and validation, and instrument specification and commissioning. I write QA/QC
-procedures that connect sample preparation, measurements, and review, and provide technical guidance
-to chemistry and engineering teams.
 
 ## Professional chronology
 
@@ -36,64 +20,103 @@ to chemistry and engineering teams.
 3. **Postdoctoral Research Associate | University of Glasgow (2017 – 2019)** — ion mobility and high-resolution mass spectrometry of polyoxometalate assembly.
 4. **PhD Researcher | University of Victoria (2012 – 2017)** — electrospray fundamentals and real-time reaction monitoring.
 
+## Selected work
+
+<span id="measurement"></span>
+
+<h3 id="trace-element-methods">Trace-element methods</h3>
+
+Developed and validated trace-element methods for high-purity materials, bringing tests previously
+outsourced into the regulated laboratory.
+
+<h3 id="instrument-commissioning">Instrument specification and commissioning</h3>
+
+Wrote a capital proposal for ion chromatography and ICP-MS and worked with the vendor to commission
+the ICP-MS.
+
+<h3 id="msms-workflow">Untargeted LC-MS/MS workflow</h3>
+
+Wrote a Python workflow to process untargeted LC-MS/MS data from botanical, fungal, and
+pharmaceutical samples and generate candidate annotations. The workflow processed more than 9,500
+MS/MS spectra.
+
 ## Laboratory and quality experience
 
 <span id="laboratory-work"></span>
 
+<span id="regulated-laboratory"></span>
+
 - **Analytical development and laboratory operations | Regulated laboratory (2024 – 2026)**
 
-  - As acting technical lead, managed the analytical programme and owned its QA/QC procedures.
-  - Developed and validated trace-element methods for high-purity materials.
-  - Established in-house analytical capability for tests previously outsourced.
+  - Acted as technical lead for the analytical programme and maintained its QA/QC procedures.
+  - Developed and validated trace-element methods for high-purity materials, bringing tests
+    previously outsourced into the laboratory.
   - Wrote a capital proposal for ion chromatography and ICP-MS.
   - Worked with the vendor to commission the ICP-MS.
 
   _Responsibilities:_ GMP batch review, deviation investigations, the stability programme, and
   mentoring across chemistry and engineering teams.
 
+<span id="delic-labs"></span>
+
 - **Lead Chemist | Delic Labs (2021 – 2023)**
 
   - Commissioned a federally authorized analytical laboratory and launched its external-client
     analytical services.
   - Wrote quality documentation aligned with ISO/IEC 17025 and validated analytical methods.
-  - Used untargeted LC-MS/MS to profile complex samples.
-  - Developed a Python workflow to process untargeted LC-MS/MS data from botanical, fungal, and
-    pharmaceutical samples and generate candidate annotations. The workflow processed more than 9,500
-    MS/MS spectra.
+  - Used untargeted LC-MS/MS to profile botanical, fungal, and pharmaceutical samples.
+  - Developed a Python workflow to process untargeted LC-MS/MS data and generate candidate
+    annotations. The workflow processed more than 9,500 MS/MS spectra.
 
 ## Research background
 
+<span id="university-of-glasgow"></span>
+
 - **Postdoctoral Research Associate | University of Glasgow (2017 – 2019)**
 
-  - Used travelling-wave ion mobility and high-resolution mass spectrometry to study how
-    polyoxometalate clusters assemble.
-  - Compared fructose and glucose as reducing agents. Fructose favoured one Wells–Dawson isomer under
-    the conditions tested.
+  - Used travelling-wave ion mobility and high-resolution mass spectrometry to study polyoxometalate
+    cluster assembly.
+  - Compared fructose and glucose as reducing agents; fructose favoured the Wells–Dawson gamma
+    isomer under the conditions tested.
   - Wrote Python scripts to process the mass spectrometry data.
-  - [Read the cluster chemistry paper](https://eprints.gla.ac.uk/186345/).
+  - [Open-access manuscript](https://eprints.gla.ac.uk/186345/) ·
+    [DOI](https://doi.org/10.1039/c9cc02361e)
+
+<span id="university-of-victoria"></span>
 
 - **PhD Researcher | University of Victoria (2012 – 2017)**
 
-  - Studied how solvent composition and the position of the electrospray emitter affect ion signals.
-  - Developed methods to monitor reactions by mass spectrometry in real time for my dissertation. This work later supported step-by-step observation of a catalytic amination.
-  - In one study, used pressurized sample infusion to follow charged species as phosphine ligands
-    activated a palladium precatalyst. UV–Vis tracked the neutral precatalyst.
-  - [Read the palladium paper](https://pubs.rsc.org/en/content/articlelanding/2017/cc/c6cc08824d).
+  - Studied how solvent composition and the position of the electrospray emitter affect ion
+    signals.
+  - Developed methods to monitor reactions by mass spectrometry in real time for my dissertation.
+    This work later supported step-by-step observation of a
+    [catalytic amination](https://doi.org/10.1039/c9cc05076k).
+  - Used pressurized sample infusion to follow charged species as phosphine ligands activated a
+    palladium precatalyst, while UV–Vis tracked the neutral precatalyst.
+  - [Palladium precatalyst paper](https://doi.org/10.1039/C6CC08824D) ·
+    [PhD dissertation](https://dspace.library.uvic.ca/bitstreams/1a891d8d-4f73-4de7-b36e-bb8b1f9f97ac/download)
 
-[See my publications](/publications/).
+Complete list: [Publications](/publications/).
 
-## Complementary scientific software
+## Scientific software
 
-- **MassFlow** (open source, MIT). I maintain this tool for local MS/MS library searches. It ranks
-  candidate annotations by spectral similarity and writes a provenance file for each run.
-  [GitHub](https://github.com/janusson/MassFlow)
-- **MSMCP** (open source, MIT). I maintain this server for mass spectrometry checks, spectrum
-  comparison, and library search from MCP clients. Computations run locally on your data.
-  [Website](https://msmcp.dev/) · [Source](https://github.com/janusson/MSMCP)
+<span id="complementary-scientific-software"></span>
 
-[See the projects](/projects/).
+- **MSMCP** (MIT; released on PyPI). Connects mass spectrometry data to AI tools.
+  [Source code](https://github.com/janusson/MSMCP) · [Documentation](https://msmcp.dev/) ·
+  [PyPI package](https://pypi.org/project/msmcp/)
+- **MassFlow** (MIT; exploratory alpha). Local MS/MS spectral library searching and candidate
+  annotation. [Source code](https://github.com/janusson/MassFlow) ·
+  [Documentation](https://ericjanusson.ca/MassFlow/) ·
+  [Quickstart](https://github.com/janusson/MassFlow/blob/main/docs/getting-started/quickstart.md)
+- **ChromaMCP** (MIT; unreleased implementation). Local MCP server for mzML chromatograms and
+  chromatographic QC. [Source and documentation](https://github.com/janusson/ChromaMCP)
+
+[Software and documentation](/projects/).
 
 ## Selected instruments and methods
+
+<span id="capabilities"></span>
 
 <details>
   <summary>Hands-on instruments and platforms</summary>
