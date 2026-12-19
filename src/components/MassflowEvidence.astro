@@ -45,6 +45,7 @@ const escapeHtml = (text: string) =>
         <figure>
           <pre
             tabindex="0"
+            role="region"
             aria-label="MassFlow terminal session transcript"
             set:html={`<code>${escapeHtml(session.trimEnd())}</code>`}
           />
