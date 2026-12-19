@@ -44,8 +44,6 @@ export interface Project {
   meta: { label: string; value: string }[];
   links: ProjectLink[];
   featured: boolean;
-  /** Section of the public project catalogue. */
-  category?: "mass-spectrometry" | "other";
 }
 
 export const projects: Project[] = [
@@ -143,40 +141,6 @@ export const projects: Project[] = [
       { label: "License", value: "Proprietary" },
     ],
     links: [],
-    featured: false,
-  },
-  {
-    slug: "pysharpe",
-    category: "other",
-    name: "PySharpe",
-    visibility: "public",
-    status: "Open source · MIT",
-    workflow: {
-      audience:
-        "Individual investors comparing portfolio strategies under Canadian account assumptions.",
-      input: "Historical market data and portfolio, contribution, and account assumptions.",
-      output: "Backtests, dashboards, and CSV exports.",
-      connection:
-        "An exploratory project applying reproducible Python workflows to quantitative finance.",
-    },
-    tagline: "Compare portfolio strategies under Canadian account and tax assumptions.",
-    description:
-      "PySharpe is a Python command-line tool and Streamlit app for portfolio optimization, backtesting, and dollar-cost averaging. You can model Canadian account types, withholding taxes, and currency conversion costs, then inspect the results or export them to CSV.",
-    problem:
-      "Comparing portfolio strategies across notebooks makes assumptions and results hard to reproduce.",
-    approach:
-      "Keep research and execution inputs explicit. The buy-only planner consumes saved target weights, latest prices and holdings. It allocates new cash across underweight positions and rounds down to whole shares.",
-    limits:
-      "The offline example checks an allocation rule with supplied weights and prices. It cannot establish optimality or future performance. Backtests depend on their data and account assumptions.",
-    verification:
-      "The offline example runs the CLI with fictional holdings, prices and target weights. A separate exact-fraction calculation checks the inputs, scores, whole-share orders and conservation of cash.",
-    tech: ["Python", "Optimization", "Backtesting", "Streamlit"],
-    meta: [
-      { label: "Stack", value: "Python · Streamlit" },
-      { label: "Domain", value: "Quantitative Finance" },
-      { label: "License", value: "MIT" },
-    ],
-    links: [{ label: "GitHub", href: "https://github.com/janusson/PySharpe", external: true }],
     featured: false,
   },
 ];
