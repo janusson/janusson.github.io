@@ -1,12 +1,9 @@
 import type { IconName } from "./icons";
 
 /**
- * Shared content for the portfolio: featured projects, case studies,
- * "What I Work On" domains, and primary contact links.
- *
- * Single source of truth for portfolio content — project entries,
- * "What I Work On" domains, and contact links — so copy and links stay
- * consistent site-wide.
+ * Shared content for the site: project records, domains, and primary contact
+ * links. Project copy and links stay consistent across the homepage and
+ * Software page.
  */
 
 export interface ProjectLink {
@@ -61,7 +58,7 @@ export const projects: Project[] = [
       connection:
         "Makes mass spectrometry calculations and their provenance available to compatible clients.",
     },
-    tagline: "Mass spectrometry data tools for MCP-compatible clients.",
+    tagline: "Connects mass spectrometry data to AI tools.",
     description:
       "MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, spectrum comparison, and similarity-ranked library search. It runs locally and passes server-side data references, so peak arrays stay out of model context.",
     problem:
@@ -79,8 +76,14 @@ export const projects: Project[] = [
       { label: "License", value: "MIT" },
     ],
     links: [
-      { label: "Website", href: "https://msmcp.dev/", external: true },
-      { label: "Source", href: "https://github.com/janusson/MSMCP", external: true },
+      { label: "Source code", href: "https://github.com/janusson/MSMCP", external: true },
+      { label: "Documentation", href: "https://msmcp.dev/", external: true },
+      { label: "PyPI package", href: "https://pypi.org/project/msmcp/", external: true },
+      {
+        label: "Offline workflows",
+        href: "https://github.com/janusson/MSMCP/tree/4695f3de63d358ccd3645b9df644ca4f4e0a792d/examples",
+        external: true,
+      },
     ],
     featured: true,
   },
@@ -96,7 +99,7 @@ export const projects: Project[] = [
       connection:
         "Extends the reproducible spectral-processing approach used in untargeted MS/MS profiling.",
     },
-    tagline: "Local MS/MS library search and candidate annotation.",
+    tagline: "Local MS/MS spectral library searching and candidate annotation.",
     description:
       "MassFlow searches MS/MS spectra in mzML, mzXML, or MGF files against local MSP or SQLite libraries. It ranks candidate annotations by spectral similarity, exports CSV results, and writes a provenance file for each input.",
     problem:
@@ -114,8 +117,59 @@ export const projects: Project[] = [
       { label: "License", value: "MIT" },
     ],
     links: [
+      { label: "Source code", href: "https://github.com/janusson/MassFlow", external: true },
       { label: "Documentation", href: "https://ericjanusson.ca/MassFlow/", external: true },
-      { label: "GitHub", href: "https://github.com/janusson/MassFlow", external: true },
+      {
+        label: "Quickstart",
+        href: "https://github.com/janusson/MassFlow/blob/main/docs/getting-started/quickstart.md",
+        external: true,
+      },
+      {
+        label: "Tutorial data",
+        href: "https://github.com/janusson/MassFlow/tree/a47feb7/tutorial",
+        external: true,
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: "chromamcp",
+    name: "ChromaMCP",
+    visibility: "public",
+    status: "Unreleased implementation · MIT",
+    workflow: {
+      audience:
+        "Laboratories and developers using MCP-compatible clients for chromatographic review.",
+      input:
+        "mzML TIC, XIC or BPC channels, laboratory-supplied criteria, and explicit injection or QC sequences.",
+      output:
+        "Chromatographic metrics, suitability assessments, sequence verdicts and longitudinal QC results with provenance.",
+      connection:
+        "Connects chromatographic data and evaluation criteria to MCP-compatible clients.",
+    },
+    tagline: "Local MCP server for mzML chromatograms and chromatographic QC.",
+    description:
+      "ChromaMCP is an unreleased local MCP server for chromatographic data. It reads inline TIC, XIC and BPC channels from mzML, calculates peak geometry and suitability metrics from laboratory-supplied criteria, evaluates specified injection sequences, and computes bounded longitudinal QC records with provenance.",
+    problem:
+      "Chromatographic review depends on defined peak metrics, acceptance criteria, injection windows and historical limits that stay tied to the source data.",
+    approach:
+      "The server reads mzML channels, calculates documented peak and suitability metrics against supplied criteria, and evaluates specified injection sequences and longitudinal QC records over stdio. Criteria are supplied as strict YAML with no default acceptance limits; indexedmzML, vendor formats and unimplemented features are refused.",
+    limits:
+      "No package or tag has been published. IndexedmzML and vendor formats are refused. It is not instrument control or automated corrective-action software, and fitness for regulated decisions or established method performance is not claimed.",
+    verification:
+      "Repository tests use deterministic synthetic chromatograms with analytic expectations, independent numerical checks and an over-the-wire MCP workflow suite. Experimental qualification records are kept outside the repository.",
+    tech: ["Python", "MCP", "mzML", "Chromatography"],
+    meta: [
+      { label: "Stack", value: "Python · MCP" },
+      { label: "Domain", value: "Chromatography" },
+      { label: "License", value: "MIT" },
+    ],
+    links: [
+      {
+        label: "Source and documentation",
+        href: "https://github.com/janusson/ChromaMCP",
+        external: true,
+      },
     ],
     featured: true,
   },
@@ -124,9 +178,9 @@ export const projects: Project[] = [
     name: "MassPilot",
     visibility: "proprietary",
     status: "Proprietary · In development",
-    tagline: "Review the evidence behind LC-HRMS annotations.",
+    tagline: "Review the chemical and spectral consistency of LC-HRMS annotations.",
     description:
-      "I am developing MassPilot for scientists reviewing LC-HRMS compound annotations. It helps reviewers inspect the evidence for a proposed assignment and document what needs a closer look.",
+      "MassPilot is an in-development tool for reviewing LC-HRMS compound annotations. Reviewers can inspect the chemical and spectral consistency behind a proposed assignment and record what needs a closer look.",
     problem:
       "Annotation tables summarize proposed assignments. Reviewing them requires examining the chemical and spectral consistency behind each assignment.",
     approach:
@@ -137,7 +191,7 @@ export const projects: Project[] = [
       "Private development project. Analytical consistency alone cannot establish compound identity.",
     tech: ["LC-HRMS", "QA Review"],
     meta: [
-      { label: "Domain", value: "LC-HRMS Evidence Review" },
+      { label: "Domain", value: "LC-HRMS Annotation Review" },
       { label: "License", value: "Proprietary" },
     ],
     links: [],
@@ -145,6 +199,7 @@ export const projects: Project[] = [
   },
 ];
 
+export const publicProjects = projects.filter((project) => project.visibility === "public");
 export const featuredProjects = projects.filter((project) => project.featured);
 
 export interface Domain {

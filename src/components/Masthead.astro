@@ -1,8 +1,8 @@
 ---
 const links = [
   { href: "/about/", label: "Experience" },
-  { href: "/projects/", label: "Projects" },
-  { href: "/publications/", label: "Research" },
+  { href: "/publications/", label: "Publications" },
+  { href: "/projects/", label: "Software" },
   { href: "/posts/", label: "Writing" },
   { href: "/contact/", label: "Contact" },
 ];
@@ -15,7 +15,6 @@ const currentPage = (href: string) =>
   <div class="page-width masthead-inner">
     <div class="identity">
       <a href="/" aria-current={currentPage("/")}>Eric Janusson, PhD</a>
-      <p>Analytical chemistry · mass spectrometry · scientific software</p>
     </div>
     <button
       type="button"
@@ -30,11 +29,7 @@ const currentPage = (href: string) =>
     <nav class="desktop-nav" aria-label="Primary">
       {
         links.map(({ href, label }) => (
-          <a
-            href={href}
-            aria-current={currentPage(href)}
-            class:list={{ "contact-action": label === "Contact" }}
-          >
+          <a href={href} aria-current={currentPage(href)}>
             {label}
           </a>
         ))
@@ -119,11 +114,6 @@ const currentPage = (href: string) =>
     min-height: 44px;
     align-items: center;
   }
-  .identity p {
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-    margin: 0;
-  }
   nav {
     display: flex;
     flex-wrap: wrap;
@@ -145,17 +135,14 @@ const currentPage = (href: string) =>
   nav a[aria-current] {
     font-weight: 700;
   }
-  .contact-action,
-  button {
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    padding: 0 var(--space-2);
-  }
   button {
     color: var(--text-primary);
     background: var(--background-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
     min-height: 44px;
     min-width: 44px;
+    padding: 0 var(--space-2);
     font: inherit;
     cursor: pointer;
   }

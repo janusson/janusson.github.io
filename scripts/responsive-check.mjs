@@ -66,7 +66,7 @@ try {
             ({ el, rect }) =>
               `${el.tagName}.${String(el.className).split(" ").slice(0, 3).join(".")} →${Math.round(rect.right)}`,
           );
-        const grid = document.querySelector(".outcomes");
+        const grid = document.querySelector(".research-list");
         const tabs = document.querySelector(".themes ul");
         const pubsGrid = document.querySelector(".bibliography");
         return {
@@ -90,7 +90,7 @@ try {
         metrics.overflowers.forEach((item) => console.log(`    overflows: ${item}`));
       if (path === "/") {
         check(
-          "outcomes grid columns",
+          "research grid columns",
           metrics.gridCols === (width <= 688 ? 1 : 2),
           `${metrics.gridCols} col(s)`,
         );
@@ -189,11 +189,11 @@ try {
     !(await dialog.isVisible()) && (await menu.evaluate((el) => el === document.activeElement)),
   );
   await page.keyboard.press("Enter");
-  await dialog.getByRole("link", { name: "Research" }).click();
+  await dialog.getByRole("link", { name: "Publications" }).click();
   await page.waitForURL("**/publications/");
   check(
     "navigation identifies the current page",
-    (await page.locator('#mobile-menu a[aria-current="page"]').textContent()) === "Research",
+    (await page.locator('#mobile-menu a[aria-current="page"]').textContent()) === "Publications",
   );
 
   await page.setViewportSize({ width: 1280, height: 844 });
@@ -233,7 +233,8 @@ try {
   // research theme links and paper titles are underlined as well.
   const proseLinkCases = [
     ["/about/", "main p a:not([class])", "underline"],
-    ["/contact/", "main a.btn", "none"],
+    ["/contact/", "main p a:not([class])", "underline"],
+    ["/404.html", "main a.btn", "none"],
     ["/", "figcaption a", "underline"],
     ["/blog/2025-06-20-limits-of-detection-and-quantitation/", ".post-body li a", "underline"],
     ["/publications/", ".themes a", "underline"],

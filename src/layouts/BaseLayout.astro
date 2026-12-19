@@ -26,7 +26,7 @@ const { frontmatter, math = false } = Astro.props;
 const { title, description, image } = frontmatter || Astro.props;
 const pageDescription =
   description ||
-  "Dr. Eric Janusson — analytical chemist working in mass spectrometry and scientific software.";
+  "Eric Janusson, PhD — analytical chemist, mass spectrometrist and software developer in British Columbia.";
 /** Pages that already carry the name keep their title; the rest get the byline. */
 const pageTitle = title.includes("Eric Janusson") ? title : `${title} · Dr. Eric Janusson`;
 // Astro renders the error route at /404 but emits the file as /404.html.
@@ -63,9 +63,9 @@ const personSchema = {
   "@type": "Person",
   name: "Eric Janusson",
   honorificPrefix: "Dr.",
-  jobTitle: "Analytical Chemist and Mass Spectrometrist",
+  jobTitle: "Analytical chemist, mass spectrometrist, software developer",
   description:
-    "Analytical chemist and mass spectrometrist working in analytical method development and validation, laboratory leadership, and scientific computing.",
+    "Analytical chemist, mass spectrometrist and software developer based in British Columbia, Canada.",
   url: "https://ericjanusson.ca",
   email: "eric@ericjanusson.ca",
   homeLocation: {
@@ -150,7 +150,7 @@ const personSchema = {
     <footer class="site-footer">
       <div class="page-width footer-layout">
         <div>
-          <p>Analytical chemistry · mass spectrometry · scientific software</p>
+          <p>Analytical chemist, mass spectrometrist, software developer</p>
           <p>British Columbia, Canada</p>
         </div>
         <ul>

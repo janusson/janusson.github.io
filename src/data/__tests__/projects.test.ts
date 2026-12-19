@@ -62,6 +62,16 @@ describe("projects data", () => {
       expect(license?.value.trim(), `${project.slug}.meta`).not.toBe("");
     }
   });
+
+  it("includes the publicly inspectable ChromaMCP repository and explicit resource labels", () => {
+    const chromamcp = projects.find((project) => project.slug === "chromamcp");
+    expect(chromamcp?.visibility).toBe("public");
+    expect(chromamcp?.links.map((link) => link.label)).toContain("Source and documentation");
+    const msmcp = projects.find((project) => project.slug === "msmcp");
+    expect(msmcp?.links.map((link) => link.label)).toEqual(
+      expect.arrayContaining(["Source code", "Documentation", "PyPI package", "Offline workflows"]),
+    );
+  });
 });
 
 describe("domains and contact links", () => {

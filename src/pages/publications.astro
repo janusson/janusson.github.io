@@ -13,18 +13,19 @@ const grouped = PUBLICATION_THEMES.map((theme) => ({
 ---
 
 <BaseLayout
-  title="Research"
-  description="Research and publications by Eric Janusson on mass spectrometry fundamentals, real-time reaction monitoring, polyoxometalate chemistry, and applied analytical chemistry."
+  title="Publications"
+  description="Publications by Eric Janusson on electrospray ionization, real-time reaction monitoring, polyoxometalate chemistry, and applied analytical chemistry."
 >
-  <h1>Research</h1>
+  <h1>Publications</h1>
   <p>
-    My research examines how experimental conditions shape mass spectrometry evidence. My doctoral
-    work studied electrospray response and developed methods for following reactions in real time.
-    At Glasgow I used ion mobility and high-resolution mass spectrometry to study metal-oxide
-    cluster assembly. Applied work includes analytical methods for complex sample matrices.
+    Research on electrospray ionization, real-time reaction monitoring, polyoxometalate assembly,
+    and applied analytical methods. Doctoral work at the University of Victoria studied electrospray
+    response and real-time reaction monitoring; postdoctoral work at the University of Glasgow used
+    ion mobility and high-resolution mass spectrometry to study polyoxometalate assembly. Applied
+    work includes analytical methods for complex sample matrices.
   </p>
   <p>
-    Research profiles on <a href="https://orcid.org/0000-0002-3207-7067">ORCID</a> and <a
+    Profiles: <a href="https://orcid.org/0000-0002-3207-7067">ORCID</a> and <a
       href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ">Google Scholar</a
     >.
   </p>
@@ -65,6 +66,8 @@ const grouped = PUBLICATION_THEMES.map((theme) => ({
                       <span set:html={pub.data.title} />
                     )}
                   </h4>
+                  <p class="authors">{pub.data.authors.join(", ")}</p>
+                  <p class="citation">{pub.data.citation}</p>
                   <p>{pub.data.description}</p>
                 </li>
               ))}
@@ -129,6 +132,15 @@ const grouped = PUBLICATION_THEMES.map((theme) => ({
   h4 {
     margin: 0 0 var(--space-1);
     font-size: 1.0625rem;
+  }
+  .authors,
+  .citation {
+    margin-bottom: var(--space-half);
+    font-size: 0.9375rem;
+  }
+  .citation {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-1);
   }
   @media (max-width: 56rem) {
     .bibliography {

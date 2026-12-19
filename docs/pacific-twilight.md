@@ -11,8 +11,8 @@ not the original generated bitmap.
 | -------------------- | --------- | ------------------------- |
 | Home and fallback    | Twilight  | Peach and moonlight       |
 | Experience           | Dawn      | Slate and warm stone      |
-| Research             | Astral    | Indigo and starlight      |
-| Projects             | Ocean     | Marine blue and sea glass |
+| Publications         | Astral    | Indigo and starlight      |
+| Software             | Ocean     | Marine blue and sea glass |
 | Writing and articles | Afterglow | Plum and mauve            |
 | Contact              | Harbour   | Blue-grey and pale gold   |
 
