@@ -37,28 +37,30 @@
   <body>
     <main>
       <h1>Billet Privacy Policy</h1>
-      <p><strong>Effective November 24, 2026</strong> · <strong>Developer</strong> Eric Janusson</p>
+      <p>
+        Mac App Store edition · <strong>Developer</strong> Eric Janusson ·
+        <strong>Last updated</strong> December 22, 2026
+      </p>
       <h2>Notes and preferences</h2>
       <p>
         The Mac App Store edition of Billet stores your notes, archive, recovered copies and prompt
         templates as plain-text files in its macOS app container. Billet has no account, analytics,
         advertising, tracking or third-party crash-reporting integration. Billet does not send your
-        notes or model outputs to the developer. Your macOS backups may include Billet’s files.
+        notes or model outputs to the developer. Billet stores a preference on your Mac after
+        showing the first-launch panel. Your macOS backups may include Billet’s files.
       </p>
       <p>
         If you use <strong>Storage → Import Old Notes…</strong>, Billet reads the folder you select
-        and copies notes into its own storage. It leaves the source folder unchanged. The Mac App
-        Store edition offers no sync. Some personal builds can read from and write to a sync folder
-        you choose, and a separately provisioned developer build can use Apple’s iCloud Documents.
-        Your storage provider may sync files under its own terms. Disconnect a chosen sync folder in
-        the storage menu to stop future sync. Copies already in the folder remain there.
+        and copies notes into its own storage. It leaves the source folder unchanged. This edition
+        has no sync.
       </p>
       <h2>Apple Intelligence, Shortcuts and the clipboard</h2>
       <p>
-        Compact and Agentify use Apple’s on-device model through the Foundation Models framework.
+        Compact and Make Prompt use Apple’s on-device model through the Foundation Models framework.
         Billet does not send the text to an AI server. If a result is unavailable, Compact shows the
-        original text and leaves it in its slot. Agentify leaves the note and clipboard as they are
-        when it cannot produce a prompt.
+        original text and leaves it in its slot. Make Prompt keeps the note in its slot. When you
+        select <strong>Copy Prompt</strong>, Billet writes the draft and your complete original note
+        to the clipboard.
       </p>
       <p>
         The <strong>Add Thought</strong> action stores the text passed to it by Shortcuts. Apple
@@ -67,27 +69,35 @@
         <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>.
       </p>
       <p>
-        Billet writes to the clipboard when you use a copy action. It may check whether the
-        clipboard has changed, without reading its contents. Billet registers a single global
+        The copy controls write to the clipboard. Compact &amp; Copy may copy a valid summary
+        automatically when the original note and clipboard are unchanged. Billet may check whether
+        the clipboard has changed, without reading its contents. Billet registers a single global
         shortcut to open its panel.
+      </p>
+      <h2>Network access</h2>
+      <p>
+        Billet makes no network requests of its own. The Privacy Policy and Support links in its
+        settings open these pages in your web browser.
       </p>
       <h2>Retention and deletion</h2>
       <p>
         Notes are kept until you edit or delete them. To clear a slot, delete its text in Billet. To
         review or remove stored files, reveal the app’s files with
         <strong>Storage → Open Notes Folder</strong>. Quit Billet before removing files directly.
-        Separately remove any copies you kept in backups, a sync folder or other apps to the extent
-        those services allow.
+        Deleting Billet from Applications leaves these files in place; delete the
+        <code>com.ericjanusson.billet</code> folder in <code>~/Library/Containers</code> to remove
+        them. Separately remove any copies you kept in backups or other apps to the extent those
+        services allow.
       </p>
       <h2>Support and privacy questions</h2>
       <p>
         If you email
         <a href="mailto:eric@ericjanusson.ca">eric@ericjanusson.ca</a>, Eric receives your address
-        and anything you choose to include. He uses the correspondence to answer and follow up,
-        keeps it as needed for that purpose, and accepts requests to delete it at the same address.
-        Please omit sensitive note text from support requests.
+        and anything you choose to include. That correspondence is used to answer and follow up,
+        kept as needed for that purpose, and deleted on request sent to the same address. Please
+        omit sensitive note text from support requests.
       </p>
-      <p>Updates to this policy will appear on this page with a revised effective date.</p>
+      <p>Updates to this policy will appear on this page with a revised date.</p>
       <nav aria-label="Billet resources">
         <a href="/billet/">Billet</a> · <a href="/billet/support/">Support</a> ·
         <a href="/billet/privacy/">Privacy</a>
