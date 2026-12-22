@@ -44,50 +44,51 @@
       <h2>Notes and preferences</h2>
       <p>
         The Mac App Store edition of Billet stores your notes, archive, recovered copies and prompt
-        templates as plain-text files in its macOS app container. Billet has no account, analytics,
+        templates as plain-text Markdown files in its macOS app container, along with small local
+        bookkeeping files used for import and storage integrity. Billet has no account, analytics,
         advertising, tracking or third-party crash-reporting integration. Billet does not send your
-        notes or model outputs to the developer. Billet stores a preference on your Mac after
-        showing the first-launch panel. Your macOS backups may include Billet’s files.
+        notes or model outputs to the developer. Billet itself does not connect to the network.
+        Billet stores a preference on your Mac after showing the first-launch panel. Your macOS
+        backups may include Billet’s files.
       </p>
       <p>
         If you use <strong>Storage → Import Old Notes…</strong>, Billet reads the folder you select
-        and copies notes into its own storage. It leaves the source folder unchanged. This edition
-        has no sync.
+        using read-only access and copies notes into its own storage. It leaves the source folder
+        unchanged. This edition has no sync.
       </p>
       <h2>Apple Intelligence, Shortcuts and the clipboard</h2>
       <p>
-        Compact and Make Prompt use Apple’s on-device model through the Foundation Models framework.
-        Billet does not send the text to an AI server. If a result is unavailable, Compact shows the
-        original text and leaves it in its slot. Make Prompt keeps the note in its slot. When you
-        select <strong>Copy Prompt</strong>, Billet writes the draft and your complete original note
-        to the clipboard.
+        Compact and Make Prompt use Apple’s on-device model through the Foundation Models framework
+        when Apple Intelligence is available on a supported Mac. Billet does not send note text to
+        an AI server. If a result is unavailable, Compact shows the original text and leaves it in
+        its slot. Make Prompt keeps the note in its slot. When you select
+        <strong>Copy Prompt</strong>, Billet writes the draft and your complete original note to the
+        clipboard. The copy controls also write to the clipboard when you choose Copy Note, Copy,
+        Copy Original, Copy Original Note or Copy Source-Only Prompt.
       </p>
       <p>
-        The <strong>Add Thought</strong> action stores the text passed to it by Shortcuts. Apple
-        services and any apps to which you paste or send text handle that text under their own
-        policies. For Apple services, see
+        The <strong>Add Thought</strong> action, if available in Shortcuts, stores the text passed
+        to it in the selected slot. Apple services and any apps to which you paste or send text
+        handle that text under their own policies. For Apple services, see
         <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>.
       </p>
       <p>
-        The copy controls write to the clipboard. Compact &amp; Copy may copy a valid summary
-        automatically when the original note and clipboard are unchanged. Billet may check whether
-        the clipboard has changed, without reading its contents. Billet registers a single global
-        shortcut to open its panel.
-      </p>
-      <h2>Network access</h2>
-      <p>
-        Billet makes no network requests of its own. The Privacy Policy and Support links in its
-        settings open these pages in your web browser.
+        Compact &amp; Copy may copy a valid summary automatically when the original note and
+        clipboard are unchanged. It may check whether the clipboard has changed, without reading its
+        contents. Billet registers a single global shortcut (Control–Option–Space) to open its panel
+        when that shortcut is available. The Support and Privacy Policy links open fixed pages in
+        your default browser and do not attach note text.
       </p>
       <h2>Retention and deletion</h2>
       <p>
-        Notes are kept until you edit or delete them. To clear a slot, delete its text in Billet. To
-        review or remove stored files, reveal the app’s files with
-        <strong>Storage → Open Notes Folder</strong>. Quit Billet before removing files directly.
-        Deleting Billet from Applications leaves these files in place; delete the
-        <code>com.ericjanusson.billet</code> folder in <code>~/Library/Containers</code> to remove
-        them. Separately remove any copies you kept in backups or other apps to the extent those
-        services allow.
+        Notes are kept until you edit or delete them. To clear a slot, delete its text in Billet;
+        clearing a slot empties the slot file but leaves the archive, Recovered files, prompt
+        templates and local bookkeeping files until you remove them. To review or remove stored
+        files, reveal the app’s files with <strong>Storage → Open Notes Folder</strong>. Quit Billet
+        before removing files directly. Deleting Billet from Applications leaves these files in
+        place; delete the <code>com.ericjanusson.billet</code> folder in
+        <code>~/Library/Containers</code> to remove them. Separately remove any copies you kept in
+        backups or other apps to the extent those services allow.
       </p>
       <h2>Support and privacy questions</h2>
       <p>
