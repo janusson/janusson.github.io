@@ -39,21 +39,44 @@
       <h1>Billet Support</h1>
       <p>
         For help with the Mac App Store edition, email
-        <a href="mailto:eric@ericjanusson.ca">eric@ericjanusson.ca</a>. Include your macOS version,
-        the Billet version and build shown under <strong>Storage → About Billet</strong>, and the
-        steps that led to the issue. Use sample text in screenshots or bug reports.
+        <a href="mailto:support@carbontwelve.ca">support@carbontwelve.ca</a>. Include your macOS
+        version, the Billet version and build shown under <strong>Storage → About Billet</strong>,
+        and the steps that led to the issue. Use sample text in screenshots or bug reports.
       </p>
       <h2>Open Billet and start writing</h2>
       <p>
-        Billet lives in the menu bar. Click the note icon or press
-        <strong>⌃⌥Space</strong> (Control–Option–Space). If another app uses that shortcut, open
-        Billet from its icon. If your menu bar is crowded, make room for the icon or reopen Billet
-        from Applications.
+        The editor opens the first time you launch Billet. After that, Billet lives in the menu bar.
+        Click the note icon or press <strong>⌃⌥Space</strong> (Control–Option–Space). If another app
+        uses that shortcut, open Billet from its icon. If your menu bar is crowded, make room for
+        the icon or reopen Billet from Applications.
       </p>
       <p>
         Use <strong>⌘1–⌘5</strong> to switch slots, <strong>⌘N</strong> to find an empty slot and
         <strong>Esc</strong> to close the panel. Archive saves your original note as a dated
-        Markdown file and frees up its slot.
+        Markdown file and frees up its slot. <strong>Copy Note</strong> copies the slot’s text.
+      </p>
+      <h2>Make Prompt and Compact</h2>
+      <p>
+        Open the sparkles menu beside the slot dots at the bottom left of the panel to find
+        <strong>Make Prompt</strong>, <strong>Compact &amp; Archive</strong> and
+        <strong>Compact &amp; Copy</strong>. Make Prompt opens a draft for review;
+        <strong>Copy Prompt</strong> includes the complete original note. Compact &amp; Archive
+        saves a summary beside the untouched original and clears the slot; Compact &amp; Copy copies
+        the summary as soon as it is ready, shows it, and keeps the note in its slot. If you copied
+        something else in the meantime, Billet leaves your clipboard alone.
+      </p>
+      <p>
+        You can keep writing, switch slots, archive and copy while a transform runs. If the note
+        changes or you move to another slot before the result is ready, Billet sets the result aside
+        without archiving, copying or opening a preview. Choose <strong>Stop</strong> in the
+        sparkles menu to cancel a run. Nothing is archived or copied from a stopped run.
+      </p>
+      <p>
+        These tools use Apple’s on-device model on a supported Mac, with Apple Intelligence turned
+        on and the local model enabled and ready. Availability varies by Mac, language and region.
+        You can still write, switch slots, archive and copy notes while the model is unavailable. If
+        no result is available, Compact shows the original text and leaves it in its slot; Make
+        Prompt explains why and offers the original note.
       </p>
       <h2>Find, back up or import notes</h2>
       <p>
@@ -62,11 +85,21 @@
         from a backup or an older Billet folder. The Mac App Store edition stores notes on the Mac
         where you use it. Conflicting copies may appear in <strong>Recovered</strong>.
       </p>
-      <h2>Apple Intelligence</h2>
+      <h2>Update or remove Billet</h2>
       <p>
-        Compact and Agentify require a Mac that supports Apple Intelligence, with the local model
-        enabled and ready. You can still write, switch slots, archive and copy notes while the model
-        is unavailable.
+        The Mac App Store installs updates; your notes stay as they are. Moving Billet to the Trash
+        doesn’t delete your notes, which stay in
+        <code>~/Library/Containers/com.ericjanusson.billet</code> and return if you reinstall. To
+        delete them too, quit Billet, copy anything you want to keep from
+        <strong>Storage → Open Notes Folder</strong>, then move that folder to the Trash. To find
+        it, choose <strong>Go → Go to Folder…</strong> in Finder and enter
+        <code>~/Library/Containers</code>; Finder may show the folder as <strong>Billet</strong>.
+        Billet adds no login item, helper or other files outside its app container.
+      </p>
+      <h2>Requirements</h2>
+      <p>
+        macOS 26 or later. Make Prompt and Compact need a Mac that supports Apple Intelligence, with
+        Apple Intelligence turned on. No account or internet connection is needed to use Billet.
       </p>
       <p><a href="/billet/privacy/">Read the Billet Privacy Policy</a>.</p>
       <nav aria-label="Billet resources">
