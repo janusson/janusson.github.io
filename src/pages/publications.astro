@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PublicationEntry from "../components/PublicationEntry.astro";
 import { getCollection } from "astro:content";
 import { PUBLICATION_THEMES } from "../data/publications";
 
@@ -16,25 +17,22 @@ const grouped = PUBLICATION_THEMES.map((theme) => ({
   title="Publications"
   description="Publications by Eric Janusson on electrospray ionization, real-time reaction monitoring, polyoxometalate chemistry, and applied analytical chemistry."
 >
-  <h1>Publications</h1>
-  <p>
-    Research on electrospray ionization, real-time reaction monitoring, polyoxometalate assembly,
-    and applied analytical methods. Doctoral work at the University of Victoria studied electrospray
-    response and real-time reaction monitoring; postdoctoral work at the University of Glasgow used
-    ion mobility and high-resolution mass spectrometry to study polyoxometalate assembly. Applied
-    work includes analytical methods for complex sample matrices.
-  </p>
-  <p>
-    Profiles: <a href="https://orcid.org/0000-0002-3207-7067">ORCID</a> and <a
-      href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ">Google Scholar</a
-    >.
-  </p>
-
-  <div class="bibliography">
-    <nav class="themes" aria-label="Jump to a research theme">
-      <p class="theme-heading">Research themes</p>
-      <p class="scroll-cue">Scroll to see more themes <span aria-hidden="true">→</span></p>
-      <ul>
+  <header class="page-header">
+    <h1>Publications</h1>
+    <p>
+      Research on electrospray ionization, real-time reaction monitoring, polyoxometalate assembly,
+      and applied analytical methods. Doctoral work at the University of Victoria studied
+      electrospray response and real-time reaction monitoring; postdoctoral work at the University
+      of Glasgow used ion mobility and high-resolution mass spectrometry to study polyoxometalate
+      assembly. Applied work includes analytical methods for complex sample matrices.
+    </p>
+    <p>
+      Profiles: <a href="https://orcid.org/0000-0002-3207-7067">ORCID</a> and <a
+        href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ">Google Scholar</a
+      >.
+    </p>
+    <nav aria-label="Jump to a research theme">
+      <ul class="link-row themes">
         {
           grouped.map((theme) => (
             <li>
@@ -44,130 +42,36 @@ const grouped = PUBLICATION_THEMES.map((theme) => ({
         }
       </ul>
     </nav>
-    <div class="paper-list">
-      <h2>Publications</h2>
-      {
-        grouped.map((theme) => (
-          <section id={theme.key} aria-labelledby={`${theme.key}-heading`}>
-            <h3 id={`${theme.key}-heading`}>{theme.title}</h3>
-            <p>{theme.blurb}</p>
-            <ol>
-              {theme.entries.map((pub) => (
-                <li>
-                  <p class="metadata">
-                    {pub.data.year} · {pub.data.journal}
-                  </p>
-                  <h4>
-                    {pub.data.url ? (
-                      <a href={pub.data.url}>
-                        <span set:html={pub.data.title} />
-                      </a>
-                    ) : (
-                      <span set:html={pub.data.title} />
-                    )}
-                  </h4>
-                  <p class="authors">{pub.data.authors.join(", ")}</p>
-                  <p class="citation">{pub.data.citation}</p>
-                  <p>{pub.data.description}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))
-      }
-    </div>
-  </div>
+  </header>
+
+  {
+    grouped.map((theme) => (
+      <section class="band" id={theme.key} aria-labelledby={`${theme.key}-heading`}>
+        <div>
+          <h2 id={`${theme.key}-heading`}>{theme.title}</h2>
+          <p class="rail-note">{theme.blurb}</p>
+        </div>
+        <ol class="entry-list">
+          {theme.entries.map((pub) => (
+            <li>
+              <PublicationEntry publication={pub.data}>
+                <p>{pub.data.description}</p>
+              </PublicationEntry>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
 </BaseLayout>
 
 <style>
-  .bibliography {
-    display: grid;
-    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-    gap: var(--space-5);
-    margin-top: var(--space-4);
-  }
   .themes {
-    position: sticky;
-    top: var(--space-3);
-    align-self: start;
+    max-width: none;
   }
-  .theme-heading {
-    color: var(--text-primary);
-    font-weight: 600;
-  }
-  .scroll-cue {
-    display: none;
-  }
-  ul,
-  ol {
-    padding: 0;
-    list-style: none;
-  }
-  .themes a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: var(--space-1);
-    font-size: 0.9375rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-  }
-  .paper-list h2 {
-    margin-top: 0;
-  }
-  section {
-    padding-top: var(--space-2);
-  }
-  section:target > h3 {
+  .band:target h2 {
     text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-  section li {
-    border-top: 1px solid var(--border-subtle);
-    padding-top: var(--space-2);
-  }
-  section li .metadata {
-    margin-bottom: var(--space-half);
-  }
-  h4 {
-    margin: 0 0 var(--space-1);
-    font-size: 1.0625rem;
-  }
-  .authors,
-  .citation {
-    margin-bottom: var(--space-half);
-    font-size: 0.9375rem;
-  }
-  .citation {
-    color: var(--text-secondary);
-    margin-bottom: var(--space-1);
-  }
-  @media (max-width: 56rem) {
-    .bibliography {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-2);
-    }
-    .themes {
-      position: static;
-    }
-    .theme-heading {
-      margin-bottom: var(--space-half);
-    }
-    .scroll-cue {
-      display: block;
-      font-size: 0.875rem;
-      margin-bottom: var(--space-half);
-    }
-    .themes ul {
-      display: flex;
-      gap: var(--space-1);
-      overflow-x: auto;
-      padding: var(--space-1);
-      margin: 0 calc(-1 * var(--space-1));
-    }
-    .themes li {
-      flex: none;
-      margin: 0;
-    }
+    text-decoration-color: var(--accent-primary);
+    text-underline-offset: 0.3em;
   }
 </style>

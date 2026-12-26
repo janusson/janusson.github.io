@@ -1,18 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Crescent over coastal islands">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2=".2" y2="1">
-      <stop stop-color="#1c2b4b"/>
-      <stop offset=".6" stop-color="#605477"/>
-      <stop offset="1" stop-color="#f9b597"/>
-    </linearGradient>
-    <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
-  </defs>
-  <g clip-path="url(#tile)">
-    <rect width="64" height="64" fill="url(#sky)"/>
-    <path d="M43 13 A18 18 0 1 0 34 45 A17 17 0 0 1 43 13Z" fill="#ffe2c5"/>
-    <path d="M0 51 Q10 45 17 47 T32 51 H64 V64 H0Z" fill="#575575"/>
-    <path d="M17 53 Q28 50 33 49 T43 43 Q49 41 55 45 L64 48 V64 H17Z" fill="#293755"/>
-    <path d="M0 53 H64 V64 H0Z" fill="#3d4968"/>
-    <path d="M23 55 H41 M28 58 H36" stroke="#ffc4a5" stroke-width="1" stroke-linecap="round" opacity=".75"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Mass spectrum">
+  <rect width="32" height="32" rx="3" fill="#1c2228"/>
+  <path d="M8 25V18M14 25V6M20 25V13M26 25V20" stroke="#faf9f6" stroke-width="3"/>
+  <path d="M4 26.5H28" stroke="#8fb4cf" stroke-width="1.5"/>
 </svg>

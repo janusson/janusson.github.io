@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { PUBLICATION_THEMES, PUBLICATION_THEME_KEYS } from "../publications";
+import {
+  PUBLICATION_THEMES,
+  PUBLICATION_THEME_KEYS,
+  publicationKind,
+  splitCitation,
+} from "../publications";
 
 /**
  * Publication frontmatter is copied from the DOI record, never paraphrased
@@ -49,5 +54,27 @@ describe("publication record copy", () => {
       const theme = field(frontmatter(file), "theme");
       expect(PUBLICATION_THEME_KEYS, file).toContain(theme);
     }
+  });
+});
+
+describe("publication display helpers", () => {
+  it("labels preprints and the dissertation separately from journal articles", () => {
+    expect(publicationKind("Chem. Commun.")).toBe("Journal article");
+    expect(publicationKind("ChemRxiv (preprint)")).toBe("Preprint");
+    expect(publicationKind("PhD Dissertation")).toBe("Dissertation");
+  });
+
+  it("splits citations without losing text", () => {
+    const files = readdirSync(publicationsDir).filter((f) => /\.mdx?$/.test(f));
+    for (const file of files) {
+      const citation = field(frontmatter(file), "citation") ?? "";
+      const { journal = "", rest } = splitCitation(citation);
+      expect(journal + rest, file).toBe(citation);
+    }
+    expect(splitCitation("Chemical Communications 53(5), 854–856")).toEqual({
+      journal: "Chemical Communications",
+      rest: " 53(5), 854–856",
+    });
+    expect(splitCitation("ChemRxiv (preprint)")).toEqual({ rest: "ChemRxiv (preprint)" });
   });
 });

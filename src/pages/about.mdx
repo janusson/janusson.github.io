@@ -7,20 +7,34 @@ description: Experience of Eric Janusson, PhD, in analytical chemistry, mass spe
 import register from "../../claim-register.json";
 import ResumeLink from "../components/ResumeLink.astro";
 
+<header class="page-header">
+
 # Experience
 
-<p>
-  <ResumeLink />
-</p>
+  <p>
+    <ResumeLink />
+  </p>
+</header>
+
+<section class="band">
 
 ## Professional chronology
 
-1. **Analytical Development & Laboratory Operations | Regulated laboratory (2024 – 2026)** — trace-element method validation, analytical programme delivery, and ICP-MS commissioning.
-2. **Lead Chemist | Delic Labs (2021 – 2023)** — laboratory commissioning, analytical services, and untargeted MS/MS workflows.
-3. **Postdoctoral Research Associate | University of Glasgow (2017 – 2019)** — ion mobility and high-resolution mass spectrometry of polyoxometalate assembly.
-4. **PhD Researcher | University of Victoria (2012 – 2017)** — electrospray fundamentals and real-time reaction monitoring.
+<div class="roles">
+
+1. **Analytical Development & Laboratory Operations | Regulated laboratory (2024 – 2026)**<br />Trace-element method validation, analytical programme delivery, and ICP-MS commissioning.
+2. **Lead Chemist | Delic Labs (2021 – 2023)**<br />Laboratory commissioning, analytical services, and untargeted MS/MS workflows.
+3. **Postdoctoral Research Associate | University of Glasgow (2017 – 2019)**<br />Ion mobility and high-resolution mass spectrometry of polyoxometalate assembly.
+4. **PhD Researcher | University of Victoria (2012 – 2017)**<br />Electrospray fundamentals and real-time reaction monitoring.
+
+</div>
+</section>
+
+<section class="band">
 
 ## Selected work
+
+<div>
 
 <span id="measurement"></span>
 
@@ -40,7 +54,14 @@ Wrote a Python workflow to process untargeted LC-MS/MS data from botanical, fung
 pharmaceutical samples and generate candidate annotations. The workflow processed more than 9,500
 MS/MS spectra.
 
+</div>
+</section>
+
+<section class="band">
+
 ## Laboratory and quality experience
+
+<div class="roles">
 
 <span id="laboratory-work"></span>
 
@@ -68,7 +89,14 @@ MS/MS spectra.
   - Developed a Python workflow to process untargeted LC-MS/MS data and generate candidate
     annotations. The workflow processed more than 9,500 MS/MS spectra.
 
+</div>
+</section>
+
+<section class="band">
+
 ## Research background
+
+<div class="roles">
 
 <span id="university-of-glasgow"></span>
 
@@ -98,7 +126,14 @@ MS/MS spectra.
 
 Complete list: [Publications](/publications/).
 
+</div>
+</section>
+
+<section class="band">
+
 ## Scientific software
+
+<div>
 
 <span id="complementary-scientific-software"></span>
 
@@ -114,7 +149,14 @@ Complete list: [Publications](/publications/).
 
 [Software and documentation](/projects/).
 
+</div>
+</section>
+
+<section class="band">
+
 ## Selected instruments and methods
+
+<div>
 
 <span id="capabilities"></span>
 
@@ -137,3 +179,23 @@ Complete list: [Publications](/publications/).
     <li>Version-controlled Python pipelines, spectral similarity, and local reference libraries</li>
   </ul>
 </details>
+
+</div>
+</section>
+
+<style>{`
+  .roles > ol,
+  .roles > ul {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .roles > ul + span + ul {
+    margin-top: var(--space-4);
+  }
+  .roles strong {
+    font-weight: 600;
+  }
+`}</style>

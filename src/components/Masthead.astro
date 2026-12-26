@@ -14,7 +14,7 @@ const currentPage = (href: string) =>
 <header class="masthead">
   <div class="page-width masthead-inner">
     <div class="identity">
-      <a href="/" aria-current={currentPage("/")}>Eric Janusson, PhD</a>
+      <a href="/" aria-current={currentPage("/")}>Eric Janusson</a>
     </div>
     <button
       type="button"
@@ -58,7 +58,7 @@ const currentPage = (href: string) =>
   const dialog = document.querySelector<HTMLDialogElement>("#mobile-menu");
 
   if (openMenu && dialog && typeof dialog.showModal === "function") {
-    const desktop = matchMedia("(min-width: 58rem)");
+    const desktop = matchMedia("(min-width: 44rem)");
     openMenu.hidden = false;
     openMenu.closest(".masthead")?.classList.add("has-dialog");
 
@@ -96,7 +96,6 @@ const currentPage = (href: string) =>
 <style>
   .masthead {
     border-bottom: 1px solid var(--border-subtle);
-    background: var(--background-secondary);
   }
   .masthead-inner {
     display: flex;
@@ -104,42 +103,52 @@ const currentPage = (href: string) =>
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
-    padding-block: var(--space-2);
+    padding-block: var(--space-1);
   }
   .identity a {
     color: var(--text-primary);
-    font-weight: 700;
-    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
     display: inline-flex;
     min-height: 44px;
     align-items: center;
   }
+  .identity a:hover {
+    text-decoration: underline;
+  }
   nav {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: 0 var(--space-3);
     align-items: center;
   }
   nav a {
     min-height: 44px;
     display: flex;
     align-items: center;
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
     text-decoration: none;
   }
   nav a:hover,
   nav a[aria-current] {
     text-decoration: underline;
-    text-underline-offset: 0.35em;
+    text-decoration-color: var(--accent-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--text-primary);
   }
   nav a[aria-current] {
-    font-weight: 700;
+    font-weight: 500;
   }
   button {
     color: var(--text-primary);
     background: var(--background-primary);
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
+    border: 1px solid var(--border-control);
+    border-radius: 2px;
     min-height: 44px;
     min-width: 44px;
     padding: 0 var(--space-2);
@@ -158,10 +167,10 @@ const currentPage = (href: string) =>
     padding: var(--space-3);
     border: 1px solid var(--border-subtle);
     color: var(--text-primary);
-    background: var(--background-secondary);
+    background: var(--background-primary);
   }
   dialog::backdrop {
-    background: rgb(0 0 0 / 0.65);
+    background: rgb(28 34 40 / 0.5);
   }
   .dialog-header {
     display: flex;
@@ -172,17 +181,18 @@ const currentPage = (href: string) =>
   }
   .dialog-header h2 {
     margin: 0;
+    font-size: 1.125rem;
   }
   dialog nav {
     align-items: stretch;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: 0;
   }
   dialog nav a {
     border-top: 1px solid var(--border-subtle);
     padding: var(--space-1);
   }
-  @media (max-width: 57.999rem) {
+  @media (max-width: 43.999rem) {
     .has-dialog .masthead-inner {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;

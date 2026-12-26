@@ -11,17 +11,36 @@ const profiles = contactLinks.filter((link) => link !== email);
   title="Contact"
   description="Contact Eric Janusson by email, GitHub or ORCID, and request a résumé."
 >
-  <h1>Contact</h1>
-  <p>Email: <a href={email.href}>{email.value}</a></p>
-  <p><ResumeLink /></p>
-  <h2>Profiles</h2>
-  <ul>
-    {
-      profiles.map((link) => (
-        <li>
-          {link.label}: <a href={link.href}>{link.value}</a>
-        </li>
-      ))
-    }
-  </ul>
+  <header class="page-header">
+    <h1>Contact</h1>
+  </header>
+  <section class="band">
+    <h2>Email</h2>
+    <p><a href={email.href}>{email.value}</a></p>
+  </section>
+  <section class="band">
+    <h2>Résumé</h2>
+    <p><ResumeLink /></p>
+  </section>
+  <section class="band">
+    <h2>Profiles</h2>
+    <ul class="entry-list profiles">
+      {
+        profiles.map((link) => (
+          <li>
+            {link.label}: <a href={link.href}>{link.value}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </BaseLayout>
+
+<style>
+  .band p {
+    margin: 0;
+  }
+  .profiles {
+    gap: var(--space-1);
+  }
+</style>

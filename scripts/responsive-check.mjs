@@ -5,8 +5,8 @@ import { chromium } from "playwright-core";
 
 const site = `http://127.0.0.1:${process.env.PORT || 4321}`;
 const cdp = `http://127.0.0.1:${process.env.CDP_PORT || 9226}`;
-// Required review widths plus both sides of the 688px and 896px layout breakpoints.
-const widths = [320, 375, 688, 689, 768, 896, 897, 1024, 1440];
+// Required review widths plus both sides of the 688px layout and 704px navigation breakpoints.
+const widths = [320, 375, 688, 689, 703, 704, 768, 1024, 1440];
 const pages = ["/", "/about/", "/contact/", "/posts/", "/projects/", "/publications/"];
 
 // Include every generated blog route, including nested slugs, when posts exist.
@@ -66,19 +66,14 @@ try {
             ({ el, rect }) =>
               `${el.tagName}.${String(el.className).split(" ").slice(0, 3).join(".")} →${Math.round(rect.right)}`,
           );
-        const grid = document.querySelector(".research-list");
-        const tabs = document.querySelector(".themes ul");
-        const pubsGrid = document.querySelector(".bibliography");
+        const bands = [...document.querySelectorAll(".band")];
+        const nav = document.querySelector(".desktop-nav");
         return {
           innerWidth,
           scrollWidth: doc.scrollWidth,
           overflowers,
-          gridCols: grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : null,
-          tabsOverflow: tabs ? getComputedStyle(tabs).overflowX : null,
-          pubsGridCols:
-            pubsGrid && getComputedStyle(pubsGrid).display === "grid"
-              ? getComputedStyle(pubsGrid).gridTemplateColumns.split(" ").length
-              : 1,
+          bandCols: bands.map((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length),
+          navVisible: nav ? getComputedStyle(nav).display !== "none" : false,
         };
       });
       check(
@@ -88,25 +83,14 @@ try {
       );
       if (metrics.scrollWidth > metrics.innerWidth + 1)
         metrics.overflowers.forEach((item) => console.log(`    overflows: ${item}`));
-      if (path === "/") {
+      const expectedCols = width <= 688 ? 1 : 2;
+      if (!path.startsWith("/blog/"))
         check(
-          "research grid columns",
-          metrics.gridCols === (width <= 688 ? 1 : 2),
-          `${metrics.gridCols} col(s)`,
+          "section bands use the expected columns",
+          metrics.bandCols.length > 0 && metrics.bandCols.every((cols) => cols === expectedCols),
+          `${metrics.bandCols.length} band(s), expected ${expectedCols} col(s)`,
         );
-      }
-      if (path === "/publications/") {
-        check(
-          "theme navigation scrolls horizontally only on narrow screens",
-          metrics.tabsOverflow === (width <= 896 ? "auto" : "visible"),
-          String(metrics.tabsOverflow),
-        );
-        check(
-          "publications grid columns",
-          metrics.pubsGridCols === (width <= 896 ? 1 : 2),
-          `${metrics.pubsGridCols} col(s)`,
-        );
-      }
+      check("full navigation shown from 704px", metrics.navVisible === width >= 704);
       if (path === "/blog/2026-11-16-msmcp-architecture-and-provenance/") {
         await page.waitForSelector(".mermaid-container svg", { timeout: 5000 }).catch(() => null);
         const mermaidOk = await page.evaluate(() => {
@@ -225,20 +209,16 @@ try {
   });
   check("LodSandbox sliders and n=4 averaging compute expected LOD", lodUpdated);
 
-  // Prose links must not rely on colour alone (WCAG 1.4.1): the link colour is
-  // 1.51:1 against body text and 1.10:1 against a caption. Every unstyled link
-  // inside a paragraph, list item, or caption is underlined; component links
-  // (cards, chips, the theme nav) and heading links keep their own treatment.
-  // In the masthead design, bordered buttons stay undecorated, while the
-  // research theme links and paper titles are underlined as well.
+  // Links must not rely on colour alone (WCAG 1.4.1), so everything outside the
+  // masthead is underlined, including paper titles and the theme links.
   const proseLinkCases = [
     ["/about/", "main p a:not([class])", "underline"],
     ["/contact/", "main p a:not([class])", "underline"],
-    ["/404.html", "main a.btn", "none"],
+    ["/404.html", "main a", "underline"],
     ["/", "figcaption a", "underline"],
     ["/blog/2025-06-20-limits-of-detection-and-quantitation/", ".post-body li a", "underline"],
     ["/publications/", ".themes a", "underline"],
-    ["/publications/", "h4 a", "underline"],
+    ["/publications/", "h3 a", "underline"],
   ];
   for (const [route, selector, expected] of proseLinkCases) {
     await page.goto(`${site}${route}`, { waitUntil: "load" });

@@ -2,7 +2,6 @@
 import Masthead from "../components/Masthead.astro";
 import { contactLinks } from "../data/projects";
 import "../styles/site.css";
-import "../styles/twilight.css";
 import "../styles/global.css";
 import "../styles/fonts.css";
 import katexStyles from "katex/dist/katex.min.css?url";
@@ -40,17 +39,6 @@ if (
   canonicalUrl.pathname += "/";
 }
 const resolvedImage = new URL(image || DEFAULT_IMAGE, Astro.site || canonicalUrl).toString();
-
-// Section palettes share layout, typography and interaction semantics.
-const sectionThemes: Record<string, string> = {
-  about: "dawn",
-  publications: "astral",
-  projects: "ocean",
-  posts: "afterglow",
-  blog: "afterglow",
-  contact: "harbour",
-};
-const pageTheme = sectionThemes[canonicalUrl.pathname.split("/")[1]] ?? "twilight";
 
 /**
  * Structured identity data (schema.org Person). Mirrors exactly the record
@@ -97,7 +85,7 @@ const personSchema = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme={pageTheme}>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -138,14 +126,7 @@ const personSchema = {
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <Masthead />
     <main class="main-content page-width" id="main-content" tabindex="-1">
-      <div
-        class:list={[
-          "content-container",
-          { "wide-content": ["/", "/projects/", "/publications/"].includes(canonicalUrl.pathname) },
-        ]}
-      >
-        <slot />
-      </div>
+      <slot />
     </main>
     <footer class="site-footer">
       <div class="page-width footer-layout">
@@ -165,7 +146,6 @@ const personSchema = {
             <a href="https://scholar.google.com/citations?user=PaUrfcQAAAAJ&hl=en">Google Scholar</a
             >
           </li>
-          <li><a href="/posts/">Writing</a></li>
         </ul>
       </div>
     </footer>

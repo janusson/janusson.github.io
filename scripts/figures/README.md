@@ -1,7 +1,9 @@
 # Figure sources
 
 Both MassFlow figures on the site are regenerated from public data with the
-scripts here. Nothing is drawn or edited by hand.
+scripts here. No data or labels are drawn or edited by hand. When the site palette
+changes, the four hex colours may be replaced identically in the plot script and the
+committed SVG instead of regenerating it.
 
 | Output                                          | Source                                | Data                                                          |
 | ----------------------------------------------- | ------------------------------------- | ------------------------------------------------------------- |
