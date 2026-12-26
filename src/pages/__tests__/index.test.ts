@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { JSDOM } from "jsdom";
 import { describe, expect, it, vi } from "vitest";
@@ -105,5 +106,14 @@ describe("homepage editorial structure", () => {
     expect(doc.querySelector('a[href="/about/#delic-labs"]')).not.toBeNull();
     expect(doc.querySelector('a[href="/about/#university-of-glasgow"]')).not.toBeNull();
     expect(doc.querySelector('a[href="/about/#university-of-victoria"]')).not.toBeNull();
+  });
+
+  it("contains the text that the weekly production probe looks for", async () => {
+    const workflow = readFileSync(".github/workflows/weekly-maintenance.yml", "utf8");
+    const expected = [...workflow.matchAll(/--fixed-strings "([^"]+)" "\$body"/g)].map((m) => m[1]);
+    expect(expected).toHaveLength(2);
+
+    const { html } = await renderHome();
+    for (const text of expected) expect(html.toLowerCase()).toContain(text.toLowerCase());
   });
 });

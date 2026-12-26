@@ -65,8 +65,8 @@ jobs:
           status="${status:-000}"
           echo "Production probe: HTTP $status"
           if [ "$status" = "200" ] \
-            && grep --ignore-case --quiet --fixed-strings "Eric Janusson, PhD" "$body" \
-            && grep --ignore-case --quiet --fixed-strings "Analytical chemist and mass spectrometrist" "$body"; then
+            && grep --ignore-case --quiet --fixed-strings "Dr. Eric Janusson" "$body" \
+            && grep --ignore-case --quiet --fixed-strings "Analytical chemist, mass spectrometrist" "$body"; then
             echo "state=ok" >> "$GITHUB_OUTPUT"
             exit 0
           fi
