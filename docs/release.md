@@ -2,6 +2,9 @@
 
 Merging to `main` deploys the site. Merge only with the owner's explicit approval.
 
+**Current production:** `712704c`, deployed and verified 2026-12-27. The redesign is complete and
+the repository is in [maintenance mode](#maintenance-mode).
+
 ## Owner acceptance
 
 - [x] Experience introduction: owner-supplied wording, 2026-12-27.
@@ -14,8 +17,8 @@ Merging to `main` deploys the site. Merge only with the owner's explicit approva
       `/billet/privacy/`, match the Billet build submitted to the Mac App Store.
 - [ ] In Safari on a Mac and an iPhone: the homepage, the menu, a publication link, the email link,
       and the article with the detection-limit calculator.
-- [ ] GitHub Actions can start jobs, and the pull request's `build` check has passed.
-- [ ] Explicit approval to merge the exact commit that passed.
+- [x] GitHub Actions can start jobs, and the pull request's `build` check has passed.
+- [x] Explicit approval to merge the exact commit that passed (`cd59876`), 2026-12-27.
 
 ## After merging
 
@@ -30,11 +33,12 @@ Merging to `main` deploys the site. Merge only with the owner's explicit approva
    `/sitemap-index.xml`. An unknown address returns 404. Pages may be cached for 10 minutes.
 3. `www.ericjanusson.ca` and `janusson.github.io` still redirect to `https://ericjanusson.ca/`.
 4. `/MassFlow/`, which is published from another repository, still loads.
-5. Close the superseded pull requests: #48, #49 and #50. Leave #16, #17, #18, #21 and #47 deferred.
+5. Superseded pull requests are closed. Dependency updates #21 and #47 stay deferred: both bring in
+   a beta compiler that crashes `astro check`.
 
 ## Maintenance mode
 
-Once those checks pass, limit changes to substantive professional updates, demonstrated defects,
+Limit changes to substantive professional updates, demonstrated defects,
 security maintenance and necessary dependency updates.
 
 ## Rollback
@@ -46,10 +50,10 @@ Revert the merge on a branch, open a pull request and merge it; the same workflo
 earlier site:
 
 ```sh
-git revert -m 1 <merge-commit>
+git revert -m 1 712704c
 ```
 
-Use `git revert <commit>` without `-m 1` if the pull request was squashed. Rollback needs GitHub
+Rollback needs GitHub
 Actions too, so do not merge while Actions is unavailable.
 
 ## Accepted dependency findings
