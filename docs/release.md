@@ -4,14 +4,18 @@ Merging to `main` deploys the site. Merge only with the owner's explicit approva
 
 ## Owner acceptance
 
-- [ ] The Experience introduction reads accurately.
+- [x] Experience introduction: owner-supplied wording, 2026-12-27.
+- [x] Carbon Twelve as the authoritative source for Billet, 2026-12-27.
+- [x] The dependency findings below, while the affected code stays out of the deployed site,
+      2026-12-27.
 - [ ] The Carbon Twelve [product](https://carbontwelve.ca/billet/),
       [privacy](https://carbontwelve.ca/billet/privacy/) and
-      [support](https://carbontwelve.ca/billet/support/) pages match the Billet build submitted to
-      the Mac App Store, and App Store Connect accepts the `/billet/` addresses as they stand.
+      [support](https://carbontwelve.ca/billet/support/) pages, and the policy text at
+      `/billet/privacy/`, match the Billet build submitted to the Mac App Store.
 - [ ] In Safari on a Mac and an iPhone: the homepage, the menu, a publication link, the email link,
       and the article with the detection-limit calculator.
 - [ ] GitHub Actions can start jobs, and the pull request's `build` check has passed.
+- [ ] Explicit approval to merge the exact commit that passed.
 
 ## After merging
 
@@ -26,6 +30,12 @@ Merging to `main` deploys the site. Merge only with the owner's explicit approva
    `/sitemap-index.xml`. An unknown address returns 404. Pages may be cached for 10 minutes.
 3. `www.ericjanusson.ca` and `janusson.github.io` still redirect to `https://ericjanusson.ca/`.
 4. `/MassFlow/`, which is published from another repository, still loads.
+5. Close the superseded pull requests: #48, #49 and #50. Leave #16, #17, #18, #21 and #47 deferred.
+
+## Maintenance mode
+
+Once those checks pass, limit changes to substantive professional updates, demonstrated defects,
+security maintenance and necessary dependency updates.
 
 ## Rollback
 

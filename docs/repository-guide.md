@@ -31,9 +31,15 @@ the deploy job holds `pages: write` and `id-token: write`.
 
 ## Billet
 
-carbontwelve.ca is the only source for Billet product, support and privacy text. The three
+carbontwelve.ca is the authoritative source for Billet product, support and privacy text. The three
 `/billet/` addresses here are permanent, because the app's settings and App Store Connect may use
-them. Keep them short and pointing at Carbon Twelve; do not copy its documentation back.
+them.
+
+- The privacy page carries the full policy text, because Apple requires the policy itself at that
+  address. When the Carbon Twelve policy changes, update this copy and its date at the same time. The one deliberate difference: here the
+  website privacy notice is described as covering carbontwelve.ca only.
+- The support page keeps direct contact details; instructions stay at Carbon Twelve.
+- Do not copy other product text back here.
 
 ## Never publish
 
