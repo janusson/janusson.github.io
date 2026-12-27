@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Share card (1200×630)</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        src: url("../../src/assets/fonts/inter-latin.woff2") format("woff2");
+      }
+      body {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        align-items: center;
+        gap: 64px;
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        padding: 0 80px;
+        background: #faf9f6;
+        color: #1c2228;
+        font-family: Inter, sans-serif;
+      }
+      img {
+        display: block;
+        width: 340px;
+        border-radius: 3px;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 64px;
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.5;
+        color: #2c5a7c;
+      }
+      p + p {
+        margin-top: 32px;
+        padding-top: 32px;
+        border-top: 1px solid #d9d6cd;
+        font-size: 26px;
+        color: #48525b;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="../../public/assets/images/eric-janusson.jpg" alt="Portrait of Eric Janusson" />
+    <div>
+      <h1>Dr. Eric Janusson</h1>
+      <p>Analytical Chemist | Software Developer</p>
+      <p>ericjanusson.ca</p>
+    </div>
+  </body>
+</html>

@@ -18,40 +18,30 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} math={needsMath}>
-  <article>
-    <header class="post-header">
+  <article class="post">
+    <header class="page-header">
       <h1>{post.data.title}</h1>
       <p class="post-meta">
-        {
-          post.data.date.toLocaleDateString("en-CA", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-            timeZone: "UTC",
-          })
-        }
+        <time datetime={post.data.date.toISOString()}>
+          {
+            post.data.date.toLocaleDateString("en-CA", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+              timeZone: "UTC",
+            })
+          }
+        </time>
+        {post.data.tags.length > 0 && <> · {post.data.tags.join(", ")}</>}
       </p>
-      {
-        post.data.tags.length > 0 && (
-          <div class="post-tags">
-            {post.data.tags.map((tag) => (
-              <span class="post-tag">{tag}</span>
-            ))}
-          </div>
-        )
-      }
     </header>
-
-    <hr />
 
     <div class="post-body">
       <Content />
     </div>
 
-    <hr />
-
     <nav class="post-nav" aria-label="Post navigation">
-      <a href="/posts/" class="btn btn--primary">&larr; All writing</a>
+      <a href="/posts/">All writing</a>
     </nav>
   </article>
 
@@ -66,9 +56,19 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
       const { default: mermaid } = await import("mermaid");
       mermaid.initialize({
         startOnLoad: false,
-        theme: "dark",
-        // Edge labels default to #ccc on #585858 (4.1:1); the site surface keeps them above 4.5:1.
-        themeVariables: { edgeLabelBackground: "#232a30" },
+        look: "classic",
+        theme: "base",
+        // Match the light site palette; text on every surface stays above 4.5:1.
+        themeVariables: {
+          primaryColor: "#ffffff",
+          primaryTextColor: "#1c2228",
+          primaryBorderColor: "#48525b",
+          lineColor: "#48525b",
+          edgeLabelBackground: "#faf9f6",
+          fontFamily: "Inter, system-ui, sans-serif",
+          useGradient: false,
+          dropShadow: "none",
+        },
         // Enforce strict sanitization even on repository-authored diagrams.
         securityLevel: "strict",
       });
@@ -101,16 +101,21 @@ const needsMath = /\${1,2}[^$]+\${1,2}/.test(post.body ?? "");
 </BaseLayout>
 
 <style>
-  .post-header {
-    margin-bottom: 1rem;
+  .post {
+    max-width: var(--reading-width);
+    margin-inline: auto;
   }
-
+  .page-header {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-subtle);
+  }
   .post-body {
-    font-size: 1.05rem;
-    line-height: 1.8;
+    font-size: 1.0625rem;
+    line-height: 1.75;
   }
-
   .post-nav {
-    margin-top: 2rem;
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
   }
 </style>

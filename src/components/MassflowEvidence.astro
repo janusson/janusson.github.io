@@ -68,38 +68,36 @@ const escapeHtml = (text: string) =>
   .evidence-figures {
     display: grid;
     gap: var(--space-4);
-    margin-top: var(--space-3);
   }
   /* Side by side only where each figure still gets about 27rem. */
-  @container (min-width: 56rem) {
+  @container (min-width: 60rem) {
     .evidence-figures {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
     }
   }
   figure {
+    margin: 0;
     min-width: 0;
+    max-width: var(--reading-width);
   }
   img {
     display: block;
     width: 100%;
     height: auto;
     border: 1px solid var(--border-subtle);
-    border-radius: 4px;
   }
   pre {
+    margin: 0;
     overflow-x: auto;
     padding: var(--space-2);
     background: var(--background-secondary);
     border: 1px solid var(--border-subtle);
-    border-radius: 4px;
     color: var(--text-primary);
     font: 0.75rem/1.5 var(--font-mono);
   }
   figcaption {
     margin-top: var(--space-1);
-    max-width: var(--reading-width);
-    font-size: 0.9375rem;
   }
   figcaption strong {
     color: var(--text-primary);

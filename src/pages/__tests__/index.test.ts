@@ -1,7 +1,20 @@
+import { readFileSync } from "node:fs";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { JSDOM } from "jsdom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Home from "../index.astro";
+
+// The content store is only populated by `astro build`, so read the real frontmatter instead.
+vi.mock("astro:content", () => {
+  const files = import.meta.glob<{ frontmatter: Record<string, unknown> }>(
+    "../../content/publications/*.mdx",
+    { eager: true },
+  );
+  return {
+    getCollection: async () =>
+      Object.values(files).map(({ frontmatter }) => ({ data: frontmatter })),
+  };
+});
 
 async function renderHome() {
   const container = await AstroContainer.create();
@@ -19,9 +32,13 @@ describe("homepage editorial structure", () => {
     expect(doc.querySelector(".hero .metadata")?.textContent?.trim()).toBe(
       "British Columbia, Canada",
     );
-    expect(doc.querySelector(".hero h1")?.textContent?.trim()).toBe("Eric Janusson, PhD");
+    expect(doc.querySelector(".hero h1")?.textContent?.trim()).toBe("Dr. Eric Janusson");
     expect(doc.querySelector(".hero-role")?.textContent?.trim()).toBe(
-      "Analytical chemist, mass spectrometrist, software developer",
+      "Analytical Chemist | Software Developer",
+    );
+    expect(doc.querySelector(".hero-intro")?.textContent).toContain("mass spectrometry");
+    expect(doc.querySelector(".hero img")?.getAttribute("src")).toBe(
+      "/assets/images/eric-janusson.jpg",
     );
     expect(text).not.toContain("I develop and validate analytical methods");
     expect(text).not.toContain("Areas of practice");
@@ -36,9 +53,13 @@ describe("homepage editorial structure", () => {
     const research = doc.querySelector("#research");
 
     expect(research?.querySelector('a[href="/publications/"]')).not.toBeNull();
-    expect(research?.textContent).toContain("Palladium precatalyst activation");
-    expect(research?.textContent).toContain("Metal-oxide cluster assembly");
-    expect(research?.querySelector('a[href="https://doi.org/10.1039/C6CC08824D"]')).not.toBeNull();
+    expect(research?.textContent).toContain(
+      "Real-time analysis of Pd2(dba)3 activation by phosphine ligands",
+    );
+    expect(research?.textContent).toContain(
+      "Synthesis of polyoxometalate clusters using carbohydrates as reducing agents",
+    );
+    expect(research?.querySelector('a[href="https://doi.org/10.1039/c6cc08824d"]')).not.toBeNull();
     expect(research?.querySelector('a[href="https://doi.org/10.1039/c9cc02361e"]')).not.toBeNull();
     expect(research?.textContent).toContain("University of Victoria");
     expect(research?.textContent).toContain("University of Glasgow");
@@ -85,5 +106,14 @@ describe("homepage editorial structure", () => {
     expect(doc.querySelector('a[href="/about/#delic-labs"]')).not.toBeNull();
     expect(doc.querySelector('a[href="/about/#university-of-glasgow"]')).not.toBeNull();
     expect(doc.querySelector('a[href="/about/#university-of-victoria"]')).not.toBeNull();
+  });
+
+  it("contains the text that the weekly production probe looks for", async () => {
+    const workflow = readFileSync(".github/workflows/weekly-maintenance.yml", "utf8");
+    const expected = [...workflow.matchAll(/--fixed-strings "([^"]+)" "\$body"/g)].map((m) => m[1]);
+    expect(expected).toHaveLength(2);
+
+    const { html } = await renderHome();
+    for (const text of expected) expect(html.toLowerCase()).toContain(text.toLowerCase());
   });
 });

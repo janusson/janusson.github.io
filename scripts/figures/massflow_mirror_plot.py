@@ -83,7 +83,7 @@ def main(massflow_root: str, output: str):
         }
     )
     # Site palette (src/styles/site.css): text, accent, and secondary accent on the raised surface.
-    surface, ink, query_colour, reference_colour = "#232a30", "#f2ede4", "#a6c8d9", "#d5bb8b"
+    surface, ink, query_colour, reference_colour = "#ffffff", "#1c2228", "#2c5a7c", "#8a5a12"
     fig, ax = plt.subplots(figsize=(6.4, 3.6), dpi=100, facecolor=surface)
     ax.set_facecolor(surface)
     for side in ("left", "bottom"):

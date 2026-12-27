@@ -29,3 +29,18 @@ export const PUBLICATION_THEME_KEYS: [PublicationTheme, ...PublicationTheme[]] =
   "inorganic-pom",
   "applied",
 ];
+
+export type PublicationKind = "Journal article" | "Preprint" | "Dissertation";
+
+/** Label the publication type from the recorded venue, so preprints never read as journal articles. */
+export function publicationKind(journal: string): PublicationKind {
+  if (/preprint/i.test(journal)) return "Preprint";
+  if (/dissertation/i.test(journal)) return "Dissertation";
+  return "Journal article";
+}
+
+/** Split "Journal Name 53(5), 854–856" so only the journal name is italicized. */
+export function splitCitation(citation: string): { journal?: string; rest: string } {
+  const match = /^(\D+?)( \d.*)$/.exec(citation);
+  return match ? { journal: match[1], rest: match[2] } : { rest: citation };
+}

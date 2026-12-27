@@ -197,9 +197,38 @@ export const projects: Project[] = [
     links: [],
     featured: false,
   },
+  // Carbon Twelve Software is the authoritative source for Billet; keep this entry a brief summary.
+  {
+    slug: "billet",
+    name: "Billet",
+    visibility: "proprietary",
+    status: "Proprietary · In preparation for the Mac App Store",
+    tagline: "A small notepad for the macOS menu bar.",
+    description:
+      "Billet keeps five notes a keystroke away and can condense a note or turn it into a prompt with Apple’s on-device model. It is a product of Carbon Twelve Software, my independent software studio, where the product, support and privacy pages are maintained.",
+    problem: "Short working notes need to be quick to capture and easy to clear.",
+    approach:
+      "Notes are plain-text files on the Mac and archives are dated Markdown files. The writing tools use Apple’s on-device model, with no account or AI server.",
+    verification:
+      "Not yet publicly available. The product page records current features and requirements.",
+    limits:
+      "Requires macOS 26 or later. The on-device writing tools need a Mac that supports Apple Intelligence.",
+    tech: ["macOS", "Foundation Models"],
+    meta: [
+      { label: "Domain", value: "macOS Productivity" },
+      { label: "License", value: "Proprietary" },
+    ],
+    links: [
+      { label: "Official product page", href: "https://carbontwelve.ca/billet/", external: true },
+    ],
+    featured: false,
+  },
 ];
 
 export const publicProjects = projects.filter((project) => project.visibility === "public");
+export const proprietaryProjects = projects.filter(
+  (project) => project.visibility === "proprietary",
+);
 export const featuredProjects = projects.filter((project) => project.featured);
 
 export interface Domain {

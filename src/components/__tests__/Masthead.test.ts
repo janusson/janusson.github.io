@@ -31,7 +31,7 @@ describe("Masthead", () => {
     const doc = await renderMasthead();
 
     const identity = doc.querySelector(".identity a");
-    expect(identity?.textContent?.trim()).toBe("Eric Janusson, PhD");
+    expect(identity?.textContent?.trim()).toBe("Eric Janusson");
     expect(identity?.getAttribute("href")).toBe("/");
 
     const desktopNav = doc.querySelector(".desktop-nav");

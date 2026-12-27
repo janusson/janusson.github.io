@@ -16,7 +16,7 @@ const receiptScript = workflow
   ?.replace(/^ {12}/gm, "");
 
 const EXPECTED_BODY =
-  "<title>Eric Janusson, PhD</title><p>Analytical chemist and mass spectrometrist</p>";
+  "<title>Dr. Eric Janusson</title><p>Analytical chemist, mass spectrometrist</p>";
 
 function runProbe({
   status,

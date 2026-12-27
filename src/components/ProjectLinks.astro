@@ -9,7 +9,7 @@ const { project } = Astro.props;
 
 {
   project.links.length > 0 && (
-    <ul aria-label={`${project.name} resources`}>
+    <ul class="link-row" aria-label={`${project.name} resources`}>
       {project.links.map(({ href, label }) => (
         <li>
           <a href={href}>{label}</a>
@@ -18,23 +18,3 @@ const { project } = Astro.props;
     </ul>
   )
 }
-
-<style>
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-2);
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-  li {
-    margin: 0;
-  }
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: 0.9375rem;
-  }
-</style>

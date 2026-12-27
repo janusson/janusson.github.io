@@ -12,27 +12,39 @@ const date = new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZone: "UT
   title="Writing"
   description="Technical writing on mass spectrometry, analytical chemistry, and scientific computing."
 >
-  <h1>Writing</h1>
-  <p>Notes on analytical chemistry, mass spectrometry and scientific computing.</p>
+  <header class="page-header">
+    <h1>Writing</h1>
+    <p>Notes on analytical chemistry, mass spectrometry and scientific computing.</p>
+  </header>
 
   {
     posts.map((post) => (
-      <article class="post-card">
-        <h2>
-          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-        </h2>
+      <article class="band post-card">
         <p class="post-meta">
           <time datetime={post.data.date.toISOString()}>{date.format(post.data.date)}</time>
         </p>
-        {post.data.description && <p>{post.data.description}</p>}
-        {post.data.tags.length > 0 && (
-          <div class="post-tags">
-            {post.data.tags.map((tag) => (
-              <span class="post-tag">{tag}</span>
-            ))}
-          </div>
-        )}
+        <div>
+          <h2>
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </h2>
+          {post.data.description && <p>{post.data.description}</p>}
+          {post.data.tags.length > 0 && <p class="tags">{post.data.tags.join(", ")}</p>}
+        </div>
       </article>
     ))
   }
 </BaseLayout>
+
+<style>
+  .post-meta {
+    margin: 0;
+    line-height: 2;
+  }
+  h2 + p {
+    margin-block: var(--space-half) var(--space-1);
+  }
+  .tags {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+</style>

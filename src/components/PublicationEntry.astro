@@ -1,0 +1,98 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { publicationKind, splitCitation } from "../data/publications";
+
+interface Props {
+  publication: CollectionEntry<"publications">["data"];
+}
+
+const { publication: pub } = Astro.props;
+const citation = splitCitation(pub.citation);
+---
+
+<article class="entry">
+  <p class="metadata">
+    <span class="year">{pub.year}</span>
+    <span>{publicationKind(pub.journal)}</span>
+  </p>
+  <div>
+    <h3>
+      {pub.url ? <a href={pub.url} set:html={pub.title} /> : <Fragment set:html={pub.title} />}
+    </h3>
+    <p class="authors">
+      {
+        pub.authors.map((author, index) => (
+          <>
+            {index > 0 && ", "}
+            {/Janusson/.test(author) ? <strong>{author}</strong> : author}
+          </>
+        ))
+      }
+    </p>
+    <p class="citation">
+      {citation.journal && <cite>{citation.journal}</cite>}{citation.rest}
+    </p>
+    <div class="summary"><slot /></div>
+    <p class="identifiers">
+      {pub.doi && <a href={`https://doi.org/${pub.doi}`}>doi:{pub.doi}</a>}
+      {
+        pub.correctionDoi && (
+          <a href={`https://doi.org/${pub.correctionDoi}`}>Correction: doi:{pub.correctionDoi}</a>
+        )
+      }
+      <slot name="links" />
+    </p>
+  </div>
+</article>
+
+<style>
+  .metadata {
+    margin: 0;
+  }
+  .metadata span {
+    display: block;
+  }
+  .year {
+    color: var(--text-primary);
+  }
+  h3 {
+    margin: 0 0 var(--space-half);
+    max-width: 60ch;
+    line-height: 1.4;
+  }
+  .authors,
+  .citation {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+  .authors strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .summary {
+    margin-top: var(--space-1);
+  }
+  .summary :global(p) {
+    margin: 0;
+  }
+  .identifiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-half) var(--space-2);
+    margin: var(--space-1) 0 0;
+    font: 0.8125rem/1.65 var(--font-mono);
+  }
+  .identifiers:empty {
+    display: none;
+  }
+  @media (max-width: 43rem) {
+    .metadata span {
+      display: inline;
+    }
+    .year::after {
+      content: " · ";
+    }
+  }
+</style>
