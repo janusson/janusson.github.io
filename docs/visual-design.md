@@ -19,3 +19,6 @@ carries the page; anything decorative needs a reason to exist.
 After a visual change, run `make verify` and `make responsive-check`, then look at rendered
 desktop and mobile pages, including the article with math and the one with a diagram.
 The standalone pages in `public/billet/` have their own styling.
+
+The link-preview image `public/assets/images/share-card.png` is a 1200×630 screenshot of
+`scripts/figures/share-card.html`; re-capture it if the portrait, name or role changes.

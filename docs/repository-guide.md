@@ -29,6 +29,12 @@ the deploy job holds `pages: write` and `id-token: write`.
   wording on the Experience page). Quantitative outcomes on the site are approved figures; do
   not round, extrapolate, or invent additional ones.
 
+## Billet
+
+carbontwelve.ca is the only source for Billet product, support and privacy text. The three
+`/billet/` addresses here are permanent, because the app's settings and App Store Connect may use
+them. Keep them short and pointing at Carbon Twelve; do not copy its documentation back.
+
 ## Never publish
 
 - Private career records and application material. They live outside this repository and must

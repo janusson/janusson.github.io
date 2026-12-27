@@ -19,7 +19,7 @@ export interface Props extends PageMeta {
   math?: boolean;
 }
 
-const DEFAULT_IMAGE = "/assets/images/Spectral-Similarity-Networking-3-Large.png";
+const DEFAULT_IMAGE = "/assets/images/share-card.png";
 
 const { frontmatter, math = false } = Astro.props;
 const { title, description, image } = frontmatter || Astro.props;
@@ -38,6 +38,9 @@ if (
 ) {
   canonicalUrl.pathname += "/";
 }
+const imageAlt = image
+  ? pageTitle
+  : "Portrait of Dr. Eric Janusson, analytical chemist and software developer";
 const resolvedImage = new URL(image || DEFAULT_IMAGE, Astro.site || canonicalUrl).toString();
 
 /**
@@ -55,6 +58,7 @@ const personSchema = {
   description:
     "Analytical chemist, mass spectrometrist and software developer based in British Columbia, Canada.",
   url: "https://ericjanusson.ca",
+  image: "https://ericjanusson.ca/assets/images/eric-janusson.jpg",
   email: "eric@ericjanusson.ca",
   homeLocation: {
     "@type": "AdministrativeArea",
@@ -101,7 +105,7 @@ const personSchema = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={resolvedImage} />
-    <meta property="og:image:alt" content={pageTitle} />
+    <meta property="og:image:alt" content={imageAlt} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

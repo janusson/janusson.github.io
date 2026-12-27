@@ -49,7 +49,10 @@ describe("projects data", () => {
       if (project.visibility === "public") {
         expect(project.links.length, `${project.slug}.links`).toBeGreaterThan(0);
       } else {
-        expect(project.links, `${project.slug}.links`).toEqual([]);
+        // Proprietary work may link to a product page, never to a source repository.
+        for (const link of project.links) {
+          expect(link.href, `${project.slug}.links`).not.toMatch(/github\.com/);
+        }
       }
     }
   });
