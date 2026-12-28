@@ -22,7 +22,7 @@ jobs:
       live_probe: ${{ steps.live.outputs.state }}
       repository_health: ${{ steps.repository.outcome }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
