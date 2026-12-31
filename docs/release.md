@@ -2,8 +2,9 @@
 
 Merging to `main` deploys the site. Merge only with the owner's explicit approval.
 
-**Current production:** `712704c`, deployed and verified 2026-12-27. The redesign is complete and
-the repository is in [maintenance mode](#maintenance-mode).
+**Current production:** the latest successful deployment from `main`, verified 2026-12-31 against
+the GitHub Pages deployment API and the live site. The redesign is complete and the repository is
+in [maintenance mode](#maintenance-mode).
 
 ## Owner acceptance
 
@@ -33,8 +34,9 @@ the repository is in [maintenance mode](#maintenance-mode).
    `/sitemap-index.xml`. An unknown address returns 404. Pages may be cached for 10 minutes.
 3. `www.ericjanusson.ca` and `janusson.github.io` still redirect to `https://ericjanusson.ca/`.
 4. `/MassFlow/`, which is published from another repository, still loads.
-5. Superseded pull requests are closed. Dependency updates #21 and #47 stay deferred: both bring in
-   a beta compiler that crashes `astro check`.
+5. Superseded pull requests are closed. Dependency updates #21, #47 and #53 were integrated on
+   2026-12-31; updating the locked `@astrojs/language-server` to 2.17.5 resolved the `astro check`
+   crash that had deferred #21 and #47.
 
 ## Maintenance mode
 
@@ -58,7 +60,7 @@ Actions too, so do not merge while Actions is unavailable.
 
 ## Accepted dependency findings
 
-As of 2026-12-27, `npm audit` reports five high-severity entries. They are one chain:
+As of 2026-12-31, `npm audit` reports five high-severity entries. They are one chain:
 `domutils` 3.2.2 → `css-select` → `svgo` → `astro` → `@astrojs/mdx`.
 
 - **Exposure:** none found in use. The advisories concern slow or crashing processing of hostile,
