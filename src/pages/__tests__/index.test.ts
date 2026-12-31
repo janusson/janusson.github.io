@@ -34,7 +34,7 @@ describe("homepage editorial structure", () => {
     );
     expect(doc.querySelector(".hero h1")?.textContent?.trim()).toBe("Dr. Eric Janusson");
     expect(doc.querySelector(".hero-role")?.textContent?.trim()).toBe(
-      "Analytical Chemist | Software Developer",
+      "Analytical Chemist | Mass Spectrometrist | Scientific Software Developer",
     );
     expect(doc.querySelector(".hero-intro")?.textContent).toContain("mass spectrometry");
     expect(doc.querySelector(".hero img")?.getAttribute("src")).toBe(
@@ -72,13 +72,18 @@ describe("homepage editorial structure", () => {
     expect(software?.textContent).toContain("MSMCP");
     expect(software?.textContent).toContain("MassFlow");
     expect(software?.textContent).toContain("ChromaMCP");
-    expect(software?.textContent).toContain("Connects mass spectrometry data to AI tools.");
+    expect(software?.textContent).toContain(
+      "Open-source Python MCP server connecting AI assistants to reproducible mass spectrometry workflows.",
+    );
     expect(software?.textContent).toContain(
       "Local MS/MS spectral library searching and candidate annotation.",
     );
     expect(software?.querySelector(".project-row dl")).toBeNull();
     expect(software?.querySelector('a[href="https://github.com/janusson/MSMCP"]')).not.toBeNull();
     expect(software?.querySelector('a[href="https://pypi.org/project/msmcp/"]')).not.toBeNull();
+    expect(
+      software?.querySelector('a[href="https://msmcp.dev/workflows/#worked-example"]'),
+    ).not.toBeNull();
     expect(
       software?.querySelector('a[href="https://github.com/janusson/ChromaMCP"]'),
     ).not.toBeNull();

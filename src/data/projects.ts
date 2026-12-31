@@ -48,9 +48,9 @@ export const projects: Project[] = [
     slug: "msmcp",
     name: "MSMCP",
     visibility: "public",
-    status: "Released on PyPI · MIT",
+    status: "Flagship project · Released on PyPI · MIT",
     workflow: {
-      audience: "Scientists and developers working with MCP-compatible clients.",
+      audience: "Scientists and developers working with MCP-compatible AI assistants.",
       input:
         "Supported mass spectrometry files and tool inputs such as spectra, exact masses, and formulas.",
       output:
@@ -58,9 +58,10 @@ export const projects: Project[] = [
       connection:
         "Makes mass spectrometry calculations and their provenance available to compatible clients.",
     },
-    tagline: "Connects mass spectrometry data to AI tools.",
+    tagline:
+      "Open-source Python MCP server connecting AI assistants to reproducible mass spectrometry workflows.",
     description:
-      "MSMCP gives Model Context Protocol clients tools for exact-mass, adduct, isotope, and quality checks, spectrum comparison, and similarity-ranked library search. It runs locally and passes server-side data references, so peak arrays stay out of model context.",
+      "I created MSMCP, an open-source Python server that connects MCP-compatible AI assistants to reproducible mass spectrometry calculations, spectral library searches, and quality control workflows. It runs locally and passes server-side data references between tools, so peak arrays stay out of model context. A worked example uses synthetic data to demonstrate a library search end to end.",
     problem:
       "AI clients cannot hold large peak arrays in context, and ad-hoc access to mass spectrometry computations is hard to audit.",
     approach:
@@ -76,6 +77,11 @@ export const projects: Project[] = [
       { label: "License", value: "MIT" },
     ],
     links: [
+      {
+        label: "Worked example",
+        href: "https://msmcp.dev/workflows/#worked-example",
+        external: true,
+      },
       { label: "Source code", href: "https://github.com/janusson/MSMCP", external: true },
       { label: "Documentation", href: "https://msmcp.dev/", external: true },
       { label: "PyPI package", href: "https://pypi.org/project/msmcp/", external: true },
@@ -286,8 +292,8 @@ export interface ContactLink {
 export const contactLinks: ContactLink[] = [
   {
     label: "Email",
-    value: "eric@ericjanusson.ca",
-    href: "mailto:eric@ericjanusson.ca",
+    value: "eric@carbontwelve.ca",
+    href: "mailto:eric@carbontwelve.ca",
     icon: "envelope",
   },
   {
