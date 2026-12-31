@@ -71,8 +71,21 @@ describe("projects data", () => {
     expect(chromamcp?.visibility).toBe("public");
     expect(chromamcp?.links.map((link) => link.label)).toContain("Source and documentation");
     const msmcp = projects.find((project) => project.slug === "msmcp");
+    expect(msmcp?.status).toContain("Flagship project");
+    expect(msmcp?.description).toContain("synthetic data");
+    expect(msmcp?.links[0]).toEqual({
+      label: "Worked example",
+      href: "https://msmcp.dev/workflows/#worked-example",
+      external: true,
+    });
     expect(msmcp?.links.map((link) => link.label)).toEqual(
-      expect.arrayContaining(["Source code", "Documentation", "PyPI package", "Offline workflows"]),
+      expect.arrayContaining([
+        "Worked example",
+        "Source code",
+        "Documentation",
+        "PyPI package",
+        "Offline workflows",
+      ]),
     );
   });
 });
