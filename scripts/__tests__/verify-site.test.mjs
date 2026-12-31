@@ -230,7 +230,7 @@ describe("verify-site", () => {
     );
 
     expect(result.status).toBe(1);
-    expect(failures(result)).toContain("index.html: retired personal profile URL published");
+    expect(failures(result)).toContain("index.html: retired contact or profile detail published");
   });
 
   it("fails when a non-HTML metadata file publishes the retired URL", () => {
@@ -246,7 +246,9 @@ describe("verify-site", () => {
     );
 
     expect(result.status).toBe(1);
-    expect(failures(result)).toContain("sitemap-0.xml: retired personal profile URL published");
+    expect(failures(result)).toContain(
+      "sitemap-0.xml: retired contact or profile detail published",
+    );
   });
 
   it("accepts a linked résumé PDF that exists in dist/", () => {
@@ -283,7 +285,7 @@ describe("verify-site", () => {
     const result = runScript(
       "scripts/verify-site.mjs",
       build({
-        body: '<a href="mailto:eric@ericjanusson.ca?subject=R%C3%A9sum%C3%A9%20request">Request a résumé</a>',
+        body: '<a href="mailto:eric@carbontwelve.ca?subject=R%C3%A9sum%C3%A9%20request">Request a résumé</a>',
       }),
     );
 
@@ -295,12 +297,22 @@ describe("verify-site", () => {
     const result = runScript(
       "scripts/verify-site.mjs",
       build({
-        body: '<a class="card" href="/"><span><a href="mailto:eric@ericjanusson.ca">eric@ericjanusson.ca</a></span></a>',
+        body: '<a class="card" href="/"><span><a href="mailto:eric@carbontwelve.ca">eric@carbontwelve.ca</a></span></a>',
       }),
     );
 
     expect(result.status).toBe(1);
     expect(failures(result)).toContain("/: nested <a> elements break card layout");
+  });
+
+  it("rejects the retired professional email address", () => {
+    const result = runScript(
+      "scripts/verify-site.mjs",
+      build({ body: '<a href="mailto:eric@ericjanusson.ca">Email</a>' }),
+    );
+
+    expect(result.status).toBe(1);
+    expect(failures(result)).toContain("index.html: retired contact or profile detail published");
   });
 
   it("rejects image metadata in public/assets/images", () => {

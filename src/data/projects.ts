@@ -286,8 +286,8 @@ export interface ContactLink {
 export const contactLinks: ContactLink[] = [
   {
     label: "Email",
-    value: "eric@ericjanusson.ca",
-    href: "mailto:eric@ericjanusson.ca",
+    value: "eric@carbontwelve.ca",
+    href: "mailto:eric@carbontwelve.ca",
     icon: "envelope",
   },
   {

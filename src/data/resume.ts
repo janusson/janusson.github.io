@@ -11,7 +11,7 @@ import { join } from "node:path";
  */
 export const RESUME_HREF = "/assets/files/eric-janusson-resume.pdf";
 export const RESUME_DOWNLOAD_NAME = "eric-janusson-resume.pdf";
-export const RESUME_REQUEST_HREF = "mailto:eric@ericjanusson.ca?subject=R%C3%A9sum%C3%A9%20request";
+export const RESUME_REQUEST_HREF = "mailto:eric@carbontwelve.ca?subject=R%C3%A9sum%C3%A9%20request";
 
 // Resolved from the project root, not import.meta.url: Astro bundles this module
 // into dist/, so a relative URL would point at the bundle location and never match.

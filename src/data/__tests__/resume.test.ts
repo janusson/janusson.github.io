@@ -27,7 +27,7 @@ describe("résumé link", () => {
     const link = resumeLink(false);
 
     expect(link.href).toBe(RESUME_REQUEST_HREF);
-    expect(link.href).toMatch(/^mailto:eric@ericjanusson\.ca\?subject=/);
+    expect(link.href).toMatch(/^mailto:eric@carbontwelve\.ca\?subject=/);
     expect(link.download).toBeUndefined();
   });
 });

@@ -53,6 +53,12 @@ describe("BaseLayout", () => {
     const schema = JSON.parse(ldScript) as Record<string, unknown>;
     expect(schema["@type"]).toBe("Person");
     expect(schema.url).toBe("https://ericjanusson.ca");
+    expect(schema.email).toBe("eric@carbontwelve.ca");
+    expect(schema.worksFor).toEqual({
+      "@type": "Organization",
+      name: "Carbon Twelve Software",
+      url: "https://carbontwelve.ca",
+    });
     expect((schema.homeLocation as { name: string }).name).toBe("British Columbia, Canada");
     expect(html).not.toContain('securityLevel: "loose"');
   });

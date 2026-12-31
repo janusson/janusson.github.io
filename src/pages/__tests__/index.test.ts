@@ -34,7 +34,7 @@ describe("homepage editorial structure", () => {
     );
     expect(doc.querySelector(".hero h1")?.textContent?.trim()).toBe("Dr. Eric Janusson");
     expect(doc.querySelector(".hero-role")?.textContent?.trim()).toBe(
-      "Analytical Chemist | Software Developer",
+      "Analytical Chemist | Mass Spectrometrist | Scientific Software Developer",
     );
     expect(doc.querySelector(".hero-intro")?.textContent).toContain("mass spectrometry");
     expect(doc.querySelector(".hero img")?.getAttribute("src")).toBe(

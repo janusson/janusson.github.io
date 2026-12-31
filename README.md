@@ -110,4 +110,5 @@ All content in this repository is © Eric Janusson. Unauthorized use, reproducti
 
 ## Contact
 
-You can reach me directly at [GitHub](https://github.com/janusson).
+You can reach me by [email](mailto:eric@carbontwelve.ca) or on
+[GitHub](https://github.com/janusson).
