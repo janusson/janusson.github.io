@@ -18,5 +18,10 @@ describe("permanent Billet addresses", () => {
       expect(html).toContain(`<h2>${heading}</h2>`);
     }
     expect(html).toMatch(/Last updated\s+\w+ \d+, \d{4}/);
+    expect(html).toContain("December 30, 2026");
+    expect(html).toContain("unreleased Mac App Store build");
+    expect(html).toContain(
+      "does not provide app access or indicate that Apple has approved or released",
+    );
   });
 });
